@@ -52,7 +52,7 @@ const DragonDuel: React.FC<DragonDuelProps> = ({ onComplete, words: providedWord
   const [score, setScore] = useState(0)
   const [input, setInput] = useState('')
   const [phase, setPhase] = useState<Phase>('ready')
-  const [message, setMessage] = useState('The dragon guards your words. Spell to strike!')
+  const [message, setMessage] = useState('The lions are restless. Spell each word to calm them, like brave Daniel!')
   const [lastDamage, setLastDamage] = useState<number | null>(null)
   const [hits, setHits] = useState(0)
   const inputRef = useRef<HTMLInputElement>(null)
@@ -83,7 +83,7 @@ const DragonDuel: React.FC<DragonDuelProps> = ({ onComplete, words: providedWord
   if (!current) {
     return (
       <div className="dragon-duel">
-        <GameEmpty icon="🐉">The dragon is napping — learn a few words to wake it!</GameEmpty>
+        <GameEmpty icon="🦁">The lions are resting — learn a few words first!</GameEmpty>
       </div>
     )
   }
@@ -133,9 +133,9 @@ const DragonDuel: React.FC<DragonDuelProps> = ({ onComplete, words: providedWord
         const total = score + gained + 100 + nextHearts * 20
         setScore(total)
         setPhase('won')
-        setMessage('🏆 You tamed the dragon! It bows to your spelling!')
+        setMessage('🏆 The lions are calm and gentle! God kept Daniel safe — and you spelled bravely!')
         sfx.win()
-        speak('You won! The dragon is tamed!', { queue: true })
+        speak('You did it! The lions are calm!', { queue: true })
         later(() => onComplete(total), 2600)
         return
       }
@@ -149,7 +149,7 @@ const DragonDuel: React.FC<DragonDuelProps> = ({ onComplete, words: providedWord
     setPhase('burned')
     setInput(answer)
     cheer.miss({ say: `It was ${current.word}. ${spellOut(current.word)}.` })
-    setMessage(`💨 The dragon puffs smoke! It was “${current.word}”.`)
+    setMessage(`🦁 A lion gives a big yawn! It was “${current.word}”.`)
 
     if (left <= 0) {
       // No game over: the dragon is worn out by all that spelling.
@@ -157,8 +157,8 @@ const DragonDuel: React.FC<DragonDuelProps> = ({ onComplete, words: providedWord
       later(() => {
         setScore(total)
         setPhase('sleepy')
-        setMessage('🥱 All that spelling made the dragon sleepy… it curls up for a nap. You tamed it! 💤')
-        speak('All that spelling made the dragon sleepy. It curled up for a nap. You tamed it!', { queue: true })
+        setMessage('🥱 All that spelling made the lions sleepy… they curl up for a nap. You calmed them! 💤')
+        speak('All that spelling made the lions sleepy. They curled up for a nap. You calmed them!', { queue: true })
       }, 2400)
       later(() => onComplete(total), 5000)
       return
@@ -171,7 +171,7 @@ const DragonDuel: React.FC<DragonDuelProps> = ({ onComplete, words: providedWord
   return (
     <div className="dragon-duel">
       <div className="dd-header">
-        <div className="dd-title">🐉 Dragon Duel</div>
+        <div className="dd-title">🦁 Daniel&apos;s Lions</div>
         <div className="dd-stats">
           <div className="dd-stat"><span>Score</span><strong>{score}</strong></div>
           <div className="dd-stat"><span>Streak</span><strong>🔥 {streak}</strong></div>
@@ -183,7 +183,7 @@ const DragonDuel: React.FC<DragonDuelProps> = ({ onComplete, words: providedWord
         <div
           className={`dd-dragon ${phase === 'hit' ? 'struck' : ''} ${phase === 'won' ? 'tamed' : ''} ${phase === 'sleepy' ? 'sleepy' : ''}`}
         >
-          <span aria-hidden>{phase === 'won' ? '🥰' : phase === 'sleepy' ? '😴' : '🐉'}</span>
+          <span aria-hidden>{phase === 'won' ? '🥰' : phase === 'sleepy' ? '😴' : '🦁'}</span>
           {phase === 'hit' && lastDamage && <span className="dd-damage">-{lastDamage}</span>}
           {phase === 'burned' && <span className="dd-fire" aria-hidden>💨</span>}
           {phase === 'sleepy' && <span className="dd-zzz" aria-hidden>💤</span>}

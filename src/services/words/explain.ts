@@ -51,11 +51,11 @@ const doubledLetter = (w: string): string | null => {
 const fromAttempt = (word: string, attempt: string): Explanation | null => {
   if (!attempt || attempt === word) return null
 
-  // Missing magic e: "hop" for "hope".
+  // Missing silent e: "hop" for "hope".
   if (word.endsWith('e') && attempt === word.slice(0, -1)) {
     return {
       rule: 'magic-e',
-      tip: `Nearly! “${word}” needs its magic e on the end — it’s the e that makes the vowel say its own name.`,
+      tip: `Nearly! “${word}” needs its silent e on the end — it’s the e that makes the vowel say its own name.`,
     }
   }
   // Added an e that isn't there.
@@ -147,7 +147,7 @@ const fromWord = (word: string): Explanation => {
   if (word.endsWith('e') && word.length > 3 && !/[aeiou]e$/.test(word)) {
     return {
       rule: 'magic-e',
-      tip: `“${word}” ends with a magic e — it’s silent, but it makes the vowel before it say its name.`,
+      tip: `“${word}” ends with a silent e — you don’t hear it, but it makes the vowel before it say its name.`,
     }
   }
   if (/[^aeiou]y$/.test(word)) {

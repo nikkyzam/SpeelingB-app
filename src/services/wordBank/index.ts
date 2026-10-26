@@ -1,5 +1,6 @@
 import { getPreferences } from '../preferences'
 import { EARLY_READER_WORDS } from '../words/earlyReader'
+import { HIDDEN_LIST, isHiddenWord } from '../words/hiddenWords'
 /** The starter words added for early readers; a list of their own, never a Bee level. */
 export const EARLY_READER_LIST = 'early-reader'
 // WordBank service with proper imports
@@ -45,7 +46,9 @@ export class WordBank {
   private categories: WordCategory[]
 
   constructor() {
-    this.words = this.processWordData()
+    // Occult and magic words from the competition lists are kept (so saved
+    // ids resolve) but put on a list of their own, out of every level.
+    this.words = this.processWordData().map((w) => (isHiddenWord(w.word) ? { ...w, list: HIDDEN_LIST } : w))
     // Competition lists omit many first-reader words. Give them stable IDs so
     // learning, saved progress and games can all resolve the starter vocabulary.
     for (const [text, details] of Object.entries(EARLY_READER_WORDS)) {
@@ -167,7 +170,8 @@ export class WordBank {
 
   // Public methods
   getAllWords(): Word[] {
-    return [...this.words]
+    // Hidden (occult) words are never shown, played or used as distractors.
+    return this.words.filter((w) => w.list !== HIDDEN_LIST)
   }
 
   /** Which Bee levels actually have words, and how many. Three Bee ships
@@ -272,14 +276,14 @@ export class WordBank {
   }
 
   getRandomWord(difficulty?: 1 | 2 | 3): Word {
-    const words = difficulty ? this.getWordsByDifficulty(difficulty) : this.words
-    if (words.length === 0) return this.words[0]
+    const words = difficulty ? this.getWordsByDifficulty(difficulty) : this.getAllWords()
+    if (words.length === 0) return this.getAllWords()[0]
     return words[Math.floor(Math.random() * words.length)]
   }
 
   getRandomWords(count: number, difficulty?: 1 | 2 | 3): Word[] {
     const rawWords = getRandomWords(count, difficulty);
-    return rawWords.map(w => this.getWordByWord(w.word)).filter((w): w is Word => !!w);
+    return rawWords.map(w => this.getWordByWord(w.word)).filter((w): w is Word => !!w && w.list !== HIDDEN_LIST);
   }
 
   /**
@@ -317,7 +321,7 @@ export class WordBank {
 
   searchWords(query: string): Word[] {
     const rawWords = searchWordsHelper(query);
-    return rawWords.map(w => this.getWordByWord(w.word)).filter((w): w is Word => !!w);
+    return rawWords.map(w => this.getWordByWord(w.word)).filter((w): w is Word => !!w && w.list !== HIDDEN_LIST);
   }
 
   getWordCount(): number {

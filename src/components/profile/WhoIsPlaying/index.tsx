@@ -8,7 +8,7 @@ import './WhoIsPlaying.css'
  *  that feels like them, and two options was never going to cover that. */
 export const AVATARS = [
   '🧒', '👦', '👧', '🧑', '👶',
-  '🦸', '🦸‍♀️', '🧙', '🧚', '🤴',
+  '🦸', '🦸‍♀️', '😇', '🧑‍🌾', '🤴',
   '👸', '🥷', '🤖', '👽', '🐝',
   '🦊', '🐯', '🐼', '🐨', '🦁',
   '🐶', '🐱', '🐰', '🦄', '🐲',

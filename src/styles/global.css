@@ -6,7 +6,7 @@
    ============================================================ */
 
 :root {
-  /* Fallback world tokens (Buzzy Meadow) so styles work before JS runs */
+  /* Fallback world tokens (Blessing Meadow) so styles work before JS runs */
   --bg: linear-gradient(160deg, #FFF4C2 0%, #FFE08A 45%, #FFC94D 100%);
   --bg-solid: #FFE08A;
   --blob-1: #FFD34D;

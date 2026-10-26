@@ -348,3 +348,37 @@
 .sj-extras .sj-chip {
   min-width: 96px;
 }
+
+/* ---- Verse of the day ---- */
+.sj-verse {
+  border-radius: var(--radius-lg, 18px);
+  padding: var(--spacing-md, 16px) var(--spacing-lg, 24px);
+  background: var(--card-soft, #fff8e1);
+  border: 2px dashed var(--border, #e6dcc4);
+  text-align: center;
+}
+
+.sj-verse h2 {
+  margin: 0 0 6px;
+  font-family: var(--font-primary, 'Baloo 2', cursive);
+  font-size: 1.2rem;
+}
+
+.sj-verse blockquote {
+  margin: 0 0 8px;
+}
+
+.sj-verse blockquote p {
+  margin: 0;
+  font-size: 1.1rem;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.sj-verse cite {
+  display: block;
+  margin-top: 4px;
+  font-style: normal;
+  font-weight: 800;
+  color: var(--text-soft, #8a6d2f);
+}

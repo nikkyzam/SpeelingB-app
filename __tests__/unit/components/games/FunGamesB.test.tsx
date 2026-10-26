@@ -427,8 +427,8 @@ describe('Dragon Duel', () => {
       fireEvent.click(button(/Attack/))
       wait(miss < 4 ? 2600 : 2400)
     }
-    expect(screen.getByText(/dragon sleepy/)).toBeInTheDocument()
-    expect(screen.getByText(/You tamed it/)).toBeInTheDocument()
+    expect(screen.getByText(/lions sleepy/)).toBeInTheDocument()
+    expect(screen.getByText(/You calmed them/)).toBeInTheDocument()
     expect(screen.queryByText(/Try again/)).not.toBeInTheDocument()
     // Four words, five turns: the word that came round again isn't a clean recall.
     expect(h.record).toHaveBeenCalledTimes(4)

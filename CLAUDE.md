@@ -56,6 +56,7 @@ BrightHive (formerly Kids Spelling Bee; the repo folder is still `SpeelingB-app`
 - Errors: auth/admin → `console.error` + rethrow to UI; books → return empty; FirebaseSync swallows. Logging is raw `console.*`, no logger
 - Speech via `useAudio().speak` (`src/contexts/AudioContext`) so the mute flag applies; sfx are synthesized in `src/components/games/shared/sfx.ts`
 - Every spelling input uses `src/components/common/SpellingInput` (no autocorrect, own keypad on touch) — enforced by `NoSpellingHelp.test.ts`
+- Christian and clean: no magic, wizards, witches, spells-as-magic, potions, fairies, ghosts/haunting or other occult themes anywhere a child sees (worlds, games, ranks, shop, seasonal words, word meanings and sentences). Occult words from the competition lists are hidden by `src/services/words/hiddenWords.ts` (kept for saved ids, never taught or used as distractors); ordinary words get non-magic examples. `CleanContent.test.ts` guards it. Faith touches use public-domain KJV verses (`src/services/faith/verses.ts`)
 - Tone is gentle for kids: soft wrong sound, no buzzers/guilt, never leave a child stuck (the answer is always revealed; when varies by component)
 - Tests: `*.test.ts(x)`, Firebase mocked per file (usually `vi.mock` of FirebaseSync; `vi.hoisted` for shared fns), plain-English `describe` names, no shared fixtures
 - Commits: plain-English subjects, no conventional prefixes, body explains why

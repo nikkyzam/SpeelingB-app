@@ -91,7 +91,7 @@ const GhostWord: React.FC<GhostWordProps> = ({ onComplete, words: providedWords,
   if (!current) {
     return (
       <div className="ghost-word">
-        <GameEmpty icon="👻">No words to haunt yet — learn a few first!</GameEmpty>
+        <GameEmpty icon="🙈">No words to peek at yet — learn a few first!</GameEmpty>
       </div>
     )
   }
@@ -144,7 +144,7 @@ const GhostWord: React.FC<GhostWordProps> = ({ onComplete, words: providedWords,
     <div className="ghost-word">
       {preferences.relaxed && phase === 'showing' && <button className="btn" onClick={() => setPhase('typing')}>I’m ready — hide the word</button>}
       <div className="gw-header">
-        <div className="gw-title">👻 Ghost Word</div>
+        <div className="gw-title">🙈 Peek &amp; Spell</div>
         <div className="gw-stats">
           <div className="gw-stat"><span>Word</span><strong>{index + 1}/{words.length}</strong></div>
           <div className="gw-stat"><span>Score</span><strong>{score}</strong></div>
@@ -161,7 +161,7 @@ const GhostWord: React.FC<GhostWordProps> = ({ onComplete, words: providedWords,
           <div className="gw-word revealed">{current.word}</div>
         ) : (
           <div className="gw-poof">
-            <span className="gw-ghost" aria-hidden>👻</span>
+            <span className="gw-ghost" aria-hidden>🙈</span>
             <span className="gw-poof-text">Poof! What was it?</span>
           </div>
         )}

@@ -561,7 +561,7 @@ const ONE_BEE_WORDS = [
     "word": "astonish",
     "meaning": "To surprise or impress someone greatly.",
     "sentences": [
-      "The magician’s final trick managed to astonish the entire audience.",
+      "The tiny gymnast’s final flip managed to astonish the entire audience.",
       "It would astonish me if he finished the project on time."
     ],
     "vocabulary_question": "What is a synonym for ████████ that starts with the letter 'S'?"
@@ -967,7 +967,7 @@ const ONE_BEE_WORDS = [
     "meaning": "To overwhelm or bewilder the mind.",
     "sentences": [
       "The sheer size of the universe is enough to boggle anyone's mind.",
-      "The magician's trick was so complex it began to boggle the audience."
+      "The size of the night sky began to boggle the young stargazers."
     ],
     "vocabulary_question": "If a fact makes your mind ██████, are you bored or completely amazed/confused?"
   },
@@ -1218,7 +1218,7 @@ const ONE_BEE_WORDS = [
     "word": "captivated",
     "meaning": "Charmed or fascinated by someone or something.",
     "sentences": [
-      "The children were captivated by the magician’s performance.",
+      "The children were captivated by the puppet show at church.",
       "He stood by the window, captivated by the falling snow."
     ],
     "vocabulary_question": "If you are ██████████ by a movie, are you bored or very interested?"
@@ -3308,7 +3308,7 @@ const ONE_BEE_WORDS = [
     "meaning": "The traditional beliefs, customs, and stories of a community.",
     "sentences": [
       "The professor studied the folklore of the mountain people for years.",
-      "Modern fairy tales often have their roots in ancient European folklore."
+      "Many old songs and games have their roots in ancient European folklore."
     ],
     "vocabulary_question": "Does ████████ refer to scientific journals or traditional community stories?"
   },
@@ -3659,7 +3659,7 @@ const ONE_BEE_WORDS = [
     "meaning": "Causing great horror or fear; frightful or macabre.",
     "sentences": [
       "The news report gave ghastly details about the damage caused by the storm.",
-      "She turned a ghastly shade of pale when she saw the ghost in the window."
+      "She turned a ghastly shade of pale when the roller coaster dropped."
     ],
     "vocabulary_question": "If something is ███████, is it very pleasant or very scary?"
   },
@@ -5422,8 +5422,8 @@ const ONE_BEE_WORDS = [
     "word": "mythical",
     "meaning": "Occurring in or characteristic of myths or folk tales; imaginary.",
     "sentences": [
-      "The unicorn is a mythical creature often depicted as a horse with a single horn.",
-      "The story is set in a mythical kingdom filled with dragons and magic."
+      "The mural showed a mythical sea creature with the tail of a whale.",
+      "The story is set in a mythical kingdom where animals can talk."
     ],
     "vocabulary_question": "If an animal is ████████, can you find a real one at a local zoo?"
   },
@@ -5818,7 +5818,7 @@ const ONE_BEE_WORDS = [
     "word": "pallor",
     "meaning": "An unhealthy pale appearance.",
     "sentences": [
-      "The doctor was concerned by the ghostly pallor of the patient's face.",
+      "The doctor was concerned by the pallor of the patient's face.",
       "His deathly pallor suggested that he had been ill for quite some time."
     ],
     "vocabulary_question": "Does ██████ describe a person who looks very tan or someone who looks unusually pale?"
@@ -7781,7 +7781,7 @@ const ONE_BEE_WORDS = [
     "meaning": "To make someone unable to think or feel properly; to astonish or shock.",
     "sentences": [
       "The sheer size of the mountain seemed to stupefy the travelers as they approached it.",
-      "The magician's trick was so convincing it managed to completely stupefy the audience."
+      "The surprise ending was so unexpected it managed to completely stupefy the audience."
     ],
     "vocabulary_question": "If something manages to ███████ you, does it make you feel bored or completely stunned?"
   },
@@ -8212,7 +8212,7 @@ const ONE_BEE_WORDS = [
     "word": "troll",
     "meaning": "A mythical creature; a person who makes inflammatory comments online; to fish by trailing a line.",
     "sentences": [
-      "In the fairy tale, a grumpy troll lived under the bridge and demanded payment.",
+      "Dad likes to troll for fish slowly from the back of the boat.",
       "The internet moderator had to ban a user for acting like a troll in the comments."
     ],
     "vocabulary_question": "Can a ██████ be a creature in a book, a person being mean on the internet, and a way to fish?"
@@ -8651,12 +8651,12 @@ const ONE_BEE_WORDS = [
   },
   {
     "word": "wand",
-    "meaning": "A thin rod used by a magician to perform tricks.",
+    "meaning": "A thin stick or rod held in the hand, like a conductor\u2019s baton.",
     "sentences": [
-      "The magician waved his wand, and a white dove appeared from nowhere.",
-      "In the story, the fairy used her magic wand to turn the pumpkin into a carriage."
+      "The conductor lifted her wand, and the choir began to sing.",
+      "The usher used a glowing wand to show us to our seats."
     ],
-    "vocabulary_question": "Is a ████ a heavy iron hammer or a thin rod used for magic?"
+    "vocabulary_question": "Is a ████ a heavy iron hammer or a thin stick held in the hand?"
   },
   {
     "word": "wanderlust",

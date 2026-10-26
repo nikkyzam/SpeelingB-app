@@ -8,6 +8,7 @@ import { SUBJECTS } from '../../services/subjects/catalogue'
 import Button from '../../components/common/Button'
 import AuthModal from '../../components/auth/AuthModal'
 import MysteryBox from '../../components/rewards/MysteryBox'
+import { verseOfTheDay } from '../../services/faith/verses'
 import './Subjects.css'
 import GrownUpGate from '../../components/common/GrownUpGate'
 import { usePreferences } from '../../hooks/usePreferences'
@@ -45,6 +46,7 @@ const Subjects: React.FC = () => {
   }, [])
 
   const name = user?.name || 'friend'
+  const verse = verseOfTheDay()
 
   return (
     <div className="subjects-page">
@@ -79,6 +81,16 @@ const Subjects: React.FC = () => {
           ❄️ We saved your <strong>{streakData.currentStreak}-day streak</strong>! Welcome back!
         </p>
       )}
+
+      {/* God's word first, every day. */}
+      <section className="sj-verse" aria-label="Verse of the day">
+        <h2>📖 Verse of the day</h2>
+        <blockquote>
+          <p>“{verse.text}”</p>
+          <cite>{verse.ref}</cite>
+        </blockquote>
+        <ReadAloud text={`${verse.text} ${verse.ref}`} label="Hear the verse" />
+      </section>
 
       <section aria-labelledby="sj-choose">
         <h2 id="sj-choose" className="sj-choose-title">

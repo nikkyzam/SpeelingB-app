@@ -602,7 +602,7 @@ const SPECIFIED_ALL_BEE = [
     {
         "word": "unicorn",
         "meaning": "An imaginary animal that has the body of a horse, the back legs of a stag, the tail of a lion and a single horn in the middle of its head.",
-        "sentences": ["The fairy tale described a white unicorn hidden deep within the magical forest."],
+        "sentences": ["The picture book showed a white unicorn standing in a field of flowers."],
         "vocabulary_question": "Does a ███████ have two horns or just one single horn in the middle of its head?"
     },
     {
@@ -1820,7 +1820,7 @@ const SPECIFIED_ALL_BEE = [
     {
         "word": "riveted",
         "meaning": "Attracted and held engrossingly (as the attention).",
-        "sentences": ["The audience was riveted by the magician's incredible final trick."],
+        "sentences": ["The audience was riveted by the pianist's incredible final song."],
         "vocabulary_question": "If you are ███████, is your attention wandering or are you engrossed and held fast?"
     },
     {
@@ -2109,7 +2109,7 @@ const SPECIFIED_ALL_BEE = [
         "word": "memoirs",
         "meaning": "Histories or narratives composed from personal experience.",
         "sentences": ["The retired general wrote his memoirs to share his experiences in the army."],
-        "vocabulary_question": "Are ███████ fictional fairy tales or personal histories based on experience?"
+        "vocabulary_question": "Are ███████ made-up stories or personal histories based on experience?"
     },
     {
         "word": "cylinders",

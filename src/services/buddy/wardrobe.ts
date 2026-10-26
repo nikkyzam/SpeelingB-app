@@ -38,7 +38,8 @@ export const WARDROBE: WardrobeItem[] = [
   { id: 'balloon', name: 'Balloon', emoji: '🎈', slot: 'held', cost: 20, blurb: 'Do not let go!' },
   { id: 'lolly', name: 'Lollipop', emoji: '🍭', slot: 'held', cost: 30, blurb: 'A treat that never runs out.' },
   { id: 'teddy', name: 'Teddy', emoji: '🧸', slot: 'held', cost: 45, blurb: 'A buddy for your buddy.' },
-  { id: 'wand', name: 'Magic Wand', emoji: '🪄', slot: 'held', cost: 70, blurb: 'Spells! Get it?' },
+  // id kept as 'wand' so a buddy that already owns it keeps it.
+  { id: 'wand', name: 'Little Harp', emoji: '🎶', slot: 'held', cost: 70, blurb: 'Play a song of praise, like young David!' },
 
   // auras
   { id: 'sparkles', name: 'Sparkle Aura', emoji: '✨', slot: 'aura', cost: 90, blurb: 'Shimmer wherever you go.' },

@@ -75,8 +75,8 @@ const play = (notes: ToneOptions[]) => {
 // --- Per-world sound personality -------------------------------------------
 //
 // Every world gets its own instrument and its own win-tune, so switching
-// worlds *sounds* different, not just looks different. Buzzy Meadow is bright
-// and square-wave chiptune; Cosmic Quest is slow, low and swooshy.
+// worlds *sounds* different, not just looks different. Blessing Meadow is bright
+// and square-wave chiptune; Starry Heavens is slow, low and swooshy.
 
 interface WorldSoundProfile {
   /** oscillator flavour for the world's win jingle */

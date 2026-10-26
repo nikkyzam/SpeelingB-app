@@ -54,7 +54,7 @@ export const RANKS: Rank[] = [
   { at: 300, title: 'Word Scout', icon: '🔍' },
   { at: 600, title: 'Book Buddy', icon: '📚' },
   { at: 1000, title: 'Word Ranger', icon: '🚀' },
-  { at: 1600, title: 'Word Wizard', icon: '🧙' },
+  { at: 1600, title: 'Word Shepherd', icon: '🐑' },
   { at: 2400, title: 'Spelling Champion', icon: '👑' },
   { at: 3500, title: 'Grand Speller', icon: '🏆' },
 ]

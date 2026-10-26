@@ -41,23 +41,24 @@ const w = (
 
 const EVENTS: SeasonalEvent[] = [
   {
+    // The id stays 'halloween' so words learned in earlier years still resolve.
     id: 'halloween',
-    name: 'Spooky Word Week',
-    icon: '🎃',
-    tagline: 'Friendly frights and pumpkin delights!',
-    sprinkles: ['🎃', '👻', '🦇', '🕷️'],
+    name: 'Harvest Word Week',
+    icon: '🍂',
+    tagline: 'Give thanks to the Lord, for He is good! (Psalm 107:1)',
+    sprinkles: ['🍂', '🍎', '🌽', '🎃'],
     window: [10, 20, 10, 31],
     words: [
       w('halloween', 1, 'pumpkin', 'A big round orange vegetable.', 'The pumpkin sat on the porch.', 1),
-      w('halloween', 2, 'ghost', 'A friendly spirit that goes boo.', 'The ghost said boo and giggled.', 1),
-      w('halloween', 3, 'candy', 'A sweet treat.', 'We got candy on Halloween night.', 1),
-      w('halloween', 4, 'witch', 'A story character with a pointy hat.', 'The witch stirred her soup.', 2),
-      w('halloween', 5, 'spider', 'A little creature with eight legs.', 'The spider spun a shiny web.', 1),
+      w('halloween', 2, 'apple', 'A crunchy fruit that grows on trees.', 'We picked a red apple from the tree.', 1),
+      w('halloween', 3, 'corn', 'Yellow kernels that grow on a tall plant.', 'Grandpa grilled corn for dinner.', 1),
+      w('halloween', 4, 'harvest', 'Gathering the crops when they are ready.', 'The farmers thanked God for the harvest.', 2),
+      w('halloween', 5, 'acorn', 'The nut of an oak tree.', 'A squirrel buried an acorn in the yard.', 1),
       w('halloween', 6, 'lantern', 'A lamp you can carry.', 'We lit the lantern at dusk.', 2),
-      w('halloween', 7, 'costume', 'Clothes you wear to look like someone else.', 'Her costume was a bumblebee.', 2),
-      w('halloween', 8, 'midnight', 'Twelve o\u2019clock at night.', 'The clock struck midnight.', 3),
-      w('halloween', 9, 'cauldron', 'A big pot for bubbling stews.', 'The cauldron bubbled and fizzed.', 3),
-      w('halloween', 10, 'skeleton', 'The bones inside your body.', 'The skeleton danced in the silly song.', 3),
+      w('halloween', 7, 'thankful', 'Feeling glad and grateful.', 'We are thankful for our family.', 2),
+      w('halloween', 8, 'orchard', 'A field of fruit trees.', 'We walked through the apple orchard.', 3),
+      w('halloween', 9, 'bushel', 'A big basket of fruit or grain.', 'We filled a bushel with apples.', 3),
+      w('halloween', 10, 'scarecrow', 'A straw figure that keeps birds away from crops.', 'The scarecrow stood in the cornfield.', 3),
     ],
   },
   {

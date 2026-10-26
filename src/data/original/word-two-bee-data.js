@@ -758,7 +758,7 @@ const TWO_BEE_WORDS = [
     {
         "word": "archetype",
         "meaning": "A very typical example of a certain person or thing; an original that has been imitated.",
-        "sentences": ["The brave knight is a classic archetype in many fairy tales."],
+        "sentences": ["The brave knight is a classic archetype in many adventure stories."],
         "vocabulary_question": "Is an █████████ a brand new idea or a classic example that others copy?"
     },
     {
@@ -842,7 +842,7 @@ const TWO_BEE_WORDS = [
     {
         "word": "artifice",
         "meaning": "Clever or cunning devices or expedients, especially as used to trick or deceive others.",
-        "sentences": ["The magician used a clever artifice to make the rabbit disappear."],
+        "sentences": ["The cartoon fox used a clever artifice to trick the hens."],
         "vocabulary_question": "Is ████████ a honest and straightforward action or a sneaky trick meant to deceive?"
     },
     {
@@ -1201,8 +1201,8 @@ const TWO_BEE_WORDS = [
     },
     {
         "word": "beguile",
-        "meaning": "To charm or enchant someone, sometimes in a deceptive way.",
-        "sentences": ["The magician tried to beguile the audience with his clever card tricks."],
+        "meaning": "To win someone over with charm, sometimes in a sneaky or misleading way.",
+        "sentences": ["The salesman tried to beguile the shoppers with promises that were too good to be true."],
         "vocabulary_question": "When you ███████ someone, are you boring them or charming them?"
     },
     {
@@ -1521,7 +1521,7 @@ const TWO_BEE_WORDS = [
         "word": "Brigadoon",
         "meaning": "A place that is idyllic, unaffected by time, or remote from reality.",
         "sentences": ["The quiet mountain village felt like a modern-day Brigadoon."],
-        "vocabulary_question": "Is █████████ a word for a busy, noisy city or a magical, quiet place?"
+        "vocabulary_question": "Is █████████ a word for a busy, noisy city or a peaceful, faraway place?"
     },
     {
         "word": "brockage",
@@ -1657,9 +1657,9 @@ const TWO_BEE_WORDS = [
     },
     {
         "word": "caduceus",
-        "meaning": "An ancient Greek or Roman herald's wand, typically one with two serpents twined around it.",
-        "sentences": ["The symbol of the caduceus is often associated with the messenger god Hermes."],
-        "vocabulary_question": "Is a ████████ a type of winged wand or a type of stone shield?"
+        "meaning": "A staff with two snakes wound around it, often used as a sign for medicine.",
+        "sentences": ["A caduceus was painted on the side of the old medical building."],
+        "vocabulary_question": "Is a ████████ a staff with two snakes on it or a type of stone shield?"
     },
     {
         "word": "caducity",
@@ -2000,7 +2000,7 @@ const TWO_BEE_WORDS = [
     {
         "word": "centaur",
         "meaning": "A creature from Greek mythology with the upper body of a human and the lower body of a horse.",
-        "sentences": ["The story described a wise centaur living in the deep, enchanted forest."],
+        "sentences": ["The museum showed an old Greek vase painted with a centaur."],
         "vocabulary_question": "Is a ███████ half-human and half-horse or half-human and half-lion?"
     },
     {
@@ -3477,7 +3477,7 @@ const TWO_BEE_WORDS = [
     {
         "word": "dissonance",
         "meaning": "A lack of harmony among musical notes or a tension resulting from clashing ideas.",
-        "sentences": ["The orchestra's intentional dissonance made the mystery movie sound very spooky."],
+        "sentences": ["The orchestra's intentional dissonance made the mystery movie sound very tense."],
         "vocabulary_question": "Does ██████████ describe a sound that is perfectly smooth or one that is clashing and harsh?"
     },
     {
@@ -4250,8 +4250,8 @@ const TWO_BEE_WORDS = [
     },
     {
         "word": "famulus",
-        "meaning": "An assistant or servant, especially one working for a magician or scholar.",
-        "sentences": ["The wizard's famulus spent the afternoon cleaning the library and organizing scrolls."],
+        "meaning": "An assistant or helper, especially one working for a scholar.",
+        "sentences": ["The professor's famulus spent the afternoon cleaning the library and organizing scrolls."],
         "vocabulary_question": "Is a ███████ a powerful leader or an assistant/servant?"
     },
     {
@@ -9813,7 +9813,7 @@ const TWO_BEE_WORDS = [
     {
         "word": "selenite",
         "meaning": "A form of the mineral gypsum, typically occurring as transparent or translucent crystals.",
-        "sentences": ["The museum's mineral exhibit featured a massive, glowing wand of selenite."],
+        "sentences": ["The museum's mineral exhibit featured a massive, glowing column of selenite."],
         "vocabulary_question": "Is ████████ a type of dark volcanic rock or a clear, crystalline form of gypsum?"
     },
     {
@@ -11613,7 +11613,7 @@ const TWO_BEE_WORDS = [
     {
         "word": "vanquish",
         "meaning": "To defeat thoroughly.",
-        "sentences": ["In the final chapter, the hero manages to vanquish the dark sorcerer."],
+        "sentences": ["In the final game, our team managed to vanquish the champions."],
         "vocabulary_question": "Does to ████████ mean to lose a battle or to defeat someone thoroughly?"
     },
     {

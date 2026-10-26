@@ -60,8 +60,8 @@ export interface World {
 export const WORLDS: Record<WorldId, World> = {
   bee: {
     id: 'bee',
-    name: 'Buzzy Meadow',
-    tagline: "Buzz from flower to flower!",
+    name: 'Blessing Meadow',
+    tagline: 'Every flower sings God’s praise!',
     mascot: '🐝',
     sprinkles: ['🌻', '🍯', '🌼', '🐝'],
     vibe: 'neutral',
@@ -89,10 +89,10 @@ export const WORLDS: Record<WorldId, World> = {
   },
   space: {
     id: 'space',
-    name: 'Cosmic Quest',
-    tagline: 'Blast off across the stars!',
-    mascot: '🚀',
-    sprinkles: ['⭐', '🪐', '🌟', '👾'],
+    name: 'Starry Heavens',
+    tagline: 'The heavens declare the glory of God!',
+    mascot: '🌟',
+    sprinkles: ['⭐', '🌙', '🌟', '✨'],
     vibe: 'cool',
     dark: true,
     tokens: {
@@ -118,10 +118,10 @@ export const WORLDS: Record<WorldId, World> = {
   },
   unicorn: {
     id: 'unicorn',
-    name: 'Rainbow Kingdom',
-    tagline: 'Sparkle your way to victory!',
-    mascot: '🦄',
-    sprinkles: ['🌈', '✨', '💖', '⭐'],
+    name: 'Rainbow Promise',
+    tagline: 'God keeps every promise!',
+    mascot: '🕊️',
+    sprinkles: ['🌈', '🕊️', '💖', '🌿'],
     vibe: 'sweet',
     dark: false,
     tokens: {
@@ -147,8 +147,8 @@ export const WORLDS: Record<WorldId, World> = {
   },
   dino: {
     id: 'dino',
-    name: 'Dino Valley',
-    tagline: 'Stomp through prehistoric fun!',
+    name: 'Creation Valley',
+    tagline: 'Explore all the wonders God made!',
     mascot: '🦖',
     sprinkles: ['🌋', '🌿', '🦕', '🥚'],
     vibe: 'cool',
@@ -176,9 +176,9 @@ export const WORLDS: Record<WorldId, World> = {
   },
   ocean: {
     id: 'ocean',
-    name: 'Mermaid Cove',
-    tagline: 'Dive into an underwater adventure!',
-    mascot: '🧜‍♀️',
+    name: 'Sea of Galilee',
+    tagline: 'Come, be fishers of words!',
+    mascot: '🐟',
     sprinkles: ['🐠', '🐚', '🫧', '🐬'],
     vibe: 'sweet',
     dark: false,
@@ -205,10 +205,10 @@ export const WORLDS: Record<WorldId, World> = {
   },
   princess: {
     id: 'princess',
-    name: 'Sparkle Castle',
-    tagline: 'Rule your royal word kingdom!',
+    name: 'The King’s Castle',
+    tagline: 'You are a child of the King!',
     mascot: '👑',
-    sprinkles: ['🏰', '💎', '🌷', '✨'],
+    sprinkles: ['🏰', '👑', '🌷', '✝️'],
     vibe: 'sweet',
     dark: false,
     tokens: {
@@ -234,10 +234,10 @@ export const WORLDS: Record<WorldId, World> = {
   },
   jungle: {
     id: 'jungle',
-    name: 'Adventure Jungle',
-    tagline: 'Swing through leafy word trees!',
-    mascot: '🐵',
-    sprinkles: ['🌴', '🦜', '🍌', '🐆'],
+    name: 'Noah’s Ark',
+    tagline: 'Two by two, word by word!',
+    mascot: '🦒',
+    sprinkles: ['🚢', '🐘', '🦁', '🌈'],
     vibe: 'neutral',
     dark: false,
     tokens: {
@@ -263,10 +263,10 @@ export const WORLDS: Record<WorldId, World> = {
   },
   candy: {
     id: 'candy',
-    name: 'Candy Land',
-    tagline: 'A sweet treat for every word!',
-    mascot: '🍭',
-    sprinkles: ['🍬', '🧁', '🍩', '🌈'],
+    name: 'Milk & Honey',
+    tagline: 'A land of sweet promises!',
+    mascot: '🍯',
+    sprinkles: ['🍯', '🥛', '🍇', '🌾'],
     vibe: 'sweet',
     dark: false,
     tokens: {

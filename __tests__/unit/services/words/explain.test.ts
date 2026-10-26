@@ -5,9 +5,9 @@ const rule = (w: string, a?: string) => explain(w, a).rule
 const tip = (w: string, a?: string) => explain(w, a).tip
 
 describe('naming the mistake the child actually made', () => {
-  it('spots a missing magic e', () => {
+  it('spots a missing silent e', () => {
     expect(rule('hope', 'hop')).toBe('magic-e')
-    expect(tip('hope', 'hop')).toMatch(/magic e/)
+    expect(tip('hope', 'hop')).toMatch(/silent e/)
   })
 
   it('spots an e that should not be there', () => {
@@ -57,7 +57,7 @@ describe('when there is no attempt, it says what is interesting about the word',
     expect(rule('phone')).toBe('digraph-ph')
   })
 
-  it('magic e and y-as-a-vowel', () => {
+  it('silent e and y-as-a-vowel', () => {
     expect(rule('cake')).toBe('magic-e')
     // "happy" has a double p, and that is the more useful thing to say about
     // it — the y tip is for words whose y is the only oddity.
@@ -95,7 +95,7 @@ describe('it is always safe to show', () => {
   })
 
   it('never claims a rule the word does not follow', () => {
-    // "hop" has no magic e, no double, no digraph — it must not be told it has.
+    // "hop" has no silent e, no double, no digraph — it must not be told it has.
     const e = explain('hop')
     expect(['chunks', 'sound-out']).toContain(e.rule)
   })
