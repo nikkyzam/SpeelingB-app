@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useTheme } from '../../contexts/ThemeContext'
 import { useUser } from '../../contexts/UserContext'
@@ -6,6 +6,7 @@ import Button from '../../components/common/Button'
 import WorldPicker from '../../components/theme/WorldPicker'
 import WhoIsPlaying from '../../components/profile/WhoIsPlaying'
 import AdminUsers from '../../components/admin/AdminUsers'
+import AddChildAccount from '../../components/auth/AddChildAccount'
 import PrizeSetter from '../../components/challenge/PrizeSetter'
 import './Settings.css'
 import GrownUpGate from '../../components/common/GrownUpGate'
@@ -20,6 +21,8 @@ const Settings: React.FC = () => {
   const navigate = useNavigate()
   const [preferences, setPreferences] = usePreferences()
   const { learningFlow } = useProgress()
+  // Bumped when a child account is made, so the learners list reloads with them in it.
+  const [learnersVersion, setLearnersVersion] = useState(0)
 
   return (
     <div className="settings">
@@ -56,7 +59,10 @@ const Settings: React.FC = () => {
           <Button onClick={() => navigate('/progress')}>See learning progress</Button>
           <FamilyRewardsEditor />
           <section><h3>Sibling prizes</h3><p>Choose only a prize you have agreed to give. Team Relay lets children work together without a prize.</p><PrizeSetter /></section>
-          {user?.isAdmin && <section><h3>Manage learners</h3><AdminUsers /></section>}
+          <section><h3>Add a child</h3><p>Make a login for a child. You stay signed in.</p>
+            <AddChildAccount onCreated={() => setLearnersVersion((v) => v + 1)} />
+          </section>
+          {user?.isAdmin && <section><h3>Manage learners</h3><AdminUsers key={learnersVersion} /></section>}
           <section><h3>Account</h3><p>{user?.isGuest ? 'Guest progress stays in this browser. Use Save progress on Home to set up a grown-up account.' : `Signed in as ${user?.email || 'your family'}. Progress is saved to your account.`}</p>
             {!user?.isGuest && <Button variant="secondary" onClick={logout}>Log out</Button>}
           </section>

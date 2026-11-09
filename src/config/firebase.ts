@@ -4,7 +4,7 @@ import { getFirestore } from 'firebase/firestore';
 
 // Replace with your own config or use environment variables
 // For now, providing a template structure
-const firebaseConfig = {
+export const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
   authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
   projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,

@@ -11,6 +11,7 @@ import { useUserStore } from '../../stores/userStore';
 import FirebaseSync from '../persistence/FirebaseSync';
 import { clearUserData, forgetDeviceUser } from '../persistence/userKeys';
 import { refreshPrivateLists } from '../wordLists';
+import { loginEmail } from './childLogin';
 
 /**
  * A friendly first name from an email address, for accounts that never set a
@@ -73,7 +74,8 @@ export class AuthService {
 
   static async login(email: string, pass: string) {
     try {
-      const result = await signInWithEmailAndPassword(auth, email, pass);
+      // A child's login name ("josiah") is turned into the address it was made with.
+      const result = await signInWithEmailAndPassword(auth, loginEmail(email), pass);
       return result.user;
     } catch (error) {
       console.error('Login error:', error);

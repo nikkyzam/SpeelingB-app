@@ -50,6 +50,7 @@ const SPELLING_FILES = [
  */
 const NOT_SPELLING: Record<string, string> = {
   'components/auth/AuthModal.tsx': 'signing in — name, email, password',
+  'components/auth/AddChildAccount.tsx': 'a grown-up making a child login — name, login name, password',
   'components/profile/WhoIsPlaying/index.tsx': "the child's own name",
   'components/buddy/BuddyCard/index.tsx': 'naming the buddy',
   'components/admin/AdminUsers.tsx': "a grown-up's controls",

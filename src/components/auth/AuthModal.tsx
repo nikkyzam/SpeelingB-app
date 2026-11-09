@@ -3,38 +3,12 @@ import AuthService from '../../services/auth/AuthService';
 import Button from '../common/Button';
 import './AuthModal.css';
 import Dialog from '../common/Dialog';
+import { friendlyAuthError as friendlyError } from '../../services/auth/authErrors';
 
 interface AuthModalProps {
   isOpen: boolean;
   onClose: () => void;
 }
-
-/** Turn raw Firebase auth errors into friendly, plain-language messages. */
-const friendlyError = (err: any): string => {
-  const code: string = err?.code || '';
-  switch (code) {
-    case 'auth/email-already-in-use':
-      return 'That email already has an account. Try logging in instead. 🙂';
-    case 'auth/invalid-email':
-      return 'Hmm, that email doesn\'t look right. Please check it.';
-    case 'auth/weak-password':
-      return 'Please pick a password with at least 6 characters.';
-    case 'auth/missing-password':
-      return 'Please enter a password.';
-    case 'auth/invalid-credential':
-    case 'auth/wrong-password':
-    case 'auth/user-not-found':
-      return 'Wrong email or password. Please try again.';
-    case 'auth/too-many-requests':
-      return 'Too many tries — please wait a minute and try again.';
-    case 'auth/network-request-failed':
-      return 'Network problem. Please check your internet and try again.';
-    case 'auth/operation-not-allowed':
-      return 'Email sign-up isn\'t turned on yet for this app. Ask the person who set up the app for help.';
-    default:
-      return 'We could not sign in. Please try again with your grown-up.';
-  }
-};
 
 const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
   const [isLogin, setIsLogin] = useState(true);
@@ -110,14 +84,17 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
           )}
 
           <div className="form-group">
-            <label htmlFor="auth-email">Grown-up email</label>
+            <label htmlFor="auth-email">{isLogin ? 'Email or child’s login name' : 'Grown-up email'}</label>
             <input
-              id="auth-email" type="email"
+              id="auth-email" type={isLogin ? 'text' : 'email'}
+              autoCapitalize="none"
+              autoCorrect="off"
+              spellCheck={false}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              placeholder="you@example.com"
-              autoComplete="email"
+              placeholder={isLogin ? 'you@example.com or josiah' : 'you@example.com'}
+              autoComplete={isLogin ? "username" : "email"}
             />
           </div>
 
