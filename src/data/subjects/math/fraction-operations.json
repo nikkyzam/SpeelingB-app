@@ -1,0 +1,1684 @@
+{
+ "F": [
+  {
+   "id": "fo-F-49",
+   "prompt": "<span class=\"frac\"><span class=\"num\">7</span><span class=\"den\">9</span></span> − <span class=\"frac\"><span class=\"num\">4</span><span class=\"den\">9</span></span> =",
+   "category": "Add & subtract",
+   "explanation": "Subtract by adding the opposite: − 4/9 → + −4/9. The denominators already match (9). Add the tops: 7 + (−4) = 3, so 3/9. In simplest form: 1/3. Answer: <strong>1/3</strong>.",
+   "hint": "Make the denominators the same before you add or subtract.",
+   "kind": "fraction",
+   "answer": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "fo-F-50",
+   "prompt": "<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">8</span></span> + <span class=\"frac\"><span class=\"num\">7</span><span class=\"den\">8</span></span> =",
+   "category": "Add & subtract",
+   "explanation": "The denominators already match (8). Add the tops: 3 + 7 = 10, so 10/8. Simplify: 5/4 = 1 1/4. Answer: <strong>1 1/4</strong>.",
+   "hint": "Make the denominators the same before you add or subtract.",
+   "kind": "fraction",
+   "answer": [
+    5,
+    4
+   ]
+  },
+  {
+   "id": "fo-F-51",
+   "prompt": "(−<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">4</span></span>) − <span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">6</span></span> =",
+   "category": "Add & subtract",
+   "explanation": "Subtract by adding the opposite: − 5/6 → + −5/6. Common denominator 12: −3/4 = −9/12 and −5/6 = −10/12. Add the tops: −9 + (−10) = −19, so −19/12. Simplify: −19/12 = −1 7/12. Answer: <strong>−1 7/12</strong>.",
+   "hint": "Make the denominators the same before you add or subtract.",
+   "kind": "fraction",
+   "answer": [
+    -19,
+    12
+   ]
+  },
+  {
+   "id": "fo-F-52",
+   "prompt": "<span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">3</span></span> − (−<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">4</span></span>) =",
+   "category": "Add & subtract",
+   "explanation": "Subtracting a negative is the same as adding: − (−1/4) → + 1/4. Common denominator 12: 2/3 = 8/12 and 1/4 = 3/12. Add the tops: 8 + 3 = 11, so 11/12. In simplest form: 11/12. Answer: <strong>11/12</strong>.",
+   "hint": "Make the denominators the same before you add or subtract.",
+   "kind": "fraction",
+   "answer": [
+    11,
+    12
+   ]
+  },
+  {
+   "id": "fo-F-53",
+   "prompt": "(−<span class=\"frac\"><span class=\"num\">7</span><span class=\"den\">10</span></span>) + <span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">5</span></span> =",
+   "category": "Add & subtract",
+   "explanation": "Common denominator 10: −7/10 = −7/10 and 2/5 = 4/10. Add the tops: −7 + 4 = −3, so −3/10. In simplest form: −3/10. Answer: <strong>−3/10</strong>.",
+   "hint": "Make the denominators the same before you add or subtract.",
+   "kind": "fraction",
+   "answer": [
+    -3,
+    10
+   ]
+  },
+  {
+   "id": "fo-F-54",
+   "prompt": "3 − <span class=\"frac\"><span class=\"num\">11</span><span class=\"den\">4</span></span> =",
+   "category": "Add & subtract",
+   "explanation": "Subtract by adding the opposite: − 11/4 → + −11/4. Common denominator 4: 3 = 12/4 and −11/4 = −11/4. Add the tops: 12 + (−11) = 1, so 1/4. In simplest form: 1/4. Answer: <strong>1/4</strong>.",
+   "hint": "Make the denominators the same before you add or subtract.",
+   "kind": "fraction",
+   "answer": [
+    1,
+    4
+   ]
+  },
+  {
+   "id": "fo-F-55",
+   "prompt": "(−<span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">3</span></span>) − (−<span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">6</span></span>) =",
+   "category": "Add & subtract",
+   "explanation": "Subtracting a negative is the same as adding: − (−5/6) → + 5/6. Common denominator 6: −2/3 = −4/6 and 5/6 = 5/6. Add the tops: −4 + 5 = 1, so 1/6. In simplest form: 1/6. Answer: <strong>1/6</strong>.",
+   "hint": "Make the denominators the same before you add or subtract.",
+   "kind": "fraction",
+   "answer": [
+    1,
+    6
+   ]
+  },
+  {
+   "id": "fo-F-56",
+   "prompt": "4<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">6</span></span> + (−2<span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">6</span></span>) =",
+   "category": "Add & subtract",
+   "explanation": "Change mixed numbers to improper fractions: 4 1/6 = 25/6 and −2 5/6 = −17/6. The denominators already match (6). Add the tops: 25 + (−17) = 8, so 8/6. Simplify: 4/3 = 1 1/3. Answer: <strong>1 1/3</strong>.",
+   "hint": "Make the denominators the same before you add or subtract.",
+   "kind": "fraction",
+   "answer": [
+    4,
+    3
+   ]
+  },
+  {
+   "id": "fo-F-57",
+   "prompt": "1<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">8</span></span> + (−4<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>) =",
+   "category": "Add & subtract",
+   "explanation": "Change mixed numbers to improper fractions: 1 3/8 = 11/8 and −4 1/2 = −9/2. Common denominator 8: 11/8 = 11/8 and −9/2 = −36/8. Add the tops: 11 + (−36) = −25, so −25/8. Simplify: −25/8 = −3 1/8. Answer: <strong>−3 1/8</strong>.",
+   "hint": "Make the denominators the same before you add or subtract.",
+   "kind": "fraction",
+   "answer": [
+    -25,
+    8
+   ]
+  },
+  {
+   "id": "fo-F-58",
+   "prompt": "(−2<span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">3</span></span>) + (−1<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">4</span></span>) =",
+   "category": "Add & subtract",
+   "explanation": "Change mixed numbers to improper fractions: −2 2/3 = −8/3 and −1 3/4 = −7/4. Common denominator 12: −8/3 = −32/12 and −7/4 = −21/12. Add the tops: −32 + (−21) = −53, so −53/12. Simplify: −53/12 = −4 5/12. Answer: <strong>−4 5/12</strong>.",
+   "hint": "Make the denominators the same before you add or subtract.",
+   "kind": "fraction",
+   "answer": [
+    -53,
+    12
+   ]
+  },
+  {
+   "id": "fo-F-59",
+   "prompt": "(−1<span class=\"frac\"><span class=\"num\">4</span><span class=\"den\">5</span></span>) − 2<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> =",
+   "category": "Add & subtract",
+   "explanation": "Change mixed numbers to improper fractions: −1 4/5 = −9/5 and 2 1/2 = 5/2. Subtract by adding the opposite: − 5/2 → + −5/2. Common denominator 10: −9/5 = −18/10 and −5/2 = −25/10. Add the tops: −18 + (−25) = −43, so −43/10. Simplify: −43/10 = −4 3/10. Answer: <strong>−4 3/10</strong>.",
+   "hint": "Make the denominators the same before you add or subtract.",
+   "kind": "fraction",
+   "answer": [
+    -43,
+    10
+   ]
+  },
+  {
+   "id": "fo-F-60",
+   "prompt": "3<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">4</span></span> − (−1<span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">3</span></span>) =",
+   "category": "Add & subtract",
+   "explanation": "Change mixed numbers to improper fractions: 3 1/4 = 13/4 and −1 2/3 = −5/3. Subtracting a negative is the same as adding: − (−5/3) → + 5/3. Common denominator 12: 13/4 = 39/12 and 5/3 = 20/12. Add the tops: 39 + 20 = 59, so 59/12. Simplify: 59/12 = 4 11/12. Answer: <strong>4 11/12</strong>.",
+   "hint": "Make the denominators the same before you add or subtract.",
+   "kind": "fraction",
+   "answer": [
+    59,
+    12
+   ]
+  },
+  {
+   "id": "fo-F-61",
+   "prompt": "5<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">3</span></span> − <span class=\"frac\"><span class=\"num\">7</span><span class=\"den\">9</span></span> =",
+   "category": "Add & subtract",
+   "explanation": "Change mixed numbers to improper fractions: 5 1/3 = 16/3. Subtract by adding the opposite: − 7/9 → + −7/9. Common denominator 9: 16/3 = 48/9 and −7/9 = −7/9. Add the tops: 48 + (−7) = 41, so 41/9. Simplify: 41/9 = 4 5/9. Answer: <strong>4 5/9</strong>.",
+   "hint": "Make the denominators the same before you add or subtract.",
+   "kind": "fraction",
+   "answer": [
+    41,
+    9
+   ]
+  },
+  {
+   "id": "fo-F-62",
+   "prompt": "−<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">5</span></span> · <span class=\"frac\"><span class=\"num\">10</span><span class=\"den\">9</span></span> =",
+   "category": "Multiply & divide",
+   "explanation": "Multiply tops and bottoms: −3/5 × 10/9 = −30/45. One negative → the answer is negative. In simplest form: −2/3. Answer: <strong>−2/3</strong>.",
+   "hint": "Change mixed numbers to improper fractions first, then multiply straight across.",
+   "kind": "fraction",
+   "answer": [
+    -2,
+    3
+   ]
+  },
+  {
+   "id": "fo-F-63",
+   "prompt": "−1<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">3</span></span> · −2<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">4</span></span> =",
+   "category": "Multiply & divide",
+   "explanation": "Change mixed numbers to improper fractions: −1 1/3 = −4/3 and −2 1/4 = −9/4. Multiply tops and bottoms: −4/3 × −9/4 = 36/12. Negative × negative is positive. That is 3. Answer: <strong>3</strong>.",
+   "hint": "Change mixed numbers to improper fractions first, then multiply straight across.",
+   "kind": "fraction",
+   "answer": [
+    3,
+    1
+   ]
+  },
+  {
+   "id": "fo-F-64",
+   "prompt": "2<span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">5</span></span> · −1<span class=\"frac\"><span class=\"num\">7</span><span class=\"den\">8</span></span> =",
+   "category": "Multiply & divide",
+   "explanation": "Change mixed numbers to improper fractions: 2 2/5 = 12/5 and −1 7/8 = −15/8. Multiply tops and bottoms: 12/5 × −15/8 = −180/40. One negative → the answer is negative. Simplify: −9/2 = −4 1/2. Answer: <strong>−4 1/2</strong>.",
+   "hint": "Change mixed numbers to improper fractions first, then multiply straight across.",
+   "kind": "fraction",
+   "answer": [
+    -9,
+    2
+   ]
+  },
+  {
+   "id": "fo-F-65",
+   "prompt": "−3 · 2<span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">6</span></span> =",
+   "category": "Multiply & divide",
+   "explanation": "Change mixed numbers to improper fractions: 2 5/6 = 17/6. Multiply tops and bottoms: −3 × 17/6 = −51/6. One negative → the answer is negative. Simplify: −17/2 = −8 1/2. Answer: <strong>−8 1/2</strong>.",
+   "hint": "Change mixed numbers to improper fractions first, then multiply straight across.",
+   "kind": "fraction",
+   "answer": [
+    -17,
+    2
+   ]
+  },
+  {
+   "id": "fo-F-66",
+   "prompt": "−<span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">6</span></span> ÷ <span class=\"frac\"><span class=\"num\">10</span><span class=\"den\">3</span></span> =",
+   "category": "Multiply & divide",
+   "explanation": "Keep, change, flip: ÷ 10/3 becomes × 3/10. Multiply tops and bottoms: −5/6 × 3/10 = −15/60. One negative → the answer is negative. In simplest form: −1/4. Answer: <strong>−1/4</strong>.",
+   "hint": "Keep the first fraction, change ÷ to ×, flip the second.",
+   "kind": "fraction",
+   "answer": [
+    -1,
+    4
+   ]
+  },
+  {
+   "id": "fo-F-67",
+   "prompt": "−<span class=\"frac\"><span class=\"num\">4</span><span class=\"den\">7</span></span> ÷ −<span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">3</span></span> =",
+   "category": "Multiply & divide",
+   "explanation": "Keep, change, flip: ÷ −2/3 becomes × −3/2. Multiply tops and bottoms: −4/7 × −3/2 = 12/14. Negative × negative is positive. In simplest form: 6/7. Answer: <strong>6/7</strong>.",
+   "hint": "Keep the first fraction, change ÷ to ×, flip the second.",
+   "kind": "fraction",
+   "answer": [
+    6,
+    7
+   ]
+  },
+  {
+   "id": "fo-F-68",
+   "prompt": "2<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> ÷ −1<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">4</span></span> =",
+   "category": "Multiply & divide",
+   "explanation": "Change mixed numbers to improper fractions: 2 1/2 = 5/2 and −1 1/4 = −5/4. Keep, change, flip: ÷ −5/4 becomes × −4/5. Multiply tops and bottoms: 5/2 × −4/5 = −20/10. One negative → the answer is negative. That is −2. Answer: <strong>−2</strong>.",
+   "hint": "Keep the first fraction, change ÷ to ×, flip the second.",
+   "kind": "fraction",
+   "answer": [
+    -2,
+    1
+   ]
+  },
+  {
+   "id": "fo-F-69",
+   "prompt": "−4<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> ÷ 6 =",
+   "category": "Multiply & divide",
+   "explanation": "Change mixed numbers to improper fractions: −4 1/2 = −9/2. Keep, change, flip: ÷ 6 becomes × 1/6. Multiply tops and bottoms: −9/2 × 1/6 = −9/12. One negative → the answer is negative. In simplest form: −3/4. Answer: <strong>−3/4</strong>.",
+   "hint": "Keep the first fraction, change ÷ to ×, flip the second.",
+   "kind": "fraction",
+   "answer": [
+    -3,
+    4
+   ]
+  },
+  {
+   "id": "fo-F-70",
+   "prompt": "−3 ÷ −1<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">5</span></span> =",
+   "category": "Multiply & divide",
+   "explanation": "Change mixed numbers to improper fractions: −1 1/5 = −6/5. Keep, change, flip: ÷ −6/5 becomes × −5/6. Multiply tops and bottoms: −3 × −5/6 = 15/6. Negative × negative is positive. Simplify: 5/2 = 2 1/2. Answer: <strong>2 1/2</strong>.",
+   "hint": "Keep the first fraction, change ÷ to ×, flip the second.",
+   "kind": "fraction",
+   "answer": [
+    5,
+    2
+   ]
+  },
+  {
+   "id": "fo-F-71",
+   "prompt": "1<span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">8</span></span> ÷ 3<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">4</span></span> =",
+   "category": "Multiply & divide",
+   "explanation": "Change mixed numbers to improper fractions: 1 5/8 = 13/8 and 3 1/4 = 13/4. Keep, change, flip: ÷ 13/4 becomes × 4/13. Multiply tops and bottoms: 13/8 × 4/13 = 52/104. In simplest form: 1/2. Answer: <strong>1/2</strong>.",
+   "hint": "Keep the first fraction, change ÷ to ×, flip the second.",
+   "kind": "fraction",
+   "answer": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "fo-F-72",
+   "prompt": "−2<span class=\"frac\"><span class=\"num\">4</span><span class=\"den\">9</span></span> ÷ 1<span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">6</span></span> =",
+   "category": "Multiply & divide",
+   "explanation": "Change mixed numbers to improper fractions: −2 4/9 = −22/9 and 1 5/6 = 11/6. Keep, change, flip: ÷ 11/6 becomes × 6/11. Multiply tops and bottoms: −22/9 × 6/11 = −132/99. One negative → the answer is negative. Simplify: −4/3 = −1 1/3. Answer: <strong>−1 1/3</strong>.",
+   "hint": "Keep the first fraction, change ÷ to ×, flip the second.",
+   "kind": "fraction",
+   "answer": [
+    -4,
+    3
+   ]
+  },
+  {
+   "id": "fo-F-73",
+   "prompt": "A trail is 3 1/2 miles long. Josiah has walked 1 3/4 miles. How many miles are left?",
+   "category": "Word problems",
+   "explanation": "3 1/2 − 1 3/4 = 14/4 − 7/4 = 7/4 = <strong>1 3/4</strong> miles.",
+   "kind": "fraction",
+   "answer": [
+    7,
+    4
+   ]
+  },
+  {
+   "id": "fo-F-74",
+   "prompt": "A recipe needs 2/3 cup of sugar. You make 2 1/2 batches. How many cups of sugar?",
+   "category": "Word problems",
+   "explanation": "2/3 × 5/2 = 10/6 = 5/3 = <strong>1 2/3</strong> cups.",
+   "kind": "fraction",
+   "answer": [
+    5,
+    3
+   ]
+  },
+  {
+   "id": "fo-F-75",
+   "prompt": "You have 4 1/2 pizzas and give each friend 3/4 of a pizza. How many friends get pizza?",
+   "category": "Word problems",
+   "explanation": "4 1/2 ÷ 3/4 = 9/2 × 4/3 = 36/6 = <strong>6</strong> friends.",
+   "kind": "fraction",
+   "answer": [
+    6,
+    1
+   ]
+  },
+  {
+   "id": "fo-F-76",
+   "prompt": "The temperature was −2 1/4 °F at night and rose 5 1/2 degrees by noon. What was the noon temperature?",
+   "category": "Word problems",
+   "explanation": "−9/4 + 22/4 = 13/4 = <strong>3 1/4</strong> °F.",
+   "kind": "fraction",
+   "answer": [
+    13,
+    4
+   ]
+  }
+ ],
+ "A": [
+  {
+   "id": "fo-A-1",
+   "label": "1",
+   "prompt": "<span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">4</span></span> − <span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">4</span></span> =",
+   "category": "Add & subtract",
+   "explanation": "Subtract by adding the opposite: − 3/4 → + −3/4. The denominators already match (4). Add the tops: 5 + (−3) = 2, so 2/4. In simplest form: 1/2. Answer: <strong>1/2</strong>.",
+   "hint": "Make the denominators the same before you add or subtract.",
+   "kind": "fraction",
+   "answer": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "fo-A-2",
+   "label": "2",
+   "prompt": "<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">2</span></span> − <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> =",
+   "category": "Add & subtract",
+   "explanation": "Subtract by adding the opposite: − 1/2 → + −1/2. The denominators already match (2). Add the tops: 3 + (−1) = 2, so 2/2. That is 1. Answer: <strong>1</strong>.",
+   "hint": "Make the denominators the same before you add or subtract.",
+   "kind": "fraction",
+   "answer": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "fo-A-3",
+   "label": "3",
+   "prompt": "<span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">5</span></span> + <span class=\"frac\"><span class=\"num\">4</span><span class=\"den\">5</span></span> =",
+   "category": "Add & subtract",
+   "explanation": "The denominators already match (5). Add the tops: 2 + 4 = 6, so 6/5. Simplify: 6/5 = 1 1/5. Answer: <strong>1 1/5</strong>.",
+   "hint": "Make the denominators the same before you add or subtract.",
+   "kind": "fraction",
+   "answer": [
+    6,
+    5
+   ]
+  },
+  {
+   "id": "fo-A-4",
+   "label": "4",
+   "prompt": "<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">3</span></span> − <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">3</span></span> =",
+   "category": "Add & subtract",
+   "explanation": "Subtract by adding the opposite: − 1/3 → + −1/3. The denominators already match (3). Add the tops: 1 + (−1) = 0, so 0/3. That is 0. Answer: <strong>0</strong>.",
+   "hint": "Make the denominators the same before you add or subtract.",
+   "kind": "fraction",
+   "answer": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "fo-A-5",
+   "label": "5",
+   "prompt": "<span class=\"frac\"><span class=\"num\">6</span><span class=\"den\">6</span></span> − <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">6</span></span> =",
+   "category": "Add & subtract",
+   "explanation": "Subtract by adding the opposite: − 1/6 → + −1/6. The denominators already match (6). Add the tops: 6 + (−1) = 5, so 5/6. In simplest form: 5/6. Answer: <strong>5/6</strong>.",
+   "hint": "Make the denominators the same before you add or subtract.",
+   "kind": "fraction",
+   "answer": [
+    5,
+    6
+   ]
+  },
+  {
+   "id": "fo-A-6",
+   "label": "6",
+   "prompt": "<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> − <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> =",
+   "category": "Add & subtract",
+   "explanation": "Subtract by adding the opposite: − 1/2 → + −1/2. The denominators already match (2). Add the tops: 1 + (−1) = 0, so 0/2. That is 0. Answer: <strong>0</strong>.",
+   "hint": "Make the denominators the same before you add or subtract.",
+   "kind": "fraction",
+   "answer": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "fo-A-7",
+   "label": "7",
+   "prompt": "<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">5</span></span> + <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">5</span></span> =",
+   "category": "Add & subtract",
+   "explanation": "The denominators already match (5). Add the tops: 1 + 1 = 2, so 2/5. In simplest form: 2/5. Answer: <strong>2/5</strong>.",
+   "hint": "Make the denominators the same before you add or subtract.",
+   "kind": "fraction",
+   "answer": [
+    2,
+    5
+   ]
+  },
+  {
+   "id": "fo-A-8",
+   "label": "8",
+   "prompt": "<span class=\"frac\"><span class=\"num\">7</span><span class=\"den\">6</span></span> − <span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">6</span></span> =",
+   "category": "Add & subtract",
+   "explanation": "Subtract by adding the opposite: − 5/6 → + −5/6. The denominators already match (6). Add the tops: 7 + (−5) = 2, so 2/6. In simplest form: 1/3. Answer: <strong>1/3</strong>.",
+   "hint": "Make the denominators the same before you add or subtract.",
+   "kind": "fraction",
+   "answer": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "fo-A-9",
+   "label": "9",
+   "prompt": "(−<span class=\"frac\"><span class=\"num\">4</span><span class=\"den\">5</span></span>) − <span class=\"frac\"><span class=\"num\">7</span><span class=\"den\">8</span></span> =",
+   "category": "Add & subtract",
+   "explanation": "Subtract by adding the opposite: − 7/8 → + −7/8. Common denominator 40: −4/5 = −32/40 and −7/8 = −35/40. Add the tops: −32 + (−35) = −67, so −67/40. Simplify: −67/40 = −1 27/40. Answer: <strong>−1 27/40</strong>.",
+   "hint": "Make the denominators the same before you add or subtract.",
+   "kind": "fraction",
+   "answer": [
+    -67,
+    40
+   ]
+  },
+  {
+   "id": "fo-A-10",
+   "label": "10",
+   "prompt": "<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">3</span></span> − (−<span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">3</span></span>) =",
+   "category": "Add & subtract",
+   "explanation": "Subtracting a negative is the same as adding: − (−5/3) → + 5/3. The denominators already match (3). Add the tops: 1 + 5 = 6, so 6/3. That is 2. Answer: <strong>2</strong>.",
+   "hint": "Make the denominators the same before you add or subtract.",
+   "kind": "fraction",
+   "answer": [
+    2,
+    1
+   ]
+  },
+  {
+   "id": "fo-A-11",
+   "label": "11",
+   "prompt": "(−<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">3</span></span>) + <span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">8</span></span> =",
+   "category": "Add & subtract",
+   "explanation": "Common denominator 24: −1/3 = −8/24 and 3/8 = 9/24. Add the tops: −8 + 9 = 1, so 1/24. In simplest form: 1/24. Answer: <strong>1/24</strong>.",
+   "hint": "Make the denominators the same before you add or subtract.",
+   "kind": "fraction",
+   "answer": [
+    1,
+    24
+   ]
+  },
+  {
+   "id": "fo-A-12",
+   "label": "12",
+   "prompt": "(−<span class=\"frac\"><span class=\"num\">10</span><span class=\"den\">7</span></span>) + <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">6</span></span> =",
+   "category": "Add & subtract",
+   "explanation": "Common denominator 42: −10/7 = −60/42 and 1/6 = 7/42. Add the tops: −60 + 7 = −53, so −53/42. Simplify: −53/42 = −1 11/42. Answer: <strong>−1 11/42</strong>.",
+   "tip": "Decide the sign first and write it down, so it can’t get lost: same signs → positive, different signs → negative.",
+   "hint": "Make the denominators the same before you add or subtract.",
+   "kind": "fraction",
+   "answer": [
+    -53,
+    42
+   ]
+  },
+  {
+   "id": "fo-A-13",
+   "label": "13",
+   "prompt": "<span class=\"frac\"><span class=\"num\">9</span><span class=\"den\">5</span></span> + (−<span class=\"frac\"><span class=\"num\">4</span><span class=\"den\">3</span></span>) =",
+   "category": "Add & subtract",
+   "explanation": "Common denominator 15: 9/5 = 27/15 and −4/3 = −20/15. Add the tops: 27 + (−20) = 7, so 7/15. In simplest form: 7/15. Answer: <strong>7/15</strong>.",
+   "hint": "Make the denominators the same before you add or subtract.",
+   "kind": "fraction",
+   "answer": [
+    7,
+    15
+   ]
+  },
+  {
+   "id": "fo-A-14",
+   "label": "14",
+   "prompt": "2 − <span class=\"frac\"><span class=\"num\">13</span><span class=\"den\">8</span></span> =",
+   "category": "Add & subtract",
+   "explanation": "Subtract by adding the opposite: − 13/8 → + −13/8. Common denominator 8: 2 = 16/8 and −13/8 = −13/8. Add the tops: 16 + (−13) = 3, so 3/8. In simplest form: 3/8. Answer: <strong>3/8</strong>.",
+   "hint": "Make the denominators the same before you add or subtract.",
+   "kind": "fraction",
+   "answer": [
+    3,
+    8
+   ]
+  },
+  {
+   "id": "fo-A-15",
+   "label": "15",
+   "prompt": "<span class=\"frac\"><span class=\"num\">9</span><span class=\"den\">5</span></span> − <span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">8</span></span> =",
+   "category": "Add & subtract",
+   "explanation": "Subtract by adding the opposite: − 5/8 → + −5/8. Common denominator 40: 9/5 = 72/40 and −5/8 = −25/40. Add the tops: 72 + (−25) = 47, so 47/40. Simplify: 47/40 = 1 7/40. Answer: <strong>1 7/40</strong>.",
+   "hint": "Make the denominators the same before you add or subtract.",
+   "kind": "fraction",
+   "answer": [
+    47,
+    40
+   ]
+  },
+  {
+   "id": "fo-A-16",
+   "label": "16",
+   "prompt": "(−<span class=\"frac\"><span class=\"num\">4</span><span class=\"den\">3</span></span>) − (−<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">2</span></span>) =",
+   "category": "Add & subtract",
+   "explanation": "Subtracting a negative is the same as adding: − (−3/2) → + 3/2. Common denominator 6: −4/3 = −8/6 and 3/2 = 9/6. Add the tops: −8 + 9 = 1, so 1/6. In simplest form: 1/6. Answer: <strong>1/6</strong>.",
+   "hint": "Make the denominators the same before you add or subtract.",
+   "kind": "fraction",
+   "answer": [
+    1,
+    6
+   ]
+  },
+  {
+   "id": "fo-A-17",
+   "label": "17",
+   "prompt": "(−1) + (−2<span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">5</span></span>) =",
+   "category": "Add & subtract",
+   "explanation": "Change mixed numbers to improper fractions: −2 2/5 = −12/5. Common denominator 5: −1 = −5/5 and −12/5 = −12/5. Add the tops: −5 + (−12) = −17, so −17/5. Simplify: −17/5 = −3 2/5. Answer: <strong>−3 2/5</strong>.",
+   "hint": "Make the denominators the same before you add or subtract.",
+   "kind": "fraction",
+   "answer": [
+    -17,
+    5
+   ]
+  },
+  {
+   "id": "fo-A-18",
+   "label": "18",
+   "prompt": "(−3<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">5</span></span>) − 4<span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">5</span></span> =",
+   "category": "Add & subtract",
+   "explanation": "Change mixed numbers to improper fractions: −3 3/5 = −18/5 and 4 2/5 = 22/5. Subtract by adding the opposite: − 22/5 → + −22/5. The denominators already match (5). Add the tops: −18 + (−22) = −40, so −40/5. That is −8. Answer: <strong>−8</strong>.",
+   "hint": "Make the denominators the same before you add or subtract.",
+   "kind": "fraction",
+   "answer": [
+    -8,
+    1
+   ]
+  },
+  {
+   "id": "fo-A-19",
+   "label": "19",
+   "prompt": "3<span class=\"frac\"><span class=\"num\">6</span><span class=\"den\">7</span></span> + (−1<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">7</span></span>) =",
+   "category": "Add & subtract",
+   "explanation": "Change mixed numbers to improper fractions: 3 6/7 = 27/7 and −1 1/7 = −8/7. The denominators already match (7). Add the tops: 27 + (−8) = 19, so 19/7. Simplify: 19/7 = 2 5/7. Answer: <strong>2 5/7</strong>.",
+   "hint": "Make the denominators the same before you add or subtract.",
+   "kind": "fraction",
+   "answer": [
+    19,
+    7
+   ]
+  },
+  {
+   "id": "fo-A-20",
+   "label": "20",
+   "prompt": "1<span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">7</span></span> + (−3<span class=\"frac\"><span class=\"num\">4</span><span class=\"den\">7</span></span>) =",
+   "category": "Add & subtract",
+   "explanation": "Change mixed numbers to improper fractions: 1 2/7 = 9/7 and −3 4/7 = −25/7. The denominators already match (7). Add the tops: 9 + (−25) = −16, so −16/7. Simplify: −16/7 = −2 2/7. Answer: <strong>−2 2/7</strong>.",
+   "tip": "Bigger negative part wins: 3 4/7 is more than 1 2/7, so the answer is negative. Then subtract 3 4/7 − 1 2/7 = 2 2/7.",
+   "hint": "Make the denominators the same before you add or subtract.",
+   "kind": "fraction",
+   "answer": [
+    -16,
+    7
+   ]
+  },
+  {
+   "id": "fo-A-21",
+   "label": "21",
+   "prompt": "2<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">3</span></span> + (−1<span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">3</span></span>) =",
+   "category": "Add & subtract",
+   "explanation": "Change mixed numbers to improper fractions: 2 1/3 = 7/3 and −1 2/3 = −5/3. The denominators already match (3). Add the tops: 7 + (−5) = 2, so 2/3. In simplest form: 2/3. Answer: <strong>2/3</strong>.",
+   "hint": "Make the denominators the same before you add or subtract.",
+   "kind": "fraction",
+   "answer": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "fo-A-22",
+   "label": "22",
+   "prompt": "(−1<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">4</span></span>) + (−3<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">4</span></span>) =",
+   "category": "Add & subtract",
+   "explanation": "Change mixed numbers to improper fractions: −1 3/4 = −7/4 and −3 3/4 = −15/4. The denominators already match (4). Add the tops: −7 + (−15) = −22, so −22/4. Simplify: −11/2 = −5 1/2. Answer: <strong>−5 1/2</strong>.",
+   "tip": "Two negatives added stay negative — keep the minus sign in the answer.",
+   "hint": "Make the denominators the same before you add or subtract.",
+   "kind": "fraction",
+   "answer": [
+    -11,
+    2
+   ]
+  },
+  {
+   "id": "fo-A-23",
+   "label": "23",
+   "prompt": "(−1<span class=\"frac\"><span class=\"num\">7</span><span class=\"den\">8</span></span>) + (−3<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>) =",
+   "category": "Add & subtract",
+   "explanation": "Change mixed numbers to improper fractions: −1 7/8 = −15/8 and −3 1/2 = −7/2. Common denominator 8: −15/8 = −15/8 and −7/2 = −28/8. Add the tops: −15 + (−28) = −43, so −43/8. Simplify: −43/8 = −5 3/8. Answer: <strong>−5 3/8</strong>.",
+   "hint": "Make the denominators the same before you add or subtract.",
+   "kind": "fraction",
+   "answer": [
+    -43,
+    8
+   ]
+  },
+  {
+   "id": "fo-A-24",
+   "label": "24",
+   "prompt": "(−2<span class=\"frac\"><span class=\"num\">7</span><span class=\"den\">8</span></span>) + (−1<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>) =",
+   "category": "Add & subtract",
+   "explanation": "Change mixed numbers to improper fractions: −2 7/8 = −23/8 and −1 1/2 = −3/2. Common denominator 8: −23/8 = −23/8 and −3/2 = −12/8. Add the tops: −23 + (−12) = −35, so −35/8. Simplify: −35/8 = −4 3/8. Answer: <strong>−4 3/8</strong>.",
+   "hint": "Make the denominators the same before you add or subtract.",
+   "kind": "fraction",
+   "answer": [
+    -35,
+    8
+   ]
+  },
+  {
+   "id": "fo-A-25",
+   "label": "25",
+   "prompt": "(−2<span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">6</span></span>) − (−1<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">4</span></span>) =",
+   "category": "Add & subtract",
+   "explanation": "Change mixed numbers to improper fractions: −2 5/6 = −17/6 and −1 1/4 = −5/4. Subtracting a negative is the same as adding: − (−5/4) → + 5/4. Common denominator 12: −17/6 = −34/12 and 5/4 = 15/12. Add the tops: −34 + 15 = −19, so −19/12. Simplify: −19/12 = −1 7/12. Answer: <strong>−1 7/12</strong>.",
+   "hint": "Make the denominators the same before you add or subtract.",
+   "kind": "fraction",
+   "answer": [
+    -19,
+    12
+   ]
+  },
+  {
+   "id": "fo-A-26",
+   "label": "26",
+   "prompt": "(−3<span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">8</span></span>) − 4<span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">5</span></span> =",
+   "category": "Add & subtract",
+   "explanation": "Change mixed numbers to improper fractions: −3 5/8 = −29/8 and 4 2/5 = 22/5. Subtract by adding the opposite: − 22/5 → + −22/5. Common denominator 40: −29/8 = −145/40 and −22/5 = −176/40. Add the tops: −145 + (−176) = −321, so −321/40. Simplify: −321/40 = −8 1/40. Answer: <strong>−8 1/40</strong>.",
+   "hint": "Make the denominators the same before you add or subtract.",
+   "kind": "fraction",
+   "answer": [
+    -321,
+    40
+   ]
+  },
+  {
+   "id": "fo-A-27",
+   "label": "27",
+   "prompt": "1<span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">5</span></span> − (−3<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">4</span></span>) =",
+   "category": "Add & subtract",
+   "explanation": "Change mixed numbers to improper fractions: 1 2/5 = 7/5 and −3 3/4 = −15/4. Subtracting a negative is the same as adding: − (−15/4) → + 15/4. Common denominator 20: 7/5 = 28/20 and 15/4 = 75/20. Add the tops: 28 + 75 = 103, so 103/20. Simplify: 103/20 = 5 3/20. Answer: <strong>5 3/20</strong>.",
+   "hint": "Make the denominators the same before you add or subtract.",
+   "kind": "fraction",
+   "answer": [
+    103,
+    20
+   ]
+  },
+  {
+   "id": "fo-A-28",
+   "label": "28",
+   "prompt": "2<span class=\"frac\"><span class=\"num\">4</span><span class=\"den\">5</span></span> − <span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">8</span></span> =",
+   "category": "Add & subtract",
+   "explanation": "Change mixed numbers to improper fractions: 2 4/5 = 14/5. Subtract by adding the opposite: − 5/8 → + −5/8. Common denominator 40: 14/5 = 112/40 and −5/8 = −25/40. Add the tops: 112 + (−25) = 87, so 87/40. Simplify: 87/40 = 2 7/40. Answer: <strong>2 7/40</strong>.",
+   "hint": "Make the denominators the same before you add or subtract.",
+   "kind": "fraction",
+   "answer": [
+    87,
+    40
+   ]
+  }
+ ],
+ "M": [
+  {
+   "id": "fo-M-29",
+   "label": "1",
+   "prompt": "−<span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">4</span></span> · <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">3</span></span> =",
+   "category": "Multiply & divide",
+   "explanation": "Multiply tops and bottoms: −5/4 × 1/3 = −5/12. One negative → the answer is negative. In simplest form: −5/12. Answer: <strong>−5/12</strong>.",
+   "hint": "Change mixed numbers to improper fractions first, then multiply straight across.",
+   "kind": "fraction",
+   "answer": [
+    -5,
+    12
+   ]
+  },
+  {
+   "id": "fo-M-30",
+   "label": "2",
+   "prompt": "<span class=\"frac\"><span class=\"num\">8</span><span class=\"den\">7</span></span> · <span class=\"frac\"><span class=\"num\">7</span><span class=\"den\">10</span></span> =",
+   "category": "Multiply & divide",
+   "explanation": "Multiply tops and bottoms: 8/7 × 7/10 = 56/70. In simplest form: 4/5. Answer: <strong>4/5</strong>.",
+   "hint": "Change mixed numbers to improper fractions first, then multiply straight across.",
+   "kind": "fraction",
+   "answer": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "fo-M-31",
+   "label": "3",
+   "prompt": "<span class=\"frac\"><span class=\"num\">4</span><span class=\"den\">9</span></span> · <span class=\"frac\"><span class=\"num\">7</span><span class=\"den\">4</span></span> =",
+   "category": "Multiply & divide",
+   "explanation": "Multiply tops and bottoms: 4/9 × 7/4 = 28/36. In simplest form: 7/9. Answer: <strong>7/9</strong>.",
+   "hint": "Change mixed numbers to improper fractions first, then multiply straight across.",
+   "kind": "fraction",
+   "answer": [
+    7,
+    9
+   ]
+  },
+  {
+   "id": "fo-M-32",
+   "label": "4",
+   "prompt": "−<span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">3</span></span> · <span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">4</span></span> =",
+   "category": "Multiply & divide",
+   "explanation": "Multiply tops and bottoms: −2/3 × 5/4 = −10/12. One negative → the answer is negative. In simplest form: −5/6. Answer: <strong>−5/6</strong>.",
+   "hint": "Change mixed numbers to improper fractions first, then multiply straight across.",
+   "kind": "fraction",
+   "answer": [
+    -5,
+    6
+   ]
+  },
+  {
+   "id": "fo-M-33",
+   "label": "5",
+   "prompt": "−2 · <span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">7</span></span> =",
+   "category": "Multiply & divide",
+   "explanation": "Multiply tops and bottoms: −2 × 3/7 = −6/7. One negative → the answer is negative. In simplest form: −6/7. Answer: <strong>−6/7</strong>.",
+   "hint": "Change mixed numbers to improper fractions first, then multiply straight across.",
+   "kind": "fraction",
+   "answer": [
+    -6,
+    7
+   ]
+  },
+  {
+   "id": "fo-M-34",
+   "label": "6",
+   "prompt": "−2<span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">3</span></span> · 4<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">10</span></span> =",
+   "category": "Multiply & divide",
+   "explanation": "Change mixed numbers to improper fractions: −2 2/3 = −8/3 and 4 1/10 = 41/10. Multiply tops and bottoms: −8/3 × 41/10 = −328/30. One negative → the answer is negative. Simplify: −164/15 = −10 14/15. Answer: <strong>−10 14/15</strong>.",
+   "hint": "Change mixed numbers to improper fractions first, then multiply straight across.",
+   "kind": "fraction",
+   "answer": [
+    -164,
+    15
+   ]
+  },
+  {
+   "id": "fo-M-35",
+   "label": "7",
+   "prompt": "−2<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">5</span></span> · −1<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">4</span></span> =",
+   "category": "Multiply & divide",
+   "explanation": "Change mixed numbers to improper fractions: −2 1/5 = −11/5 and −1 3/4 = −7/4. Multiply tops and bottoms: −11/5 × −7/4 = 77/20. Negative × negative is positive. Simplify: 77/20 = 3 17/20. Answer: <strong>3 17/20</strong>.",
+   "hint": "Change mixed numbers to improper fractions first, then multiply straight across.",
+   "kind": "fraction",
+   "answer": [
+    77,
+    20
+   ]
+  },
+  {
+   "id": "fo-M-36",
+   "label": "8",
+   "prompt": "−1<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">4</span></span> · 9 =",
+   "category": "Multiply & divide",
+   "explanation": "Change mixed numbers to improper fractions: −1 1/4 = −5/4. Multiply tops and bottoms: −5/4 × 9 = −45/4. One negative → the answer is negative. Simplify: −45/4 = −11 1/4. Answer: <strong>−11 1/4</strong>.",
+   "hint": "Change mixed numbers to improper fractions first, then multiply straight across.",
+   "kind": "fraction",
+   "answer": [
+    -45,
+    4
+   ]
+  },
+  {
+   "id": "fo-M-37",
+   "label": "9",
+   "prompt": "−1<span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">7</span></span> · −2<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> =",
+   "category": "Multiply & divide",
+   "explanation": "Change mixed numbers to improper fractions: −1 5/7 = −12/7 and −2 1/2 = −5/2. Multiply tops and bottoms: −12/7 × −5/2 = 60/14. Negative × negative is positive. Simplify: 30/7 = 4 2/7. Answer: <strong>4 2/7</strong>.",
+   "hint": "Change mixed numbers to improper fractions first, then multiply straight across.",
+   "kind": "fraction",
+   "answer": [
+    30,
+    7
+   ]
+  },
+  {
+   "id": "fo-M-38",
+   "label": "10",
+   "prompt": "−2<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">8</span></span> · 2<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> =",
+   "category": "Multiply & divide",
+   "explanation": "Change mixed numbers to improper fractions: −2 3/8 = −19/8 and 2 1/2 = 5/2. Multiply tops and bottoms: −19/8 × 5/2 = −95/16. One negative → the answer is negative. Simplify: −95/16 = −5 15/16. Answer: <strong>−5 15/16</strong>.",
+   "tip": "−2 3/8 = −19/8 and 2 1/2 = 5/2 (not 5/4). One negative → the answer is negative.",
+   "hint": "Change mixed numbers to improper fractions first, then multiply straight across.",
+   "kind": "fraction",
+   "answer": [
+    -95,
+    16
+   ]
+  },
+  {
+   "id": "fo-M-39",
+   "label": "11",
+   "prompt": "−<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">5</span></span> ÷ <span class=\"frac\"><span class=\"num\">7</span><span class=\"den\">4</span></span> =",
+   "category": "Multiply & divide",
+   "explanation": "Keep, change, flip: ÷ 7/4 becomes × 4/7. Multiply tops and bottoms: −1/5 × 4/7 = −4/35. One negative → the answer is negative. In simplest form: −4/35. Answer: <strong>−4/35</strong>.",
+   "hint": "Keep the first fraction, change ÷ to ×, flip the second.",
+   "kind": "fraction",
+   "answer": [
+    -4,
+    35
+   ]
+  },
+  {
+   "id": "fo-M-40",
+   "label": "12",
+   "prompt": "−<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> ÷ <span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">4</span></span> =",
+   "category": "Multiply & divide",
+   "explanation": "Keep, change, flip: ÷ 5/4 becomes × 4/5. Multiply tops and bottoms: −1/2 × 4/5 = −4/10. One negative → the answer is negative. In simplest form: −2/5. Answer: <strong>−2/5</strong>.",
+   "hint": "Keep the first fraction, change ÷ to ×, flip the second.",
+   "kind": "fraction",
+   "answer": [
+    -2,
+    5
+   ]
+  },
+  {
+   "id": "fo-M-41",
+   "label": "13",
+   "prompt": "−<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">2</span></span> ÷ −<span class=\"frac\"><span class=\"num\">10</span><span class=\"den\">7</span></span> =",
+   "category": "Multiply & divide",
+   "explanation": "Keep, change, flip: ÷ −10/7 becomes × −7/10. Multiply tops and bottoms: −3/2 × −7/10 = 21/20. Negative × negative is positive. Simplify: 21/20 = 1 1/20. Answer: <strong>1 1/20</strong>.",
+   "hint": "Keep the first fraction, change ÷ to ×, flip the second.",
+   "kind": "fraction",
+   "answer": [
+    21,
+    20
+   ]
+  },
+  {
+   "id": "fo-M-42",
+   "label": "14",
+   "prompt": "<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> ÷ <span class=\"frac\"><span class=\"num\">8</span><span class=\"den\">7</span></span> =",
+   "category": "Multiply & divide",
+   "explanation": "Keep, change, flip: ÷ 8/7 becomes × 7/8. Multiply tops and bottoms: 1/2 × 7/8 = 7/16. In simplest form: 7/16. Answer: <strong>7/16</strong>.",
+   "hint": "Keep the first fraction, change ÷ to ×, flip the second.",
+   "kind": "fraction",
+   "answer": [
+    7,
+    16
+   ]
+  },
+  {
+   "id": "fo-M-43",
+   "label": "15",
+   "prompt": "−<span class=\"frac\"><span class=\"num\">9</span><span class=\"den\">5</span></span> ÷ 2 =",
+   "category": "Multiply & divide",
+   "explanation": "Keep, change, flip: ÷ 2 becomes × 1/2. Multiply tops and bottoms: −9/5 × 1/2 = −9/10. One negative → the answer is negative. In simplest form: −9/10. Answer: <strong>−9/10</strong>.",
+   "hint": "Keep the first fraction, change ÷ to ×, flip the second.",
+   "kind": "fraction",
+   "answer": [
+    -9,
+    10
+   ]
+  },
+  {
+   "id": "fo-M-44",
+   "label": "16",
+   "prompt": "−3<span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">9</span></span> ÷ 3 =",
+   "category": "Multiply & divide",
+   "explanation": "Change mixed numbers to improper fractions: −3 5/9 = −32/9. Keep, change, flip: ÷ 3 becomes × 1/3. Multiply tops and bottoms: −32/9 × 1/3 = −32/27. One negative → the answer is negative. Simplify: −32/27 = −1 5/27. Answer: <strong>−1 5/27</strong>.",
+   "hint": "Keep the first fraction, change ÷ to ×, flip the second.",
+   "kind": "fraction",
+   "answer": [
+    -32,
+    27
+   ]
+  },
+  {
+   "id": "fo-M-45",
+   "label": "17",
+   "prompt": "−2 ÷ −3<span class=\"frac\"><span class=\"num\">4</span><span class=\"den\">5</span></span> =",
+   "category": "Multiply & divide",
+   "explanation": "Change mixed numbers to improper fractions: −3 4/5 = −19/5. Keep, change, flip: ÷ −19/5 becomes × −5/19. Multiply tops and bottoms: −2 × −5/19 = 10/19. Negative × negative is positive. In simplest form: 10/19. Answer: <strong>10/19</strong>.",
+   "hint": "Keep the first fraction, change ÷ to ×, flip the second.",
+   "kind": "fraction",
+   "answer": [
+    10,
+    19
+   ]
+  },
+  {
+   "id": "fo-M-46",
+   "label": "18",
+   "prompt": "<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">9</span></span> ÷ −1<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">3</span></span> =",
+   "category": "Multiply & divide",
+   "explanation": "Change mixed numbers to improper fractions: −1 1/3 = −4/3. Keep, change, flip: ÷ −4/3 becomes × −3/4. Multiply tops and bottoms: 1/9 × −3/4 = −3/36. One negative → the answer is negative. In simplest form: −1/12. Answer: <strong>−1/12</strong>.",
+   "hint": "Keep the first fraction, change ÷ to ×, flip the second.",
+   "kind": "fraction",
+   "answer": [
+    -1,
+    12
+   ]
+  },
+  {
+   "id": "fo-M-47",
+   "label": "19",
+   "prompt": "1<span class=\"frac\"><span class=\"num\">6</span><span class=\"den\">7</span></span> ÷ 5<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">4</span></span> =",
+   "category": "Multiply & divide",
+   "explanation": "Change mixed numbers to improper fractions: 1 6/7 = 13/7 and 5 3/4 = 23/4. Keep, change, flip: ÷ 23/4 becomes × 4/23. Multiply tops and bottoms: 13/7 × 4/23 = 52/161. In simplest form: 52/161. Answer: <strong>52/161</strong>.",
+   "hint": "Keep the first fraction, change ÷ to ×, flip the second.",
+   "kind": "fraction",
+   "answer": [
+    52,
+    161
+   ]
+  },
+  {
+   "id": "fo-M-48",
+   "label": "20",
+   "prompt": "−3<span class=\"frac\"><span class=\"num\">7</span><span class=\"den\">10</span></span> ÷ 2<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">4</span></span> =",
+   "category": "Multiply & divide",
+   "explanation": "Change mixed numbers to improper fractions: −3 7/10 = −37/10 and 2 1/4 = 9/4. Keep, change, flip: ÷ 9/4 becomes × 4/9. Multiply tops and bottoms: −37/10 × 4/9 = −148/90. One negative → the answer is negative. Simplify: −74/45 = −1 29/45. Answer: <strong>−1 29/45</strong>.",
+   "tip": "Flip 9/4 to 4/9, then −37/10 × 4/9 = −148/90 = −74/45. Keep the negative sign!",
+   "hint": "Keep the first fraction, change ÷ to ×, flip the second.",
+   "kind": "fraction",
+   "answer": [
+    -74,
+    45
+   ]
+  }
+ ],
+ "K": [
+  {
+   "id": "fo-K-1",
+   "prompt": "To add 1/4 + 2/3, what do you do first?",
+   "category": "Ideas",
+   "explanation": "You can only add pieces of the same size, so find a common denominator: 3/12 + 8/12 = 11/12.",
+   "kind": "choice",
+   "choices": [
+    "Add the numerators: 3/7",
+    "Find a common denominator, 12",
+    "Flip the second fraction",
+    "Multiply 4 × 3 and stop"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "fo-K-2",
+   "prompt": "To divide by a fraction you…",
+   "category": "Ideas",
+   "explanation": "Keep, change, flip: keep the first fraction, change ÷ to ×, flip the second.",
+   "kind": "choice",
+   "choices": [
+    "find a common denominator",
+    "keep, change, flip",
+    "flip both fractions",
+    "subtract the denominators"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "fo-K-3",
+   "prompt": "Before multiplying 2 1/2 × 1 1/3, you should…",
+   "category": "Ideas",
+   "explanation": "2 1/2 = 5/2 and 1 1/3 = 4/3. Multiplying the wholes and the fractions separately gives the wrong answer.",
+   "kind": "choice",
+   "choices": [
+    "change both to improper fractions",
+    "multiply 2 × 1 and 1/2 × 1/3",
+    "find a common denominator",
+    "flip the second number"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "fo-K-4",
+   "prompt": "A negative times a negative is positive.",
+   "category": "Signs",
+   "explanation": "Same signs → positive. Different signs → negative. That works for ÷ too.",
+   "kind": "truefalse",
+   "answer": true
+  },
+  {
+   "id": "fo-K-5",
+   "prompt": "(−1 3/4) + (−3 3/4) = 5 1/2",
+   "category": "Signs",
+   "explanation": "Adding two negatives gives a negative: the answer is −5 1/2. Don’t drop the minus sign!",
+   "kind": "truefalse",
+   "answer": false
+  },
+  {
+   "id": "fo-K-6",
+   "prompt": "Subtracting a negative, like 1/3 − (−5/3), is the same as adding 5/3.",
+   "category": "Signs",
+   "explanation": "Two minuses next to each other become a plus: 1/3 + 5/3 = 6/3 = 2.",
+   "kind": "truefalse",
+   "answer": true
+  },
+  {
+   "id": "fo-K-7",
+   "prompt": "Which is the improper fraction for −2 3/8?",
+   "category": "Ideas",
+   "explanation": "2 × 8 + 3 = 19, keep the sign: −19/8.",
+   "kind": "choice",
+   "choices": [
+    "−19/8",
+    "−13/8",
+    "−6/8",
+    "−23/8"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "fo-K-8",
+   "prompt": "Which is the reciprocal (flip) of −1 1/3?",
+   "category": "Ideas",
+   "explanation": "−1 1/3 = −4/3, so its flip is −3/4. The sign stays.",
+   "kind": "choice",
+   "choices": [
+    "3/4",
+    "−3/4",
+    "−4/3",
+    "−1 3/1"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "fo-K-9",
+   "prompt": "Match each problem to its answer.",
+   "category": "Ideas",
+   "explanation": "1/2 + 1/4 = 3/4 · 1/2 − 1/4 = 1/4 · 1/2 × 1/4 = 1/8 · 1/2 ÷ 1/4 = 2.",
+   "kind": "match",
+   "pairs": [
+    [
+     "1/2 + 1/4",
+     "3/4"
+    ],
+    [
+     "1/2 − 1/4",
+     "1/4"
+    ],
+    [
+     "1/2 × 1/4",
+     "1/8"
+    ],
+    [
+     "1/2 ÷ 1/4",
+     "2"
+    ]
+   ]
+  },
+  {
+   "id": "fo-K-10",
+   "prompt": "Put the steps for 1 2/5 − (−3 3/4) in order.",
+   "category": "Ideas",
+   "explanation": "Improper fractions, change subtract-a-negative to add, common denominator, add, simplify: 28/20 + 75/20 = 103/20 = 5 3/20.",
+   "kind": "order",
+   "items": [
+    "Change to improper fractions: 7/5 and −15/4",
+    "Subtracting a negative → add 15/4",
+    "Common denominator 20: 28/20 + 75/20",
+    "Add the tops: 103/20",
+    "Simplify: 5 3/20"
+   ]
+  }
+ ],
+ "W": [
+  {
+   "id": "fo-W-1",
+   "prompt": "A ribbon is 5 1/4 feet long. Each bow uses 3/4 foot. How many bows can Hannah make?",
+   "category": "How many fit?",
+   "explanation": "“How many 3/4s fit in 5 1/4?” is division: 21/4 ÷ 3/4 = 21/4 × 4/3 = 84/12 = <strong>7</strong> bows.",
+   "kind": "fraction",
+   "answer": [
+    7,
+    1
+   ],
+   "hint": "How many of one size fit into another? That is division."
+  },
+  {
+   "id": "fo-W-2",
+   "prompt": "A bag holds 6 1/2 cups of flour. One batch of bread needs 1 1/4 cups. How many <em>full</em> batches can you make?",
+   "category": "How many fit?",
+   "explanation": "6 1/2 ÷ 1 1/4 = 13/2 × 4/5 = 52/10 = 5 1/5. You can’t bake 1/5 of a batch with what’s left, so only <strong>5</strong> full batches. Read what the question asks!",
+   "kind": "fraction",
+   "answer": [
+    5,
+    1
+   ],
+   "hint": "Divide, then think: can you make part of a batch?",
+   "tip": "“Full” or “whole” means drop the leftover part.",
+   "group": "flour"
+  },
+  {
+   "id": "fo-W-3",
+   "prompt": "Same bag: after baking the 5 full batches, how many cups of flour are left?",
+   "category": "How many fit?",
+   "explanation": "Used: 5 × 1 1/4 = 5 × 5/4 = 25/4 = 6 1/4 cups. Left: 6 1/2 − 6 1/4 = 26/4 − 25/4 = <strong>1/4</strong> cup.",
+   "kind": "fraction",
+   "answer": [
+    1,
+    4
+   ],
+   "group": "flour"
+  },
+  {
+   "id": "fo-W-4",
+   "prompt": "Josiah read 2/5 of his book on Monday and 1/3 of it on Tuesday. What fraction of the book is left?",
+   "category": "Parts of a whole",
+   "explanation": "The whole book is 1 = 15/15. Read: 6/15 + 5/15 = 11/15. Left: 15/15 − 11/15 = <strong>4/15</strong>.",
+   "kind": "fraction",
+   "answer": [
+    4,
+    15
+   ],
+   "hint": "The whole book is 1."
+  },
+  {
+   "id": "fo-W-5",
+   "prompt": "In a class, 3/4 of the students are girls. Of the girls, 2/3 play soccer. What fraction of the <em>whole class</em> are girls who play soccer?",
+   "category": "Parts of a whole",
+   "explanation": "2/3 <em>of</em> 3/4 means 2/3 × 3/4 = 6/12 = <strong>1/2</strong> of the class.",
+   "kind": "fraction",
+   "answer": [
+    1,
+    2
+   ],
+   "hint": "“A fraction OF something” means multiply."
+  },
+  {
+   "id": "fo-W-6",
+   "prompt": "Mia spent 3/5 of her money and has $12 left. How many dollars did she start with?",
+   "category": "Working backwards",
+   "explanation": "If she spent 3/5, she has 2/5 left, and 2/5 of her money is $12. Start = 12 ÷ 2/5 = 12 × 5/2 = <strong>30</strong> dollars. Check: 3/5 of 30 is 18, and 30 − 18 = 12 ✓.",
+   "kind": "fraction",
+   "answer": [
+    30,
+    1
+   ],
+   "hint": "What fraction is left? That fraction equals $12.",
+   "tip": "Working backwards: the part ÷ its fraction = the whole."
+  },
+  {
+   "id": "fo-W-7",
+   "prompt": "Ben hiked 1/3 of a trail, then another 1/4 of the trail. He still has 2 1/2 miles to go. How long is the whole trail?",
+   "category": "Working backwards",
+   "explanation": "Hiked: 1/3 + 1/4 = 4/12 + 3/12 = 7/12, so 5/12 is left, and 5/12 of the trail is 2 1/2 miles. Trail = 5/2 ÷ 5/12 = 5/2 × 12/5 = 60/10 = <strong>6</strong> miles.",
+   "kind": "fraction",
+   "answer": [
+    6,
+    1
+   ]
+  },
+  {
+   "id": "fo-W-8",
+   "prompt": "A diver is at −12 1/2 feet. She rises 4 3/4 feet, then dives down 6 1/4 feet. Where is she now?",
+   "category": "Negatives",
+   "explanation": "−12 1/2 + 4 3/4 − 6 1/4 = −50/4 + 19/4 − 25/4 = −56/4 = <strong>−14</strong> feet.",
+   "kind": "fraction",
+   "answer": [
+    -14,
+    1
+   ],
+   "hint": "Rising is +, diving down is −."
+  },
+  {
+   "id": "fo-W-9",
+   "prompt": "The temperature fell from 3 1/4 °F to −5 1/2 °F. How many degrees did it drop?",
+   "category": "Negatives",
+   "explanation": "The drop is the distance between them: 3 1/4 − (−5 1/2) = 3 1/4 + 5 1/2 = 13/4 + 22/4 = 35/4 = <strong>8 3/4</strong> degrees.",
+   "kind": "fraction",
+   "answer": [
+    35,
+    4
+   ],
+   "hint": "Subtracting a negative is adding.",
+   "tip": "From above zero to below zero: add the two distances from zero."
+  },
+  {
+   "id": "fo-W-10",
+   "prompt": "A submarine’s depth changes by −2 1/2 meters every minute. What is the total change after 3 1/2 minutes?",
+   "category": "Negatives",
+   "explanation": "−5/2 × 7/2 = −35/4 = <strong>−8 3/4</strong> meters (8 3/4 m deeper).",
+   "kind": "fraction",
+   "answer": [
+    -35,
+    4
+   ]
+  },
+  {
+   "id": "fo-W-11",
+   "prompt": "A pond’s water level changed by −1 1/4 in, then +3/8 in, then −2 1/2 in. What was the total change?",
+   "category": "Negatives",
+   "explanation": "Use eighths: −10/8 + 3/8 − 20/8 = −27/8 = <strong>−3 3/8</strong> inches.",
+   "kind": "fraction",
+   "answer": [
+    -27,
+    8
+   ],
+   "group": "pond"
+  },
+  {
+   "id": "fo-W-12",
+   "prompt": "Same pond: what was the <em>average</em> change per day over those 3 days?",
+   "category": "Negatives",
+   "explanation": "Average = total ÷ number of days: −27/8 ÷ 3 = −27/8 × 1/3 = −27/24 = −9/8 = <strong>−1 1/8</strong> inches per day.",
+   "kind": "fraction",
+   "answer": [
+    -9,
+    8
+   ],
+   "group": "pond"
+  },
+  {
+   "id": "fo-W-13",
+   "prompt": "A snail crawls 2 1/4 feet in 3/4 of an hour. How many feet does it crawl in one hour?",
+   "category": "Rates",
+   "explanation": "Feet per hour = feet ÷ hours: 9/4 ÷ 3/4 = 9/4 × 4/3 = 36/12 = <strong>3</strong> feet per hour.",
+   "kind": "fraction",
+   "answer": [
+    3,
+    1
+   ],
+   "hint": "“Per hour” means divide by the hours."
+  },
+  {
+   "id": "fo-W-14",
+   "prompt": "It takes 2/3 gallon of paint to cover 1 1/2 walls. How many gallons does one wall need?",
+   "category": "Rates",
+   "explanation": "Gallons per wall = gallons ÷ walls: 2/3 ÷ 3/2 = 2/3 × 2/3 = <strong>4/9</strong> gallon.",
+   "kind": "fraction",
+   "answer": [
+    4,
+    9
+   ],
+   "hint": "Divide by what comes after “per”.",
+   "tip": "Less than 2/3 makes sense: one wall is less than 1 1/2 walls."
+  },
+  {
+   "id": "fo-W-15",
+   "prompt": "A rope is 3 3/4 m long and a string is 5/6 m long. How many times as long as the string is the rope?",
+   "category": "Comparing",
+   "explanation": "“How many times as long” is division: 15/4 ÷ 5/6 = 15/4 × 6/5 = 90/20 = 9/2 = <strong>4 1/2</strong> times.",
+   "kind": "fraction",
+   "answer": [
+    9,
+    2
+   ]
+  },
+  {
+   "id": "fo-W-16",
+   "prompt": "Abel ran 2 3/5 miles and Zoe ran 2 5/8 miles. How much farther did the one who ran farther go?",
+   "category": "Comparing",
+   "explanation": "Compare with 40ths: 2 3/5 = 2 24/40 and 2 5/8 = 2 25/40, so Zoe ran farther, by 25/40 − 24/40 = <strong>1/40</strong> mile. Tricky: they look almost the same!",
+   "kind": "fraction",
+   "answer": [
+    1,
+    40
+   ],
+   "hint": "Give both the same denominator first."
+  },
+  {
+   "id": "fo-W-17",
+   "prompt": "Grace has 3/4 of a pan of brownies. She shares it equally among 6 friends. Which expression gives each friend’s share?",
+   "category": "Which operation?",
+   "kind": "choice",
+   "choices": [
+    "6 ÷ 3/4",
+    "3/4 ÷ 6",
+    "3/4 × 6",
+    "6 − 3/4"
+   ],
+   "answer": 1,
+   "group": "brownies",
+   "explanation": "The brownies (3/4 pan) are split into 6 equal shares, so 3/4 ÷ 6. 6 ÷ 3/4 would ask how many 3/4-pans fit in 6 pans — a different question."
+  },
+  {
+   "id": "fo-W-18",
+   "prompt": "Same brownies: how much of the pan does each friend get?",
+   "category": "Which operation?",
+   "explanation": "3/4 ÷ 6 = 3/4 × 1/6 = 3/24 = <strong>1/8</strong> of the pan.",
+   "kind": "fraction",
+   "answer": [
+    1,
+    8
+   ],
+   "group": "brownies"
+  },
+  {
+   "id": "fo-W-19",
+   "prompt": "How many 3/4-cup servings are in 6 cups of yogurt? Which expression answers this?",
+   "category": "Which operation?",
+   "kind": "choice",
+   "choices": [
+    "3/4 ÷ 6",
+    "6 × 3/4",
+    "6 ÷ 3/4",
+    "6 + 3/4"
+   ],
+   "answer": 2,
+   "group": "yogurt",
+   "explanation": "“How many 3/4s are in 6?” is 6 ÷ 3/4."
+  },
+  {
+   "id": "fo-W-20",
+   "prompt": "Same yogurt: how many 3/4-cup servings are in 6 cups?",
+   "category": "Which operation?",
+   "explanation": "6 ÷ 3/4 = 6/1 × 4/3 = 24/3 = <strong>8</strong> servings.",
+   "kind": "fraction",
+   "answer": [
+    8,
+    1
+   ],
+   "group": "yogurt"
+  },
+  {
+   "id": "fo-W-21",
+   "prompt": "A garden is 6 2/3 feet long and 4 1/2 feet wide. What is its perimeter?",
+   "category": "Area and perimeter",
+   "explanation": "Perimeter = 2 × (length + width) = 2 × (40/6 + 27/6) = 2 × 67/6 = 67/3 = <strong>22 1/3</strong> feet.",
+   "kind": "fraction",
+   "answer": [
+    67,
+    3
+   ],
+   "group": "garden"
+  },
+  {
+   "id": "fo-W-22",
+   "prompt": "Same garden: what is its area in square feet?",
+   "category": "Area and perimeter",
+   "explanation": "Area = length × width = 20/3 × 9/2 = 180/6 = <strong>30</strong> square feet.",
+   "kind": "fraction",
+   "answer": [
+    30,
+    1
+   ],
+   "group": "garden"
+  },
+  {
+   "id": "fo-W-23",
+   "prompt": "A rug has an area of 7 1/2 square feet. It is 2 1/2 feet wide. How long is it?",
+   "category": "Area and perimeter",
+   "explanation": "Length = area ÷ width: 15/2 ÷ 5/2 = 15/2 × 2/5 = 30/10 = <strong>3</strong> feet.",
+   "kind": "fraction",
+   "answer": [
+    3,
+    1
+   ]
+  },
+  {
+   "id": "fo-W-24",
+   "prompt": "A pitcher holds 2 1/4 quarts of juice. Ellie pours out 2/3 of it. How many quarts are left in the pitcher?",
+   "category": "Parts of a whole",
+   "explanation": "She poured out 2/3 <em>of the juice</em>, not 2/3 of a quart, so 1/3 of it is left: 1/3 × 9/4 = 9/12 = <strong>3/4</strong> quart.",
+   "kind": "fraction",
+   "answer": [
+    3,
+    4
+   ],
+   "hint": "“A fraction OF something” means multiply.",
+   "tip": "Find the fraction that is LEFT, then take that fraction of the whole."
+  },
+  {
+   "id": "fo-W-25",
+   "prompt": "A recipe for 12 muffins uses 1 3/4 cups of milk. How much milk do you need for 18 muffins?",
+   "category": "Recipes",
+   "explanation": "18 muffins is 18/12 = 3/2 of the recipe: 7/4 × 3/2 = 21/8 = <strong>2 5/8</strong> cups.",
+   "kind": "fraction",
+   "answer": [
+    21,
+    8
+   ],
+   "hint": "How many recipes is 18 muffins?"
+  },
+  {
+   "id": "fo-W-26",
+   "prompt": "Lily says: “I divided 4 by 1/2 and got 2.” Is she right?",
+   "category": "Which operation?",
+   "kind": "truefalse",
+   "answer": false,
+   "explanation": "4 ÷ 1/2 asks how many halves are in 4 — there are 8. Lily found 4 ÷ 2 (half of 4) instead."
+  }
+ ],
+ "T": [
+  {
+   "id": "fo-T-1",
+   "prompt": "<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> + <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">3</span></span> = ?",
+   "category": "Traps",
+   "kind": "choice",
+   "choices": [
+    "2/5",
+    "5/6",
+    "1/6",
+    "2/6"
+   ],
+   "answer": 1,
+   "explanation": "Trap: 2/5 adds the tops AND the bottoms. Make sixths first: 3/6 + 2/6 = 5/6."
+  },
+  {
+   "id": "fo-T-2",
+   "prompt": "Write −2 <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">3</span></span> as an improper fraction.",
+   "category": "Traps",
+   "kind": "choice",
+   "choices": [
+    "−5/3",
+    "−7/3",
+    "7/3",
+    "−6/3"
+   ],
+   "answer": 1,
+   "explanation": "The minus belongs to the whole number AND the fraction: −2 1/3 = −(2 + 1/3) = −7/3. Trap: −2 + 1/3 = −5/3 is a different number."
+  },
+  {
+   "id": "fo-T-3",
+   "prompt": "2 <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> × 2 <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> =",
+   "category": "Traps",
+   "explanation": "Trap: 2 × 2 and 1/2 × 1/2 gives 4 1/4 — wrong! Make improper fractions first: 5/2 × 5/2 = 25/4 = <strong>6 1/4</strong>.",
+   "kind": "fraction",
+   "answer": [
+    25,
+    4
+   ],
+   "hint": "Never multiply whole parts and fraction parts separately."
+  },
+  {
+   "id": "fo-T-4",
+   "prompt": "5 <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">4</span></span> − 2 <span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">4</span></span> =",
+   "category": "Traps",
+   "explanation": "You can’t take 3/4 from 1/4, so borrow: 5 1/4 = 4 5/4. Then 4 5/4 − 2 3/4 = <strong>2 1/2</strong>.",
+   "kind": "fraction",
+   "answer": [
+    5,
+    2
+   ]
+  },
+  {
+   "id": "fo-T-5",
+   "prompt": "(−<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">4</span></span>) − (−<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>) =",
+   "category": "Signs",
+   "explanation": "Subtracting a negative is adding: −3/4 + 1/2 = −3/4 + 2/4 = <strong>−1/4</strong>.",
+   "kind": "fraction",
+   "answer": [
+    -1,
+    4
+   ]
+  },
+  {
+   "id": "fo-T-6",
+   "prompt": "(−<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>) × (−<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>) × (−<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>) =",
+   "category": "Signs",
+   "explanation": "Three negatives: (−) × (−) = +, then + × (−) = −. 1/2 × 1/2 × 1/2 = 1/8, so <strong>−1/8</strong>.",
+   "kind": "fraction",
+   "answer": [
+    -1,
+    8
+   ],
+   "tip": "An odd number of negatives multiplied gives a negative."
+  },
+  {
+   "id": "fo-T-7",
+   "prompt": "Which is bigger: 6 ÷ <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">3</span></span> or 6 × <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">3</span></span>?",
+   "category": "Traps",
+   "kind": "choice",
+   "choices": [
+    "6 ÷ 1/3",
+    "6 × 1/3",
+    "They are equal"
+   ],
+   "answer": 0,
+   "explanation": "6 ÷ 1/3 = 18 (how many thirds in 6). 6 × 1/3 = 2 (a third of 6). Dividing by a fraction less than 1 makes it bigger."
+  },
+  {
+   "id": "fo-T-8",
+   "prompt": "Multiplying by a fraction always makes a number smaller.",
+   "category": "Traps",
+   "kind": "truefalse",
+   "answer": false,
+   "explanation": "Only for fractions between 0 and 1 (with a positive number). 8 × 5/4 = 10 is bigger, and −8 × 1/2 = −4 is bigger than −8 too."
+  },
+  {
+   "id": "fo-T-9",
+   "prompt": "Dividing a positive number by a fraction between 0 and 1 gives an answer bigger than the number.",
+   "category": "Traps",
+   "kind": "truefalse",
+   "answer": true,
+   "explanation": "You are counting how many small pieces fit, so you get more: 3 ÷ 1/4 = 12."
+  },
+  {
+   "id": "fo-T-10",
+   "prompt": "<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> + <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> × <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> =",
+   "category": "Order of operations",
+   "explanation": "Multiply first: 1/2 × 1/2 = 1/4. Then 1/2 + 1/4 = <strong>3/4</strong>. Trap: going left to right gives 1/2.",
+   "kind": "fraction",
+   "answer": [
+    3,
+    4
+   ],
+   "hint": "Multiply before you add."
+  },
+  {
+   "id": "fo-T-11",
+   "prompt": "4 ÷ <span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">3</span></span> ÷ 2 =",
+   "category": "Order of operations",
+   "explanation": "Divide left to right: 4 ÷ 2/3 = 4 × 3/2 = 6, then 6 ÷ 2 = <strong>3</strong>. Trap: doing 2/3 ÷ 2 first gives 12.",
+   "kind": "fraction",
+   "answer": [
+    3,
+    1
+   ]
+  },
+  {
+   "id": "fo-T-12",
+   "prompt": "(<span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">3</span></span> − <span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">4</span></span>) ÷ (−<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">6</span></span>) =",
+   "category": "Order of operations",
+   "explanation": "Brackets first: 8/12 − 9/12 = −1/12. Then −1/12 ÷ −1/6 = −1/12 × −6/1 = 6/12 = <strong>1/2</strong> (negative ÷ negative is positive).",
+   "kind": "fraction",
+   "answer": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "fo-T-13",
+   "prompt": "1 − <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> − <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">4</span></span> − <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">8</span></span> =",
+   "category": "Chains",
+   "explanation": "Use eighths: 8/8 − 4/8 − 2/8 − 1/8 = <strong>1/8</strong>.",
+   "kind": "fraction",
+   "answer": [
+    1,
+    8
+   ]
+  },
+  {
+   "id": "fo-T-14",
+   "prompt": "(−2 <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">4</span></span>) ÷ (−<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">8</span></span>) × (−<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">3</span></span>) =",
+   "category": "Chains",
+   "explanation": "Left to right: −9/4 ÷ −3/8 = −9/4 × −8/3 = 72/12 = 6. Then 6 × −1/3 = <strong>−2</strong>.",
+   "kind": "fraction",
+   "answer": [
+    -2,
+    1
+   ]
+  },
+  {
+   "id": "fo-T-15",
+   "prompt": "? × <span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">4</span></span> = 1 <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>",
+   "category": "Missing number",
+   "explanation": "Undo × with ÷: 1 1/2 ÷ 3/4 = 3/2 × 4/3 = 12/6 = <strong>2</strong>. Check: 2 × 3/4 = 6/4 = 1 1/2 ✓.",
+   "kind": "fraction",
+   "answer": [
+    2,
+    1
+   ],
+   "hint": "Multiplication and division undo each other."
+  },
+  {
+   "id": "fo-T-16",
+   "prompt": "<span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">3</span></span> ÷ ? = 4",
+   "category": "Missing number",
+   "explanation": "If 2/3 ÷ ? = 4, then ? = 2/3 ÷ 4 = 2/3 × 1/4 = 2/12 = <strong>1/6</strong>. Check: 2/3 ÷ 1/6 = 2/3 × 6 = 4 ✓.",
+   "kind": "fraction",
+   "answer": [
+    1,
+    6
+   ]
+  },
+  {
+   "id": "fo-T-17",
+   "prompt": "What is the reciprocal of −1 <span class=\"frac\"><span class=\"num\">2</span><span class=\"den\">5</span></span>?",
+   "category": "Missing number",
+   "explanation": "Make it improper first: −1 2/5 = −7/5. Flip it and keep the sign: <strong>−5/7</strong>. Trap: −1 5/2 is not a reciprocal.",
+   "kind": "fraction",
+   "answer": [
+    -5,
+    7
+   ]
+  },
+  {
+   "id": "fo-T-18",
+   "prompt": "3 <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">3</span></span> ÷ 3 =",
+   "category": "Traps",
+   "explanation": "10/3 ÷ 3 = 10/3 × 1/3 = <strong>1 1/9</strong>. Trap: 3 ÷ 3 = 1 and keeping the 1/3 gives 1 1/3 — the 1/3 must be divided too.",
+   "kind": "fraction",
+   "answer": [
+    10,
+    9
+   ]
+  },
+  {
+   "id": "fo-T-19",
+   "prompt": "Which is NOT equal to <span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">4</span></span> ÷ <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">8</span></span>?",
+   "category": "Traps",
+   "kind": "choice",
+   "choices": [
+    "6",
+    "3/4 × 8",
+    "24/4",
+    "3/32"
+   ],
+   "answer": 3,
+   "explanation": "3/4 ÷ 1/8 = 3/4 × 8 = 24/4 = 6. The odd one out is 3/32 — that is 3/4 × 1/8 (forgot to flip)."
+  },
+  {
+   "id": "fo-T-20",
+   "prompt": "Noah worked out 1 1/2 × 2/3 = 1 2/6 = 1 1/3. What went wrong?",
+   "category": "Find the mistake",
+   "kind": "choice",
+   "choices": [
+    "Nothing — it is right",
+    "He only multiplied the 1/2 and kept the 1",
+    "He should have added",
+    "He should have flipped 2/3"
+   ],
+   "answer": 1,
+   "explanation": "Make it improper first: 3/2 × 2/3 = 6/6 = 1. Noah multiplied 1/2 × 2/3 = 2/6 and just kept the whole 1."
+  },
+  {
+   "id": "fo-T-21",
+   "prompt": "Put these in order from least to greatest.",
+   "category": "Comparing",
+   "kind": "order",
+   "items": [
+    "−2 1/4",
+    "−1 2/3",
+    "−1 1/2",
+    "3/8",
+    "2/5"
+   ],
+   "explanation": "Negatives: the bigger the distance from zero, the smaller the number, so −2 1/4 < −1 2/3 < −1 1/2. Then 3/8 = 15/40 < 2/5 = 16/40."
+  },
+  {
+   "id": "fo-T-22",
+   "prompt": "About how big is <span class=\"frac\"><span class=\"num\">7</span><span class=\"den\">8</span></span> + <span class=\"frac\"><span class=\"num\">12</span><span class=\"den\">13</span></span>?",
+   "category": "Estimate",
+   "kind": "choice",
+   "choices": [
+    "About 1/2",
+    "About 1",
+    "About 2",
+    "About 19/21"
+   ],
+   "answer": 2,
+   "explanation": "7/8 and 12/13 are each just under 1, so the sum is just under 2. Trap: 19/21 adds tops and bottoms."
+  }
+ ]
+}

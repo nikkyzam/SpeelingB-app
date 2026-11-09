@@ -93,4 +93,4 @@ export type Response = number | boolean | string | number[] | [number, number][]
 /** A bank is split into forms (Form A, Form B, Challenge…); a one-form test uses `main`. */
 export type QuestionBank = Record<string, Question[]>
 
-export type SubjectId = 'math' | 'social-studies' | 'language-arts'
+export type SubjectId = 'math' | 'science' | 'social-studies' | 'language-arts'

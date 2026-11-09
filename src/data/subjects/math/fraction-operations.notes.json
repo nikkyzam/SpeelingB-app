@@ -1,0 +1,95 @@
+[
+ {
+  "title": "Adding and subtracting fractions",
+  "icon": "➕",
+  "intro": "You can only add pieces that are the same size — so the denominators must match.",
+  "steps": [
+   "Same denominator? Add or subtract the tops and keep the bottom: 7/6 − 5/6 = 2/6 = 1/3.",
+   "Different denominators? Find the least common denominator (the LCM of the bottoms): 9/5 − 5/8 → 72/40 − 25/40 = 47/40.",
+   "Simplify, and change improper fractions to mixed numbers: 47/40 = 1 7/40."
+  ],
+  "example": {
+   "title": "(−1/3) + 3/8",
+   "lines": [
+    "Common denominator 24: −8/24 + 9/24",
+    "<strong>= 1/24</strong>"
+   ]
+  }
+ },
+ {
+  "title": "Mixed numbers and negatives",
+  "icon": "➖",
+  "intro": "Change mixed numbers to improper fractions first. Then the sign rules from integers work the same way.",
+  "steps": [
+   "Mixed → improper: whole × bottom + top. −2 7/8 = −(2 × 8 + 7)/8 = −23/8.",
+   "Subtracting a negative means adding: 1/3 − (−5/3) = 1/3 + 5/3 = 2.",
+   "Subtract by adding the opposite: (−3 3/5) − 4 2/5 = −18/5 + (−22/5) = −40/5 = −8.",
+   "Adding two negatives stays negative: (−1 3/4) + (−3 3/4) = −5 1/2."
+  ],
+  "remember": "Write the sign of the answer before you finish the arithmetic, so it can’t get lost."
+ },
+ {
+  "title": "Multiplying fractions",
+  "icon": "✖️",
+  "intro": "No common denominator needed — multiply straight across.",
+  "steps": [
+   "Change mixed numbers and whole numbers to fractions: −2 = −2/1, 2 1/2 = 5/2.",
+   "Cross-cancel if you can: 8/7 · 7/10 → the 7s cancel, 8 and 10 share 2 → 4/1 · 1/5 = 4/5.",
+   "Multiply tops, multiply bottoms, then simplify: −19/8 · 5/2 = −95/16 = −5 15/16."
+  ],
+  "remember": "Same signs → positive. Different signs → negative."
+ },
+ {
+  "title": "Dividing fractions: keep, change, flip",
+  "icon": "➗",
+  "intro": "Dividing by a fraction is the same as multiplying by its reciprocal (its flip).",
+  "steps": [
+   "Keep the first fraction.",
+   "Change ÷ to ×.",
+   "Flip the second fraction (mixed numbers become improper first): ÷ 2 1/4 → ÷ 9/4 → × 4/9.",
+   "Multiply and simplify: −37/10 × 4/9 = −148/90 = −74/45 = −1 29/45."
+  ],
+  "example": {
+   "title": "−2 ÷ (−3 4/5)",
+   "lines": [
+    "−3 4/5 = −19/5, so flip it to −5/19",
+    "−2/1 × (−5/19) = 10/19",
+    "Negative ÷ negative is positive: <strong>10/19</strong>"
+   ]
+  }
+ },
+ {
+  "title": "Word problems: which operation?",
+  "icon": "🧭",
+  "intro": "Read the question twice and ask what is happening to the amounts.",
+  "steps": [
+   "<strong>Joining or comparing</strong> (total, altogether, how much more, how much farther, change in temperature): add or subtract.",
+   "<strong>A fraction OF an amount</strong> (2/3 of the juice, 3/4 of the class) or equal groups: multiply.",
+   "<strong>How many fit</strong>, sharing equally, or <strong>per</strong> (per hour, per wall): divide. The amount you start with comes first: 6 cups ÷ 3/4 cup.",
+   "<strong>Working backwards</strong> (has $12 left after spending 3/5): find the fraction that is left, then the part ÷ its fraction = the whole.",
+   "Check the answer makes sense, and read what is asked: “full batches” means drop the leftover part."
+  ],
+  "example": {
+   "title": "Mia spent 3/5 of her money and has $12 left",
+   "lines": [
+    "Left: 1 − 3/5 = 2/5 of her money",
+    "2/5 of the money = $12, so money = 12 ÷ 2/5 = 12 × 5/2",
+    "= <strong>$30</strong>. Check: 3/5 of 30 = 18, and 30 − 18 = 12 ✓"
+   ]
+  }
+ },
+ {
+  "title": "Tricky traps to watch for",
+  "icon": "🪤",
+  "intro": "These are the mistakes that catch nearly everyone. Spot them and you are ready.",
+  "steps": [
+   "Never add the bottoms: 1/2 + 1/3 is not 2/5. Make a common denominator: 3/6 + 2/6 = 5/6.",
+   "Never multiply the whole parts and fraction parts separately: 2 1/2 × 2 1/2 is 25/4 = 6 1/4, not 4 1/4.",
+   "The minus covers the whole mixed number: −2 1/3 = −7/3.",
+   "Order of operations still counts: × and ÷ before + and −, then left to right.",
+   "Dividing by a fraction less than 1 makes the answer BIGGER: 6 ÷ 1/3 = 18.",
+   "An odd number of negatives multiplied gives a negative answer."
+  ],
+  "remember": "Mixed numbers become improper fractions before you multiply or divide."
+ }
+]

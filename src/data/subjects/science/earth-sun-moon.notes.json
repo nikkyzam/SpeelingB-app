@@ -1,0 +1,112 @@
+[
+ {
+  "title": "God’s two great lights",
+  "icon": "🌞",
+  "intro": "“And God made two great lights; the greater light to rule the day, and the lesser light to rule the night: he made the stars also.” <em>(Genesis 1:16)</em> The Sun makes its own light. The Moon <strong>reflects</strong> the Sun’s light back to us.",
+  "steps": [
+   "<strong>Rotation:</strong> Earth spins on its axis (counterclockwise, seen from above the North Pole) once about every 24 hours → day and night, time zones, and the Sun rising in the east.",
+   "<strong>Revolution:</strong> Earth travels around the Sun once about every 365 days → one year.",
+   "<strong>The Moon</strong> orbits Earth about every 29.5 days → one cycle of phases."
+  ]
+ },
+ {
+  "title": "Why the Moon has phases",
+  "icon": "🌓",
+  "intro": "Half of the Moon is <strong>always</strong> lit by the Sun. As the Moon orbits Earth, we see different amounts of that lit half — that is a phase.",
+  "steps": [
+   "New Moon: the Moon is between Earth and the Sun. Its lit side faces away from us, so we see nothing.",
+   "Full Moon: Earth is between the Sun and the Moon. We see the whole lit half.",
+   "Quarter Moons: the Moon is a quarter of the way around. We see half of the side facing us."
+  ],
+  "example": {
+   "title": "The lamp-and-ball lab",
+   "lines": [
+    "Lamp = Sun (the light). Ball = Moon (reflects light). Your head = Earth (where we watch from).",
+    "Turning slowly, the ball is always half lit — but you see more or less of the lit side."
+   ]
+  },
+  "remember": "Phases are NOT Earth’s shadow. Earth’s shadow only reaches the Moon during a lunar eclipse. We always see the same face of the Moon because it spins once each time it goes around Earth (about 27 days) — and yes, you can often see it in the daytime."
+ },
+ {
+  "title": "The eight phases",
+  "icon": "🌕",
+  "intro": "Waxing = the lit part is <strong>growing</strong>. Waning = it is <strong>shrinking</strong>. Gibbous = more than half lit. Crescent = less than half lit.",
+  "example": {
+   "title": "In order (about 29.5 days)",
+   "lines": [
+    "🌑 New → 🌒 Waxing Crescent → 🌓 First Quarter → 🌔 Waxing Gibbous → 🌕 Full → 🌖 Waning Gibbous → 🌗 Last Quarter → 🌘 Waning Crescent → 🌑"
+   ]
+  },
+  "remember": "Northern Hemisphere: lit on the <strong>right</strong> means waxing (growing). Each quarter of the cycle takes about a week — Full Moon to Last Quarter is about 7 days."
+ },
+ {
+  "title": "Tides",
+  "icon": "🌊",
+  "intro": "A tide is the regular rise and fall of the ocean. The Moon’s gravity (with help from the Sun) pulls Earth’s water into bulges, so most coasts have <strong>2 high and 2 low tides</strong> a day.",
+  "compare": [
+   {
+    "head": "Spring tides",
+    "points": [
+     "Biggest difference between high and low tide",
+     "Sun, Earth and Moon line up",
+     "At New Moon and Full Moon"
+    ],
+    "example": "Not about springtime — the water “springs up”, twice a month all year."
+   },
+   {
+    "head": "Neap tides",
+    "points": [
+     "Smallest difference between high and low tide",
+     "Sun and Moon pull at right angles",
+     "At First and Last Quarter"
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Seasons",
+  "icon": "🍂",
+  "intro": "“While the earth remaineth, seedtime and harvest, and cold and heat, and summer and winter… shall not cease.” <em>(Genesis 8:22)</em> Seasons come from Earth’s axis being <strong>tilted about 23.5°</strong> as Earth goes around the Sun — not from Earth’s distance to the Sun.",
+  "steps": [
+   "Direct rays pack energy into a small spot; slanted (indirect) rays spread it out — so direct sunlight is warmer.",
+   "Tilted toward the Sun → more direct sunlight and longer days → summer.",
+   "Tilted away → weaker sunlight and shorter days → winter.",
+   "The two hemispheres always have opposite seasons."
+  ],
+  "example": {
+   "title": "Key dates (Northern Hemisphere)",
+   "lines": [
+    "March 20 — spring equinox (day ≈ night)",
+    "June 21 — summer solstice (longest day)",
+    "September 22 — autumn equinox (day ≈ night)",
+    "December 21 — winter solstice (shortest day)"
+   ]
+  },
+  "remember": "Earth is actually closest to the Sun in early January — winter in the north. Tilt, not distance!"
+ },
+ {
+  "title": "Eclipses",
+  "icon": "🌑",
+  "intro": "An eclipse is when one object moves into another’s shadow. The Sun is about 400 times wider than the Moon but also about 400 times farther away, so they look the same size in our sky.",
+  "compare": [
+   {
+    "head": "Solar eclipse",
+    "points": [
+     "Moon blocks the Sun",
+     "Sun → Moon → Earth",
+     "Only at New Moon",
+     "Totality shows the Sun’s corona"
+    ]
+   },
+   {
+    "head": "Lunar eclipse",
+    "points": [
+     "Earth’s shadow covers the Moon",
+     "Sun → Earth → Moon",
+     "Only at Full Moon"
+    ]
+   }
+  ],
+  "remember": "Umbra = full dark shadow; penumbra = lighter partial shadow. Totality lasts at most about 7½ minutes. No eclipse every month, because the Moon’s orbit is tilted about 5°. A lunar eclipse is safe to watch, but never look at the Sun without eclipse glasses."
+ }
+]

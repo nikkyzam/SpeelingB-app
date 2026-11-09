@@ -57,6 +57,7 @@ export interface Subject {
 
 export const SUBJECTS: Subject[] = [
   { id: 'math', name: 'Math', icon: '🔢', blurb: 'Numbers, shapes and puzzles from K to Grade 8', tone: 'primary' },
+  { id: 'science', name: 'Science', icon: '🔭', blurb: 'Earth, space and the wonders of God’s creation', tone: 'success' },
   { id: 'social-studies', name: 'Social Studies', icon: '🌍', blurb: 'Governments, economies and the world', tone: 'secondary' },
   { id: 'language-arts', name: 'Language Arts', icon: '✒️', blurb: 'Stories, poems and how writers work', tone: 'accent' },
 ]
@@ -115,12 +116,47 @@ export const TESTS: SubjectTest[] = [
     notes: () => import('../../data/subjects/math/gcf-lcm-distributive.notes.json').then((m) => m.default as NoteSection[]),
   },
   {
+    id: 'fraction-operations',
+    subject: 'math',
+    grade: '6',
+    name: 'Fractions & Mixed Numbers',
+    desc: 'Add, subtract, multiply and divide fractions and mixed numbers — with negatives, word problems and tricky questions.',
+    forms: [
+      { id: 'F', name: 'Fresh Test', desc: 'Every skill from both worksheets, with all-new numbers and 4 word problems.', recommended: true },
+      { id: 'A', name: 'Add & Subtract', desc: 'The 28 problems from the Add/Subtracting worksheet.' },
+      { id: 'M', name: 'Multiply & Divide', desc: 'The 20 problems from the Multiplying/Dividing worksheet.' },
+      { id: 'W', name: 'Word Problems', desc: '26 real-life problems: how many fit, working backwards, negatives, rates, area and recipes.', standalone: true },
+      { id: 'T', name: 'Tricky Questions', desc: '22 questions built on the traps that catch everyone — can you spot them?', standalone: true },
+      { id: 'K', name: 'Concept Check', desc: 'Common denominators, keep-change-flip and the sign rules.', standalone: true },
+    ],
+    load: () => bank(import('../../data/subjects/math/fraction-operations.json')),
+    notes: () => import('../../data/subjects/math/fraction-operations.notes.json').then((m) => m.default as NoteSection[]),
+  },
+  {
     id: 'grade5-unit1',
     subject: 'math',
     grade: '5',
     name: 'Place Value & Powers of 10',
     desc: 'Unit 1 prep: exponents, place value, multiplying and dividing, multi-step problems.',
     load: () => bank(import('../../data/subjects/math/grade5-unit1.json')),
+  },
+  {
+    id: 'earth-sun-moon',
+    subject: 'science',
+    grade: '6',
+    name: 'Earth, Sun & Moon',
+    desc: 'Unit 3 summation: rotation and revolution, seasons, Moon phases, tides and eclipses.',
+    forms: [
+      { id: 'U', name: 'Unit 3 Summation Test', desc: 'The full unit test: 46 questions on every worksheet — rotation and revolution, seasons, Moon phases, tides, eclipses and vocabulary.', recommended: true },
+      { id: 'F', name: 'Quick Check', desc: 'A short mix of every topic, for a warm-up.' },
+      { id: 'P', name: 'Moon Phases', desc: 'Why phases happen, naming them, and the 29.5-day cycle.' },
+      { id: 'T', name: 'Tides', desc: 'Spring and neap tides, and what causes them.' },
+      { id: 'S', name: 'Seasons', desc: 'Earth’s tilt, solstices and equinoxes.' },
+      { id: 'E', name: 'Eclipses', desc: 'Solar and lunar eclipses, umbra and penumbra.' },
+      { id: 'V', name: 'Vocabulary', desc: 'Axis, rotation, revolution, waxing, waning and more.' },
+    ],
+    load: () => bank(import('../../data/subjects/science/earth-sun-moon.json')),
+    notes: () => import('../../data/subjects/science/earth-sun-moon.notes.json').then((m) => m.default as NoteSection[]),
   },
   {
     id: 'government-systems',

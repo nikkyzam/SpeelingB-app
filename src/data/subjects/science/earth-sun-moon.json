@@ -1,0 +1,1837 @@
+{
+ "U": [
+  {
+   "id": "esm-U-92",
+   "prompt": "Earth spinning on its axis is called…",
+   "category": "Motions of Earth",
+   "explanation": "Rotation = spinning in place on the axis. Revolution = traveling around the Sun.",
+   "tip": "Rotate = spin like a top; revolve = go around like a race car on a track.",
+   "kind": "choice",
+   "choices": [
+    "revolution",
+    "rotation",
+    "tilt",
+    "orbit"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "esm-U-93",
+   "prompt": "Which is true of BOTH rotation and revolution?",
+   "category": "Motions of Earth",
+   "explanation": "In the Venn diagram the middle says: both are motions of Earth and both repeat in a cycle.",
+   "kind": "choice",
+   "choices": [
+    "They are both ways Earth moves",
+    "They both take 24 hours",
+    "They both cause day and night",
+    "They both cause the seasons"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "esm-U-94",
+   "prompt": "Match each word to what it means.",
+   "category": "Motions of Earth",
+   "explanation": "Rotation gives days; revolution (plus the tilt) gives years and seasons.",
+   "kind": "match",
+   "pairs": [
+    [
+     "Rotation",
+     "Spinning on the axis — makes day and night"
+    ],
+    [
+     "Revolution",
+     "Going around the Sun — makes a year"
+    ],
+    [
+     "One rotation",
+     "About 24 hours"
+    ],
+    [
+     "One revolution",
+     "About 365 days"
+    ]
+   ]
+  },
+  {
+   "id": "esm-U-95",
+   "prompt": "In Florida the Sun rises. Which way is Earth turning?",
+   "category": "Motions of Earth",
+   "explanation": "Earth spins west-to-east, so the Sun seems to come up in the east and go down in the west.",
+   "kind": "choice",
+   "choices": [
+    "Toward the west",
+    "Toward the north",
+    "It is not turning; the Sun moves",
+    "Toward the east"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "esm-U-96",
+   "prompt": "How many days does one revolution of Earth take? (Round to a whole number.)",
+   "category": "Motions of Earth",
+   "explanation": "One trip around the Sun is about 365¼ days — that is why we add a leap day every four years.",
+   "kind": "number",
+   "answer": 365
+  },
+  {
+   "id": "esm-U-97",
+   "prompt": "What TWO things together cause the seasons?",
+   "category": "Seasons",
+   "explanation": "The 23.5° tilt stays pointed the same way as Earth goes around the Sun, so each hemisphere takes turns leaning toward the Sun.",
+   "kind": "choice",
+   "choices": [
+    "Earth’s rotation and the Moon",
+    "The Moon’s phases and tides",
+    "Earth’s tilt and its revolution around the Sun",
+    "Distance from the Sun and clouds"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "esm-U-98",
+   "prompt": "Earth’s axis is tilted about how many degrees? (Type a decimal.)",
+   "category": "Seasons",
+   "explanation": "About 23.5°.",
+   "kind": "number",
+   "answer": 23.5
+  },
+  {
+   "id": "esm-U-99",
+   "prompt": "It is winter in Orlando, Florida. Which is true there?",
+   "category": "Seasons",
+   "explanation": "In winter your hemisphere tilts away: fewer daylight hours, longer nights and weaker, slanted (indirect) rays.",
+   "kind": "choice",
+   "choices": [
+    "Days are long and sunlight is direct",
+    "Nights are long and sunlight is slanted",
+    "Day and night are exactly 12 hours each",
+    "The Sun never sets"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "esm-U-100",
+   "prompt": "It is July in Orlando. What season is it in Sydney, Australia?",
+   "category": "Seasons",
+   "explanation": "Sydney is in the Southern Hemisphere. Opposite hemisphere → opposite season.",
+   "kind": "choice",
+   "choices": [
+    "Winter",
+    "Spring",
+    "Summer",
+    "Fall"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "esm-U-101",
+   "prompt": "Around December 21, the Southern Hemisphere has its…",
+   "category": "Seasons",
+   "explanation": "In December the South Pole leans toward the Sun, so it is the Southern Hemisphere’s summer solstice (and our winter solstice).",
+   "kind": "choice",
+   "choices": [
+    "fall equinox",
+    "spring equinox",
+    "winter solstice — shortest day",
+    "summer solstice — longest day"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "esm-U-102",
+   "prompt": "Which place gets the most direct sunlight in late June?",
+   "category": "Seasons",
+   "explanation": "In June the Northern Hemisphere leans toward the Sun, so the Sun shines straight down on the Tropic of Cancer.",
+   "kind": "choice",
+   "choices": [
+    "The South Pole",
+    "Australia",
+    "Places north of the equator near the Tropic of Cancer",
+    "Antarctica"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "esm-U-103",
+   "prompt": "Direct sunlight spreads its energy over a bigger area than slanted sunlight.",
+   "category": "Seasons",
+   "explanation": "It is the other way round: slanted rays spread out over a bigger area, so they heat less. Direct rays are concentrated, so they heat more.",
+   "kind": "truefalse",
+   "answer": false
+  },
+  {
+   "id": "esm-U-104",
+   "prompt": "In June the North Pole…",
+   "category": "Seasons",
+   "explanation": "Tilted toward the Sun, the North Pole never turns out of the sunlight — the “midnight sun.”",
+   "kind": "choice",
+   "choices": [
+    "gets the most direct sunlight on Earth",
+    "has sunlight all 24 hours",
+    "has 12 hours of day and 12 of night",
+    "is dark all 24 hours"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "esm-U-105",
+   "prompt": "If Earth had no tilt at all, what would happen?",
+   "category": "Seasons",
+   "explanation": "Each place would get about the same sunlight all year.",
+   "kind": "choice",
+   "choices": [
+    "There would be almost no seasons",
+    "Every day would be summer everywhere",
+    "The Moon would have no phases",
+    "Day and night would stop"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "esm-U-106",
+   "prompt": "Match each date to what happens in the Northern Hemisphere.",
+   "category": "Seasons",
+   "explanation": "Two solstices (longest and shortest days) and two equinoxes (equal day and night) each year.",
+   "kind": "match",
+   "pairs": [
+    [
+     "About March 20",
+     "Spring equinox — equal day and night"
+    ],
+    [
+     "About June 21",
+     "Summer solstice — longest day"
+    ],
+    [
+     "About September 22",
+     "Fall equinox — equal day and night"
+    ],
+    [
+     "About December 21",
+     "Winter solstice — shortest day"
+    ]
+   ]
+  },
+  {
+   "id": "esm-U-107",
+   "prompt": "Earth is closest to the Sun in early January — during winter in the United States.",
+   "category": "Seasons",
+   "explanation": "True! This proves distance does not cause the seasons. The tilt does.",
+   "kind": "truefalse",
+   "answer": true
+  },
+  {
+   "id": "esm-U-108",
+   "prompt": "Why does the Moon look lit up at night?",
+   "category": "Moon phases",
+   "explanation": "The Moon is like a mirror for sunlight — it makes no light of its own.",
+   "kind": "choice",
+   "choices": [
+    "It glows from heat inside",
+    "It makes its own light",
+    "It reflects light from Earth’s cities",
+    "It reflects light from the Sun"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "esm-U-109",
+   "prompt": "What causes the phases of the Moon?",
+   "category": "Moon phases",
+   "explanation": "Half the Moon is always lit by the Sun. Phases are how much of that lit half we can see from Earth.",
+   "kind": "choice",
+   "choices": [
+    "Earth’s shadow covering the Moon",
+    "Clouds blocking the Moon",
+    "Seeing different amounts of the Moon’s sunlit half as it orbits Earth",
+    "The Moon turning its lights on and off"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "esm-U-110",
+   "prompt": "Put the phases in order, starting from the Full Moon.",
+   "category": "Moon phases",
+   "explanation": "After Full the lit part shrinks (wanes): gibbous, then quarter, then crescent, then New.",
+   "kind": "order",
+   "items": [
+    "Full Moon",
+    "Waning Gibbous",
+    "Last (Third) Quarter",
+    "Waning Crescent",
+    "New Moon"
+   ]
+  },
+  {
+   "id": "esm-U-111",
+   "prompt": "Which picture shows a Waning Crescent?",
+   "category": "Moon phases",
+   "explanation": "A thin sliver lit on the LEFT, shrinking toward New Moon.",
+   "kind": "choice",
+   "choices": [
+    "🌔",
+    "🌘",
+    "🌒",
+    "🌖"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "esm-U-112",
+   "prompt": "What is the difference between a waxing gibbous and a waning gibbous?",
+   "category": "Moon phases",
+   "explanation": "Both are more than half lit. Waxing comes before Full Moon, waning comes after.",
+   "kind": "choice",
+   "choices": [
+    "Waxing is growing (lit on the right); waning is shrinking (lit on the left)",
+    "Waxing is less than half lit; waning is more than half",
+    "They are two names for the same phase",
+    "Waxing only happens in summer"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "esm-U-113",
+   "prompt": "About how many days is one lunar cycle? (Type a decimal.)",
+   "category": "Moon phases",
+   "explanation": "New Moon to New Moon takes about 29.5 days.",
+   "kind": "number",
+   "answer": 29.5
+  },
+  {
+   "id": "esm-U-114",
+   "prompt": "At New Moon, where is the Moon?",
+   "category": "Moon phases",
+   "explanation": "Its lit side faces away from us, so we see a dark Moon.",
+   "kind": "choice",
+   "choices": [
+    "On the far side of Earth from the Sun",
+    "At a right angle to the Sun",
+    "Behind the Sun",
+    "Between Earth and the Sun"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "esm-U-115",
+   "prompt": "In the Oreo lab, a cookie with ALL the cream showing stands for…",
+   "category": "Moon phases",
+   "explanation": "All lit = Full Moon. No cream at all = New Moon.",
+   "kind": "choice",
+   "choices": [
+    "Waning Crescent",
+    "First Quarter",
+    "Full Moon",
+    "New Moon"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "esm-U-116",
+   "prompt": "You see a First Quarter Moon tonight. About how many days until the Full Moon?",
+   "category": "Moon phases",
+   "explanation": "Each quarter of the cycle takes about a week (29.5 ÷ 4 ≈ 7).",
+   "kind": "choice",
+   "choices": [
+    "About 14 days",
+    "About 7 days",
+    "About 29 days",
+    "About 1 day"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "esm-U-117",
+   "prompt": "We always see the same side of the Moon because it does not spin.",
+   "category": "Moon phases",
+   "explanation": "It does spin! It turns once for each trip around Earth (about 27 days), so the same face stays toward us.",
+   "kind": "truefalse",
+   "answer": false
+  },
+  {
+   "id": "esm-U-118",
+   "prompt": "The Moon can sometimes be seen in the daytime sky.",
+   "category": "Moon phases",
+   "explanation": "Yes — the Moon is above the horizon about half of every day, often during daylight.",
+   "kind": "truefalse",
+   "answer": true
+  },
+  {
+   "id": "esm-U-119",
+   "prompt": "What mainly causes the ocean’s tides?",
+   "category": "Tides",
+   "explanation": "The Moon’s gravity pulls the oceans into bulges. The Sun helps a little.",
+   "kind": "choice",
+   "choices": [
+    "The pull of the Moon’s gravity",
+    "Underwater earthquakes",
+    "Wind",
+    "Earth’s tilt"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "esm-U-120",
+   "prompt": "Where are the two high-tide bulges?",
+   "category": "Tides",
+   "explanation": "One bulge faces the Moon; the other is on the far side. Earth turns through both each day → 2 high tides.",
+   "kind": "choice",
+   "choices": [
+    "Only on the side facing the Sun",
+    "Only on the side facing the Moon",
+    "At the North and South Poles",
+    "On the side facing the Moon and the side opposite it"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "esm-U-121",
+   "prompt": "Spring tides happen when the Sun, Earth and Moon are…",
+   "category": "Tides",
+   "explanation": "Lined up, the Sun’s and Moon’s pulls add together.",
+   "kind": "choice",
+   "choices": [
+    "at a right angle (quarter Moons)",
+    "farthest apart",
+    "in a straight line (New and Full Moon)",
+    "in an eclipse only"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "esm-U-122",
+   "prompt": "Neap tides happen when the Sun and Moon are…",
+   "category": "Tides",
+   "explanation": "At right angles, the Sun’s pull partly cancels the Moon’s, so high tides are lower and low tides are higher.",
+   "kind": "choice",
+   "choices": [
+    "in a straight line with Earth",
+    "at right angles to each other (quarter Moons)",
+    "hidden by clouds",
+    "on the same side of Earth"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "esm-U-123",
+   "prompt": "A tide chart shows the BIGGEST difference between high and low tide. What Moon phase is it most likely?",
+   "category": "Tides",
+   "explanation": "Biggest range = spring tide = New or Full Moon.",
+   "kind": "choice",
+   "choices": [
+    "Full Moon",
+    "Waxing Gibbous",
+    "First Quarter",
+    "Last Quarter"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "esm-U-124",
+   "prompt": "About how many hours apart are two high tides in a row? (Round to a whole number.)",
+   "category": "Tides",
+   "explanation": "About 12 hours 25 minutes — two high tides a day.",
+   "kind": "number",
+   "answer": 12
+  },
+  {
+   "id": "esm-U-125",
+   "prompt": "In a solar eclipse, what is in the middle?",
+   "category": "Eclipses",
+   "explanation": "Solar eclipse: Sun → Moon → Earth. The Moon blocks the Sun.",
+   "kind": "choice",
+   "choices": [
+    "Earth",
+    "Nothing — they are side by side",
+    "The Sun",
+    "The Moon"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "esm-U-126",
+   "prompt": "During a lunar eclipse, the Moon…",
+   "category": "Eclipses",
+   "explanation": "Sun → Earth → Moon. Earth’s shadow falls on the Moon, often turning it a coppery red.",
+   "kind": "choice",
+   "choices": [
+    "disappears completely forever",
+    "makes its own shadow on Earth",
+    "moves into Earth’s shadow",
+    "moves in front of the Sun"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "esm-U-127",
+   "prompt": "Which kind of eclipse can you safely watch without special glasses?",
+   "category": "Eclipses",
+   "explanation": "A lunar eclipse is just a darker Moon. Looking at the Sun can hurt your eyes — always use eclipse glasses.",
+   "kind": "choice",
+   "choices": [
+    "A partial solar eclipse",
+    "A lunar eclipse",
+    "An annular solar eclipse",
+    "Any solar eclipse at noon"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "esm-U-128",
+   "prompt": "A solar eclipse can happen only at…",
+   "category": "Eclipses",
+   "explanation": "The Moon must be between Earth and the Sun.",
+   "kind": "choice",
+   "choices": [
+    "New Moon",
+    "Waning Gibbous",
+    "Full Moon",
+    "First Quarter"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "esm-U-129",
+   "prompt": "A lunar eclipse can happen only at…",
+   "category": "Eclipses",
+   "explanation": "The Moon must be on the far side of Earth, behind it from the Sun.",
+   "kind": "choice",
+   "choices": [
+    "Waxing Crescent",
+    "Last Quarter",
+    "New Moon",
+    "Full Moon"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "esm-U-130",
+   "prompt": "People inside the umbra during a solar eclipse see…",
+   "category": "Eclipses",
+   "explanation": "Umbra = full shadow → totality. Penumbra = partial shadow → partial eclipse.",
+   "kind": "choice",
+   "choices": [
+    "a lunar eclipse",
+    "no eclipse at all",
+    "a total eclipse",
+    "a partial eclipse"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "esm-U-131",
+   "prompt": "The longest totality can last at one place is about…",
+   "category": "Eclipses",
+   "explanation": "Totality is very short — at most about 7½ minutes.",
+   "kind": "choice",
+   "choices": [
+    "30 seconds",
+    "7½ minutes",
+    "2 hours",
+    "all afternoon"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "esm-U-132",
+   "prompt": "The Sun is about 400 times wider than the Moon. Why can the Moon cover it?",
+   "category": "Eclipses",
+   "explanation": "Being 400 times bigger and 400 times farther makes them look the same size in our sky — a wonderful design.",
+   "kind": "choice",
+   "choices": [
+    "The Sun is also about 400 times farther away",
+    "The Moon is closer to the Sun",
+    "The Sun shrinks during an eclipse",
+    "The Moon grows during an eclipse"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "esm-U-133",
+   "prompt": "The imaginary line Earth spins around is its ______.",
+   "category": "Vocabulary",
+   "explanation": "Earth’s axis runs through the North and South Poles and is tilted about 23.5°.",
+   "kind": "text",
+   "accept": [
+    "axis"
+   ],
+   "display": "Axis"
+  },
+  {
+   "id": "esm-U-134",
+   "prompt": "The curved path one object follows around another is an ______.",
+   "category": "Vocabulary",
+   "explanation": "The Moon orbits Earth; Earth orbits the Sun.",
+   "kind": "text",
+   "accept": [
+    "orbit"
+   ],
+   "display": "Orbit"
+  },
+  {
+   "id": "esm-U-135",
+   "prompt": "When the lit part of the Moon shrinks each night, the Moon is ______.",
+   "category": "Vocabulary",
+   "explanation": "Waning = shrinking; waxing = growing.",
+   "kind": "text",
+   "accept": [
+    "waning"
+   ],
+   "display": "Waning"
+  },
+  {
+   "id": "esm-U-136",
+   "prompt": "The whole set of Moon phases, about 29.5 days long, is the lunar ______.",
+   "category": "Vocabulary",
+   "explanation": "Lunar cycle: New Moon all the way back to New Moon.",
+   "kind": "text",
+   "accept": [
+    "cycle"
+   ],
+   "display": "Cycle"
+  },
+  {
+   "id": "esm-U-137",
+   "prompt": "Match each word to its meaning.",
+   "category": "Vocabulary",
+   "explanation": "Equinox = “equal night”; solstice = the Sun seems to “stand still” at its highest or lowest.",
+   "kind": "match",
+   "pairs": [
+    [
+     "Lunar phase",
+     "The shape of the lit Moon we see"
+    ],
+    [
+     "Equinox",
+     "Day and night about equal"
+    ],
+    [
+     "Solstice",
+     "Longest or shortest day of the year"
+    ],
+    [
+     "Gibbous",
+     "More than half lit"
+    ]
+   ]
+  }
+ ],
+ "F": [
+  {
+   "id": "esm-F-63",
+   "prompt": "Which picture shows a Waxing Gibbous Moon?",
+   "category": "Moon phases",
+   "explanation": "More than half lit and growing (lit on the right): 🌔.",
+   "kind": "choice",
+   "choices": [
+    "🌗",
+    "🌖",
+    "🌒",
+    "🌔"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "esm-F-64",
+   "prompt": "Which phase is completely lit as seen from Earth?",
+   "category": "Moon phases",
+   "explanation": "At Full Moon the whole lit half faces us.",
+   "kind": "choice",
+   "choices": [
+    "New Moon",
+    "Waxing Gibbous",
+    "Full Moon",
+    "First Quarter"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "esm-F-65",
+   "prompt": "Which comes right before a Full Moon?",
+   "category": "Moon phases",
+   "explanation": "🌑 New → 🌒 Waxing Crescent → 🌓 First Quarter → 🌔 Waxing Gibbous → 🌕 Full → 🌖 Waning Gibbous → 🌗 Last Quarter → 🌘 Waning Crescent → 🌑",
+   "kind": "choice",
+   "choices": [
+    "Last Quarter",
+    "Waxing Gibbous",
+    "First Quarter",
+    "Waning Gibbous"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "esm-F-66",
+   "prompt": "The phases happen because Earth’s shadow covers part of the Moon.",
+   "category": "Moon phases",
+   "explanation": "Half the Moon is always lit by the Sun. Phases are how much of that lit half we can see from Earth. Earth’s shadow only covers the Moon during a lunar eclipse.",
+   "kind": "truefalse",
+   "answer": false
+  },
+  {
+   "id": "esm-F-67",
+   "prompt": "About how long from one Full Moon to the next?",
+   "category": "Moon phases",
+   "explanation": "One lunar cycle is about 29.5 days.",
+   "kind": "choice",
+   "choices": [
+    "About 29.5 days",
+    "About 7 days",
+    "About 365 days",
+    "About 24 hours"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "esm-F-68",
+   "prompt": "What is this phase? 🌗",
+   "category": "Moon phases",
+   "explanation": "Half lit on the left, shrinking toward New Moon: Last Quarter.",
+   "kind": "choice",
+   "choices": [
+    "Waning Crescent",
+    "New Moon",
+    "First Quarter",
+    "Last (Third) Quarter"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "esm-F-69",
+   "prompt": "During a Full Moon, the tides will be…",
+   "category": "Tides",
+   "explanation": "Full and New Moon line up the Sun, Earth and Moon: spring tides.",
+   "kind": "choice",
+   "choices": [
+    "neap tides — the smallest",
+    "no tides at all",
+    "spring tides — the biggest",
+    "only one high tide"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "esm-F-70",
+   "prompt": "During the First Quarter Moon, the tides will be…",
+   "category": "Tides",
+   "explanation": "At the quarters the Sun and Moon pull at right angles: neap tides.",
+   "kind": "choice",
+   "choices": [
+    "stronger than any other time",
+    "neap tides — the smallest",
+    "only low tides",
+    "spring tides — the biggest"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "esm-F-71",
+   "prompt": "How many high and low tides altogether happen on most days?",
+   "category": "Tides",
+   "explanation": "2 high + 2 low = 4.",
+   "kind": "number",
+   "answer": 4
+  },
+  {
+   "id": "esm-F-72",
+   "prompt": "When the Southern Hemisphere tilts toward the Sun, the Northern Hemisphere has…",
+   "category": "Seasons",
+   "explanation": "Opposite hemispheres, opposite seasons.",
+   "kind": "choice",
+   "choices": [
+    "winter",
+    "an equinox",
+    "spring",
+    "summer"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "esm-F-73",
+   "prompt": "Which is the real reason for the seasons?",
+   "category": "Seasons",
+   "explanation": "Tilt, not distance.",
+   "kind": "choice",
+   "choices": [
+    "Clouds",
+    "The Moon’s phases",
+    "Earth’s distance from the Sun",
+    "Earth’s tilted axis"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "esm-F-74",
+   "prompt": "Around September 22, day and night are about equal. This is the…",
+   "category": "Seasons",
+   "explanation": "The September equinox begins fall in the Northern Hemisphere.",
+   "kind": "choice",
+   "choices": [
+    "lunar eclipse",
+    "summer solstice",
+    "autumn equinox",
+    "winter solstice"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "esm-F-75",
+   "prompt": "In a lunar eclipse, whose shadow falls on whom?",
+   "category": "Eclipses",
+   "explanation": "Lunar eclipse: Sun → Earth → Moon.",
+   "kind": "choice",
+   "choices": [
+    "The Moon’s shadow falls on the Sun",
+    "Earth’s shadow falls on the Moon",
+    "The Moon’s shadow falls on Earth",
+    "The Sun’s shadow falls on Earth"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "esm-F-76",
+   "prompt": "Why isn’t there an eclipse every month?",
+   "category": "Eclipses",
+   "explanation": "The 5° tilt means the three only line up exactly a few times a year.",
+   "kind": "choice",
+   "choices": [
+    "The Moon’s orbit is tilted about 5°, so it usually passes above or below the Sun–Earth line",
+    "The Moon stops moving some months",
+    "The Sun is too far away",
+    "Earth is too small"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "esm-F-77",
+   "prompt": "Earth moving in its path around the Sun is called…",
+   "category": "Vocabulary",
+   "explanation": "Revolution = going around. Rotation = spinning.",
+   "kind": "choice",
+   "choices": [
+    "equinox",
+    "rotation",
+    "axis",
+    "revolution"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "esm-F-78",
+   "prompt": "“Crescent” means…",
+   "category": "Vocabulary",
+   "explanation": "Crescent = less than half lit; gibbous = more than half.",
+   "kind": "choice",
+   "choices": [
+    "more than half lit",
+    "not lit at all",
+    "less than half lit",
+    "completely lit"
+   ],
+   "answer": 2
+  }
+ ],
+ "P": [
+  {
+   "id": "esm-P-1",
+   "prompt": "What causes the Moon’s phases?",
+   "category": "Why phases happen",
+   "explanation": "The Moon has no light of its own. As it orbits Earth we see more or less of the half that the Sun lights up. Earth’s shadow only reaches the Moon during a lunar eclipse.",
+   "tip": "Half the Moon is always lit by the Sun. Phases are how much of that lit half we can see from Earth.",
+   "kind": "choice",
+   "choices": [
+    "Earth’s shadow covers part of the Moon",
+    "The Moon moves around Earth, so we see different amounts of its sunlit half",
+    "Clouds block part of the Moon",
+    "The Moon’s own light turns up and down"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "esm-P-2",
+   "prompt": "Half of the Moon is always lit by the Sun, wherever it is in its orbit.",
+   "category": "Why phases happen",
+   "explanation": "Just like the ball in the lamp lab: the side facing the Sun is always lit. What changes is how much of that lit side faces us.",
+   "kind": "truefalse",
+   "answer": true
+  },
+  {
+   "id": "esm-P-3",
+   "prompt": "Where does moonlight come from?",
+   "category": "Why phases happen",
+   "explanation": "The Moon reflects the Sun’s light, like a mirror. Genesis 1:16 calls it “the lesser light to rule the night.”",
+   "kind": "choice",
+   "choices": [
+    "Sunlight bouncing off the Moon",
+    "Nearby stars",
+    "The Moon glows by itself",
+    "Light from cities on Earth"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "esm-P-4",
+   "prompt": "About how many days does one full cycle of Moon phases take? (Type a decimal.)",
+   "category": "The lunar cycle",
+   "explanation": "From one New Moon to the next takes about 29.5 days — a little longer than 28.",
+   "hint": "It is a little more than four weeks.",
+   "kind": "number",
+   "answer": 29.5
+  },
+  {
+   "id": "esm-P-5",
+   "prompt": "Which picture shows a Waxing Crescent?",
+   "category": "Naming phases",
+   "explanation": "A crescent is less than half lit. Waxing means growing, and in the Northern Hemisphere a growing Moon is lit on the right: 🌒.",
+   "tip": "Right side lit = waxing (getting bigger).",
+   "kind": "choice",
+   "choices": [
+    "🌖",
+    "🌓",
+    "🌘",
+    "🌒"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "esm-P-6",
+   "prompt": "What is this phase called? 🌓",
+   "category": "Naming phases",
+   "explanation": "Half lit on the right means it is growing toward Full: First Quarter.",
+   "kind": "choice",
+   "choices": [
+    "New Moon",
+    "Last Quarter",
+    "First Quarter",
+    "Waxing Gibbous"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "esm-P-7",
+   "prompt": "What is this phase called? 🌖",
+   "category": "Naming phases",
+   "explanation": "More than half lit (gibbous), with the lit part shrinking from the right (waning): Waning Gibbous.",
+   "kind": "choice",
+   "choices": [
+    "Waning Crescent",
+    "Waning Gibbous",
+    "Waxing Gibbous",
+    "Full Moon"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "esm-P-8",
+   "prompt": "What is this phase called? 🌘",
+   "category": "Naming phases",
+   "explanation": "Less than half lit (crescent), lit on the left and shrinking toward New Moon: Waning Crescent.",
+   "kind": "choice",
+   "choices": [
+    "Waning Crescent",
+    "New Moon",
+    "Waxing Crescent",
+    "Last Quarter"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "esm-P-9",
+   "prompt": "Put the phases in order, starting with New Moon.",
+   "category": "The lunar cycle",
+   "explanation": "🌑 New → 🌒 Waxing Crescent → 🌓 First Quarter → 🌔 Waxing Gibbous → 🌕 Full → 🌖 Waning Gibbous → 🌗 Last Quarter → 🌘 Waning Crescent → 🌑",
+   "kind": "order",
+   "items": [
+    "New Moon",
+    "Waxing Crescent",
+    "First Quarter",
+    "Waxing Gibbous",
+    "Full Moon",
+    "Waning Gibbous",
+    "Last Quarter",
+    "Waning Crescent"
+   ]
+  },
+  {
+   "id": "esm-P-10",
+   "prompt": "Which phase comes right after the Waxing Crescent?",
+   "category": "The lunar cycle",
+   "explanation": "The Moon keeps growing: Waxing Crescent → First Quarter → Waxing Gibbous → Full.",
+   "tip": "🌑 New → 🌒 Waxing Crescent → 🌓 First Quarter → 🌔 Waxing Gibbous → 🌕 Full → 🌖 Waning Gibbous → 🌗 Last Quarter → 🌘 Waning Crescent → 🌑",
+   "kind": "choice",
+   "choices": [
+    "New Moon",
+    "Waning Crescent",
+    "Full Moon",
+    "First Quarter"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "esm-P-11",
+   "prompt": "You see a Full Moon tonight. About one week later, which phase will you see?",
+   "category": "The lunar cycle",
+   "explanation": "Each quarter of the cycle takes about a week. A week after Full comes Last Quarter.",
+   "kind": "choice",
+   "choices": [
+    "New Moon",
+    "Waxing Gibbous",
+    "Last (Third) Quarter",
+    "First Quarter"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "esm-P-12",
+   "prompt": "The lit part of the Moon gets smaller each night. Which word describes this?",
+   "category": "Waxing and waning",
+   "explanation": "Waxing = growing, waning = shrinking. Crescent and gibbous describe how much is lit, not which way it is changing.",
+   "kind": "choice",
+   "choices": [
+    "Gibbous",
+    "Waning",
+    "Waxing",
+    "Crescent"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "esm-P-13",
+   "prompt": "What does “gibbous” mean?",
+   "category": "Waxing and waning",
+   "explanation": "Gibbous = more than half lit. Crescent = less than half lit.",
+   "kind": "choice",
+   "choices": [
+    "More than half is lit, but not all",
+    "None of it is lit",
+    "Exactly half is lit",
+    "Less than half is lit"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "esm-P-14",
+   "prompt": "At New Moon the Moon is still in the sky. Why can’t we see it?",
+   "category": "Why phases happen",
+   "explanation": "At New Moon the Moon is between Earth and the Sun, so the lit half faces the Sun and the dark half faces us.",
+   "kind": "choice",
+   "choices": [
+    "It moves behind the Sun",
+    "The Sun stops shining on it",
+    "Earth’s shadow covers it completely",
+    "Its sunlit side is facing away from Earth"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "esm-P-15",
+   "prompt": "Why is a half-lit Moon called a “quarter” Moon?",
+   "category": "Why phases happen",
+   "explanation": "First Quarter comes one quarter of the way through the cycle, and Last Quarter three quarters of the way. We see half of the side facing us, which is a quarter of the whole Moon.",
+   "kind": "choice",
+   "choices": [
+    "It lasts a quarter of a day",
+    "It is a quarter of the size of Earth",
+    "The Moon has gone a quarter of the way around its orbit",
+    "Only a quarter of the Moon is in space"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "esm-P-16",
+   "prompt": "Where is the Moon during a Full Moon?",
+   "category": "Positions",
+   "explanation": "At Full Moon, Earth is between the Sun and the Moon, so we see the whole lit half.",
+   "kind": "choice",
+   "choices": [
+    "Between Earth and the Sun",
+    "On the far side of Earth from the Sun",
+    "Right next to the Sun",
+    "Behind the Sun"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "esm-P-17",
+   "prompt": "In the lamp-and-ball lab, what did your head stand for?",
+   "category": "Positions",
+   "explanation": "Lamp = Sun (the light), ball = Moon (reflects the light), your head = Earth (the observer).",
+   "kind": "choice",
+   "choices": [
+    "Earth — the place we watch from",
+    "The Moon",
+    "The Sun",
+    "A star"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "esm-P-18",
+   "prompt": "The Moon looks the same shape every night of the month.",
+   "category": "Why phases happen",
+   "explanation": "Its shape seems to change night by night because we see different amounts of the lit half as it orbits.",
+   "kind": "truefalse",
+   "answer": false
+  },
+  {
+   "id": "esm-P-79",
+   "prompt": "You can sometimes see the Moon during the daytime.",
+   "category": "Seeing the Moon",
+   "explanation": "Yes! The Moon is up for about half of each day. Near First and Last Quarter it is often easy to spot in a blue sky.",
+   "kind": "truefalse",
+   "answer": true
+  },
+  {
+   "id": "esm-P-80",
+   "prompt": "Why do we always see the same side of the Moon?",
+   "category": "Seeing the Moon",
+   "explanation": "The Moon turns once on its axis in about 27 days — the same time it takes to orbit Earth — so the same face always points toward us. The far side still gets sunlight (at New Moon).",
+   "kind": "choice",
+   "choices": [
+    "Earth blocks the other side",
+    "The Moon does not spin at all",
+    "The other side is always dark",
+    "The Moon spins once in the same time it takes to go around Earth"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "esm-P-81",
+   "prompt": "In the Oreo lab, the cream is the lit part. A cookie with a small sliver of cream on the right shows…",
+   "category": "Oreo model",
+   "explanation": "A thin sliver lit on the right is a growing crescent: Waxing Crescent.",
+   "kind": "choice",
+   "choices": [
+    "Waxing Gibbous 🌔",
+    "First Quarter 🌓",
+    "Waxing Crescent 🌒",
+    "Waning Crescent 🌘"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "esm-P-82",
+   "prompt": "A cookie with cream on just the left half shows…",
+   "category": "Oreo model",
+   "explanation": "Left half lit, shrinking toward New Moon: Last Quarter.",
+   "kind": "choice",
+   "choices": [
+    "First Quarter 🌓",
+    "Last (Third) Quarter 🌗",
+    "Full Moon 🌕",
+    "Waning Gibbous 🌖"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "esm-P-83",
+   "prompt": "A cookie that is mostly cream, with a small sliver missing on the left, shows…",
+   "category": "Oreo model",
+   "explanation": "More than half lit, with the dark sliver on the left, is still growing: Waxing Gibbous.",
+   "kind": "choice",
+   "choices": [
+    "Waxing Gibbous 🌔",
+    "Full Moon 🌕",
+    "Waning Gibbous 🌖",
+    "Waxing Crescent 🌒"
+   ],
+   "answer": 0
+  }
+ ],
+ "T": [
+  {
+   "id": "esm-T-19",
+   "prompt": "The highest high tides and lowest low tides are called ______ tides.",
+   "category": "Spring and neap tides",
+   "explanation": "Spring tides have the greatest difference between high and low tide. The name means the water “springs up” — nothing to do with springtime.",
+   "hint": "Type one word.",
+   "kind": "text",
+   "accept": [
+    "spring",
+    "spring tide",
+    "spring tides"
+   ],
+   "display": "Spring"
+  },
+  {
+   "id": "esm-T-20",
+   "prompt": "Tides with the smallest difference between high and low tide are called ______ tides.",
+   "category": "Spring and neap tides",
+   "explanation": "Neap tides have the least difference between high and low tide.",
+   "hint": "Type one word.",
+   "kind": "text",
+   "accept": [
+    "neap",
+    "neap tide",
+    "neap tides"
+   ],
+   "display": "Neap"
+  },
+  {
+   "id": "esm-T-21",
+   "prompt": "What mainly causes ocean tides?",
+   "category": "What causes tides",
+   "explanation": "The Moon’s gravity (and some from the Sun) pulls Earth’s water into bulges. Psalm 104:19: “He appointed the moon for seasons.”",
+   "kind": "choice",
+   "choices": [
+    "Earthquakes under the sea",
+    "Wind blowing across the ocean",
+    "Rivers flowing into the sea",
+    "The Moon’s gravity pulling on Earth’s water"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "esm-T-22",
+   "prompt": "How many high tides do most places have each day?",
+   "category": "What causes tides",
+   "explanation": "Most coasts have 2 high tides and 2 low tides every day, as Earth turns through two bulges of water.",
+   "kind": "number",
+   "answer": 2
+  },
+  {
+   "id": "esm-T-23",
+   "prompt": "How many low tides do most places have each day?",
+   "category": "What causes tides",
+   "explanation": "Two high and two low tides each day.",
+   "kind": "number",
+   "answer": 2
+  },
+  {
+   "id": "esm-T-24",
+   "prompt": "Spring tides happen during which Moon phases?",
+   "category": "Spring and neap tides",
+   "explanation": "At New and Full Moon the Sun, Earth and Moon are lined up, so their pulls add together.",
+   "kind": "choice",
+   "choices": [
+    "First Quarter and Last Quarter",
+    "Only Full Moon",
+    "New Moon and Full Moon",
+    "Waxing and Waning Crescent"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "esm-T-25",
+   "prompt": "Neap tides happen during which Moon phases?",
+   "category": "Spring and neap tides",
+   "explanation": "At the quarter Moons the Sun and Moon pull at right angles, so they partly cancel out.",
+   "kind": "choice",
+   "choices": [
+    "Waxing and Waning Gibbous",
+    "First Quarter and Last Quarter",
+    "Only New Moon",
+    "New Moon and Full Moon"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "esm-T-26",
+   "prompt": "Why are spring tides so big?",
+   "category": "Spring and neap tides",
+   "explanation": "Lined up, the Sun’s and Moon’s gravity pull Earth’s water the same way.",
+   "kind": "choice",
+   "choices": [
+    "The Sun, Moon and Earth line up, so their pulls add together",
+    "The Moon is closest to the Sun",
+    "Earth spins faster",
+    "The ocean is warmer in spring"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "esm-T-27",
+   "prompt": "Spring tides only happen in the spring season.",
+   "category": "Spring and neap tides",
+   "explanation": "They happen twice every month, at New and Full Moon, in every season.",
+   "kind": "truefalse",
+   "answer": false
+  },
+  {
+   "id": "esm-T-28",
+   "prompt": "On the class tide graph, depths were: New Moon 8, First Quarter 2, Full Moon 8, Last Quarter 2, all others 5. Which phase had one of the shallowest tides?",
+   "category": "Reading the graph",
+   "explanation": "The quarter Moons had depth 2, the smallest — those are the neap tides.",
+   "kind": "choice",
+   "choices": [
+    "Full Moon",
+    "Waxing Gibbous",
+    "New Moon",
+    "First Quarter"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "esm-T-29",
+   "prompt": "What is a tide?",
+   "category": "What causes tides",
+   "explanation": "A tide is the periodic rise and fall of sea level, caused mostly by the Moon’s gravity.",
+   "kind": "choice",
+   "choices": [
+    "Water freezing at the poles",
+    "A current that flows into rivers",
+    "The regular rise and fall of the ocean’s water level",
+    "A big wave made by wind"
+   ],
+   "answer": 2
+  }
+ ],
+ "S": [
+  {
+   "id": "esm-S-30",
+   "prompt": "What causes Earth’s seasons?",
+   "category": "Why seasons happen",
+   "explanation": "Earth’s tilted axis means one hemisphere leans toward the Sun for part of the year (summer) and away for another part (winter).",
+   "tip": "Tilt, not distance.",
+   "kind": "choice",
+   "choices": [
+    "The Sun getting hotter and cooler",
+    "The tilt of Earth’s axis as Earth goes around the Sun",
+    "The Moon blocking sunlight",
+    "Earth getting closer to and farther from the Sun"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "esm-S-31",
+   "prompt": "About how many degrees is Earth’s axis tilted? (Type a decimal.)",
+   "category": "Why seasons happen",
+   "explanation": "Earth’s axis is tilted about 23.5°.",
+   "kind": "number",
+   "answer": 23.5
+  },
+  {
+   "id": "esm-S-32",
+   "prompt": "Summer happens because Earth is closest to the Sun.",
+   "category": "Why seasons happen",
+   "explanation": "Earth is actually closest to the Sun in early January — winter in the Northern Hemisphere. Seasons come from the tilt.",
+   "kind": "truefalse",
+   "answer": false
+  },
+  {
+   "id": "esm-S-33",
+   "prompt": "When the Northern Hemisphere is tilted toward the Sun, what season is it there?",
+   "category": "Hemispheres",
+   "explanation": "Tilted toward the Sun means more direct sunlight and longer days: summer.",
+   "kind": "choice",
+   "choices": [
+    "Summer",
+    "Spring",
+    "Fall",
+    "Winter"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "esm-S-34",
+   "prompt": "It is summer in the United States. What season is it in Australia?",
+   "category": "Hemispheres",
+   "explanation": "The hemispheres have opposite seasons, because when one tilts toward the Sun the other tilts away.",
+   "kind": "choice",
+   "choices": [
+    "Spring",
+    "Fall",
+    "Summer",
+    "Winter"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "esm-S-35",
+   "prompt": "What is special about an equinox?",
+   "category": "Solstices and equinoxes",
+   "explanation": "Equinox means “equal night.” It happens around March 20 and September 22.",
+   "kind": "choice",
+   "choices": [
+    "The Moon is full",
+    "It is the shortest day of the year",
+    "Day and night are about the same length",
+    "It is the longest day of the year"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "esm-S-36",
+   "prompt": "About when is the summer solstice in the Northern Hemisphere?",
+   "category": "Solstices and equinoxes",
+   "explanation": "The June solstice is the longest day of the year in the Northern Hemisphere.",
+   "kind": "choice",
+   "choices": [
+    "September 22–23",
+    "June 20–22",
+    "March 20–21",
+    "December 21–22"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "esm-S-37",
+   "prompt": "The winter solstice (around December 21) in the Northern Hemisphere is…",
+   "category": "Solstices and equinoxes",
+   "explanation": "In December the Northern Hemisphere leans away from the Sun, so it gets the fewest daylight hours.",
+   "kind": "choice",
+   "choices": [
+    "the shortest day of the year",
+    "the longest day of the year",
+    "the hottest day of the year",
+    "a day with equal day and night"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "esm-S-38",
+   "prompt": "Why are summer days warmer?",
+   "category": "Why seasons happen",
+   "explanation": "Direct rays concentrate the Sun’s energy, and longer days give it more time to warm the ground.",
+   "kind": "choice",
+   "choices": [
+    "The Moon gives extra light",
+    "The Sun is bigger in summer",
+    "Earth spins more slowly",
+    "Sunlight hits more directly and the days are longer"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "esm-S-39",
+   "prompt": "What does Earth’s rotation cause?",
+   "category": "Motions of Earth",
+   "explanation": "Rotation is Earth spinning on its axis, once about every 24 hours — that gives us day and night.",
+   "kind": "choice",
+   "choices": [
+    "The tides only",
+    "The Moon’s phases",
+    "Day and night",
+    "The seasons"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "esm-S-40",
+   "prompt": "About how many days does Earth take to revolve once around the Sun?",
+   "category": "Motions of Earth",
+   "explanation": "One revolution takes about 365¼ days — one year. That extra quarter day is why we have leap years.",
+   "kind": "number",
+   "answer": 365
+  },
+  {
+   "id": "esm-S-86",
+   "prompt": "Because Earth rotates, the Sun seems to…",
+   "category": "Motions of Earth",
+   "explanation": "Earth spins toward the east (counterclockwise seen from above the North Pole), so the Sun appears to rise in the east.",
+   "kind": "choice",
+   "choices": [
+    "move from north to south",
+    "rise in the east and set in the west",
+    "rise in the west and set in the east",
+    "stay in one place all day"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "esm-S-87",
+   "prompt": "Which of these is caused by Earth’s rotation?",
+   "category": "Motions of Earth",
+   "explanation": "As Earth turns, different places face the Sun at different times — that is why we have time zones.",
+   "kind": "choice",
+   "choices": [
+    "Time zones",
+    "The Moon’s phases",
+    "Spring tides",
+    "The seasons"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "esm-S-88",
+   "prompt": "About how many hours does one rotation of Earth take?",
+   "category": "Motions of Earth",
+   "explanation": "One spin on its axis takes about 24 hours — one day.",
+   "kind": "number",
+   "answer": 24
+  },
+  {
+   "id": "esm-S-89",
+   "prompt": "If Earth’s axis were not tilted at all, the seasons would…",
+   "category": "Why seasons happen",
+   "explanation": "Without the tilt, each place would get about the same sunlight all year, so there would be almost no seasons.",
+   "kind": "choice",
+   "choices": [
+    "be twice as strong",
+    "change faster",
+    "switch every month",
+    "hardly change through the year"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "esm-S-90",
+   "prompt": "Why does direct sunlight warm a place more than indirect (slanted) sunlight?",
+   "category": "Why seasons happen",
+   "explanation": "Straight-on rays put their energy on a small spot; slanted rays spread the same energy over a bigger area, so it is weaker.",
+   "kind": "choice",
+   "choices": [
+    "Direct light is a different color",
+    "Slanted light is colder when it leaves the Sun",
+    "The same energy is packed into a smaller area",
+    "Direct light only shines at night"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "esm-S-91",
+   "prompt": "In June, which pole has daylight for 24 hours?",
+   "category": "Hemispheres",
+   "explanation": "In June the North Pole is tilted toward the Sun, so it stays in sunlight all day while the South Pole stays dark.",
+   "kind": "choice",
+   "choices": [
+    "Neither pole",
+    "The North Pole",
+    "The South Pole",
+    "Both poles"
+   ],
+   "answer": 1
+  }
+ ],
+ "E": [
+  {
+   "id": "esm-E-41",
+   "prompt": "What is a solar eclipse?",
+   "category": "Solar and lunar",
+   "explanation": "Solar = Sun is hidden. The Moon passes between the Sun and Earth.",
+   "kind": "choice",
+   "choices": [
+    "The Moon blocks the Sun, casting a shadow on Earth",
+    "The Sun goes out for a moment",
+    "Earth blocks the Sun, casting a shadow on the Moon",
+    "Clouds cover the Sun"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "esm-E-42",
+   "prompt": "What is a lunar eclipse?",
+   "category": "Solar and lunar",
+   "explanation": "Lunar = Moon is darkened. Earth is between the Sun and the Moon.",
+   "kind": "choice",
+   "choices": [
+    "The Moon blocks the Sun",
+    "A cloud covers the Moon",
+    "The Moon moves behind the Sun",
+    "Earth blocks the Sun’s light, casting a shadow on the Moon"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "esm-E-43",
+   "prompt": "A solar eclipse can only happen at which Moon phase?",
+   "category": "Solar and lunar",
+   "explanation": "The Moon must be between Earth and the Sun — that is New Moon.",
+   "kind": "choice",
+   "choices": [
+    "First Quarter",
+    "Full Moon",
+    "New Moon",
+    "Last Quarter"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "esm-E-44",
+   "prompt": "A lunar eclipse can only happen at which Moon phase?",
+   "category": "Solar and lunar",
+   "explanation": "Earth must be between the Sun and the Moon — that is Full Moon.",
+   "kind": "choice",
+   "choices": [
+    "First Quarter",
+    "Full Moon",
+    "New Moon",
+    "Waxing Crescent"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "esm-E-45",
+   "prompt": "Put the three in a line for a solar eclipse.",
+   "category": "Solar and lunar",
+   "explanation": "Sun → Moon → Earth: the Moon’s shadow falls on Earth.",
+   "kind": "order",
+   "items": [
+    "Sun",
+    "Moon",
+    "Earth"
+   ]
+  },
+  {
+   "id": "esm-E-46",
+   "prompt": "Put the three in a line for a lunar eclipse.",
+   "category": "Solar and lunar",
+   "explanation": "Sun → Earth → Moon: Earth’s shadow falls on the Moon.",
+   "kind": "order",
+   "items": [
+    "Sun",
+    "Earth",
+    "Moon"
+   ]
+  },
+  {
+   "id": "esm-E-47",
+   "prompt": "What is the umbra?",
+   "category": "Shadows",
+   "explanation": "Umbra = full shadow. Penumbra = the lighter, partial shadow around it.",
+   "kind": "choice",
+   "choices": [
+    "The darkest, full part of a shadow",
+    "The lighter, partial part of a shadow",
+    "The Moon’s bright side",
+    "The Sun’s glowing outer layer"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "esm-E-48",
+   "prompt": "The Moon’s orbit is tilted compared with Earth’s. About how many degrees?",
+   "category": "Why not every month",
+   "explanation": "About 5°. So most months the Moon passes a little above or below the Sun–Earth line, and there is no eclipse.",
+   "kind": "number",
+   "answer": 5
+  },
+  {
+   "id": "esm-E-49",
+   "prompt": "When the Moon completely covers the Sun, it is called ______.",
+   "category": "Shadows",
+   "explanation": "During totality the sky goes dark and you can see the Sun’s corona.",
+   "hint": "It starts with “total…”",
+   "kind": "text",
+   "accept": [
+    "totality",
+    "total eclipse",
+    "a total eclipse"
+   ],
+   "display": "Totality"
+  },
+  {
+   "id": "esm-E-50",
+   "prompt": "About how many times wider is the Sun than the Moon?",
+   "category": "Sizes and distances",
+   "explanation": "The Sun is about 400 times wider — and also about 400 times farther away. That is why the two look almost the same size in our sky, so the Moon can just cover the Sun.",
+   "kind": "number",
+   "answer": 400
+  },
+  {
+   "id": "esm-E-51",
+   "prompt": "What is the Sun’s corona?",
+   "category": "Shadows",
+   "explanation": "The corona is the Sun’s faint outer atmosphere. It only shows when the bright Sun is fully covered.",
+   "kind": "choice",
+   "choices": [
+    "A ring of clouds around the Moon",
+    "The dark spot in the middle of the Sun",
+    "The Moon’s shadow on Earth",
+    "The glowing outer atmosphere of the Sun, seen during totality"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "esm-E-52",
+   "prompt": "It is safe to look straight at a partial solar eclipse without special eclipse glasses.",
+   "category": "Staying safe",
+   "explanation": "Never look at the Sun without proper eclipse glasses or a pinhole viewer — it can hurt your eyes.",
+   "kind": "truefalse",
+   "answer": false
+  },
+  {
+   "id": "esm-E-84",
+   "prompt": "About how long can totality last during a total solar eclipse?",
+   "category": "Solar and lunar",
+   "explanation": "Totality is short — never more than about 7½ minutes at one place.",
+   "kind": "choice",
+   "choices": [
+    "A whole day",
+    "About 1 second",
+    "At most about 7½ minutes",
+    "About an hour"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "esm-E-85",
+   "prompt": "It is safe to look at a lunar eclipse with your eyes.",
+   "category": "Staying safe",
+   "explanation": "A lunar eclipse is just the Moon in Earth’s shadow — perfectly safe to watch. Only a solar eclipse needs eclipse glasses.",
+   "kind": "truefalse",
+   "answer": true
+  }
+ ],
+ "V": [
+  {
+   "id": "esm-V-53",
+   "prompt": "Match each word to its meaning.",
+   "category": "Earth in motion",
+   "explanation": "Rotation gives day and night; revolution around the Sun takes a year.",
+   "kind": "match",
+   "pairs": [
+    [
+     "Axis",
+     "Imaginary line from the North Pole to the South Pole"
+    ],
+    [
+     "Rotation",
+     "Spinning on an axis"
+    ],
+    [
+     "Revolution",
+     "One full trip around another object"
+    ],
+    [
+     "Orbit",
+     "The curved path an object travels around another"
+    ]
+   ]
+  },
+  {
+   "id": "esm-V-54",
+   "prompt": "Match each word to its meaning.",
+   "category": "Moon words",
+   "explanation": "Waxing/waning tell the direction; gibbous/crescent tell how much is lit.",
+   "kind": "match",
+   "pairs": [
+    [
+     "Waxing",
+     "The lit part is growing"
+    ],
+    [
+     "Waning",
+     "The lit part is shrinking"
+    ],
+    [
+     "Gibbous",
+     "More than half lit"
+    ],
+    [
+     "Crescent",
+     "Less than half lit"
+    ]
+   ]
+  },
+  {
+   "id": "esm-V-55",
+   "prompt": "Match each word to its meaning.",
+   "category": "Cycles and seasons",
+   "explanation": "Phases make up the lunar cycle; equinoxes and solstices mark the seasons.",
+   "kind": "match",
+   "pairs": [
+    [
+     "Lunar phase",
+     "The Moon’s shape as seen from Earth"
+    ],
+    [
+     "Lunar cycle",
+     "The 29.5-day pattern of phases"
+    ],
+    [
+     "Equinox",
+     "Day and night are about equal"
+    ],
+    [
+     "Solstice",
+     "The longest or shortest day of the year"
+    ]
+   ]
+  },
+  {
+   "id": "esm-V-56",
+   "prompt": "Match each word to its meaning.",
+   "category": "Tides and eclipses",
+   "explanation": "Spring tides at New and Full Moon; neap tides at the quarters.",
+   "kind": "match",
+   "pairs": [
+    [
+     "Spring tide",
+     "Greatest difference between high and low tide"
+    ],
+    [
+     "Neap tide",
+     "Smallest difference between high and low tide"
+    ],
+    [
+     "Umbra",
+     "The full, darkest shadow"
+    ],
+    [
+     "Penumbra",
+     "The lighter, partial shadow"
+    ]
+   ]
+  },
+  {
+   "id": "esm-V-57",
+   "prompt": "Earth spinning once on its axis is one ______.",
+   "category": "Earth in motion",
+   "explanation": "One rotation takes about 24 hours and gives us day and night.",
+   "kind": "text",
+   "accept": [
+    "rotation"
+   ],
+   "display": "Rotation"
+  },
+  {
+   "id": "esm-V-58",
+   "prompt": "Earth traveling once all the way around the Sun is one ______.",
+   "category": "Earth in motion",
+   "explanation": "One revolution takes about 365 days — a year.",
+   "kind": "text",
+   "accept": [
+    "revolution"
+   ],
+   "display": "Revolution"
+  },
+  {
+   "id": "esm-V-59",
+   "prompt": "The day in March or September when day and night are about equal is an ______.",
+   "category": "Cycles and seasons",
+   "explanation": "Equinox comes from Latin for “equal night.”",
+   "kind": "text",
+   "accept": [
+    "equinox"
+   ],
+   "display": "Equinox"
+  },
+  {
+   "id": "esm-V-60",
+   "prompt": "The longest day of the year is the summer ______.",
+   "category": "Cycles and seasons",
+   "explanation": "Solstices are the longest and shortest days; equinoxes are the equal ones.",
+   "kind": "text",
+   "accept": [
+    "solstice"
+   ],
+   "display": "Solstice"
+  },
+  {
+   "id": "esm-V-61",
+   "prompt": "When the lit part of the Moon grows each night, the Moon is ______.",
+   "category": "Moon words",
+   "explanation": "Waxing = growing. Waning = shrinking.",
+   "kind": "text",
+   "accept": [
+    "waxing"
+   ],
+   "display": "Waxing"
+  },
+  {
+   "id": "esm-V-62",
+   "prompt": "The light we see from the Moon really comes from the ______.",
+   "category": "Moon words",
+   "explanation": "The Moon reflects sunlight.",
+   "kind": "text",
+   "accept": [
+    "sun",
+    "the sun"
+   ],
+   "display": "Sun"
+  }
+ ]
+}
