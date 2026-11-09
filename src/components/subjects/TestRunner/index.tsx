@@ -7,7 +7,12 @@ import Button from '../../common/Button'
 import QuestionView from '../QuestionView'
 import RichText from '../RichText'
 import CoordinateGrid from '../CoordinateGrid'
+import sfx from '../../games/shared/sfx'
 import './TestRunner.css'
+
+/** A medal for a strong score: gold from 90%, silver from 80%, bronze from 70%. */
+const medalFor = (pct: number) =>
+  pct >= 90 ? { tier: 'gold', icon: '🥇', name: 'Gold medal' } : pct >= 80 ? { tier: 'silver', icon: '🥈', name: 'Silver medal' } : pct >= 70 ? { tier: 'bronze', icon: '🥉', name: 'Bronze medal' } : null
 
 interface TestRunnerProps {
   title: string
@@ -52,6 +57,11 @@ const TestRunner: React.FC<TestRunnerProps> = ({ title, questions, resultKey, on
     if (result.stars) addStars(result.stars)
     setOutcome(result)
     setPhase('results')
+    // A party for a strong test: confetti and a fanfare (Confetti stays away in calm mode).
+    if (right / questions.length >= 0.8) {
+      window.dispatchEvent(new Event('show-confetti'))
+      sfx.fanfare()
+    }
     window.scrollTo?.({ top: 0 })
   }
 
@@ -63,13 +73,19 @@ const TestRunner: React.FC<TestRunnerProps> = ({ title, questions, resultKey, on
       acc[q.category] = (acc[q.category] ?? 0) + 1
       return acc
     }, {})
+    const medal = medalFor(pct)
     const shown = reviewMissesOnly ? misses : questions.map((q, i) => ({ q, r: responses[i], i }))
 
     return (
       <div className="test-runner">
-        <section className="tr-score pop-in">
-          <div className="tr-grade" aria-label={`Grade ${letterGrade(pct)}`}>
+        <section className={`tr-score pop-in ${medal ? `tr-score-${medal.tier}` : ''}`}>
+          <div className={`tr-grade ${medal ? `tr-grade-${medal.tier}` : ''}`} aria-label={`Grade ${letterGrade(pct)}`}>
             {letterGrade(pct)}
+            {medal && (
+              <span className="tr-medal" role="img" aria-label={medal.name}>
+                {medal.icon}
+              </span>
+            )}
           </div>
           <div>
             <h2>

@@ -13,6 +13,11 @@ import './Subjects.css'
 import GrownUpGate from '../../components/common/GrownUpGate'
 import { usePreferences } from '../../hooks/usePreferences'
 import ReadAloud from '../../components/common/ReadAloud'
+import sfx from '../../components/games/shared/sfx'
+
+/** Good morning / afternoon / evening, with a little picture for each. */
+const greeting = (hour = new Date().getHours()) =>
+  hour < 12 ? { word: 'Good morning', icon: '☀️' } : hour < 17 ? { word: 'Good afternoon', icon: '🌤️' } : { word: 'Good evening', icon: '🌙' }
 
 /** Spelling, reading and Bible have their own homes; they sit beside the other subjects here. */
 const CARDS = [
@@ -47,21 +52,28 @@ const Subjects: React.FC = () => {
 
   const name = user?.name || 'friend'
   const verse = verseOfTheDay()
+  const hello = greeting()
 
   return (
     <div className="subjects-page">
       <header className="sj-welcome">
+        <span className="sj-sparkles" aria-hidden>
+          <i>✦</i><i>✧</i><i>✦</i><i>✧</i><i>✦</i>
+        </span>
         <div className="sj-welcome-mascot" aria-hidden>
           {world.mascot}
         </div>
         <div className="sj-welcome-text">
+          <p className="sj-hello">
+            <span aria-hidden>{hello.icon}</span> {hello.word}
+          </p>
           <h1>Hi {name}!</h1>
           <p>What would you like to learn today?</p><ReadAloud text="Choose a subject. Tap a picture to start." />
           <div className="sj-welcome-chips">
             <span className="sj-welcome-chip">
               🔥 <strong>{streakData.currentStreak}</strong> day streak
             </span>
-            <span className="sj-welcome-chip">
+            <span className="sj-welcome-chip sj-chip-gold">
               ⭐ <strong>{heavenlyStars}</strong> stars
             </span>
           </div>
@@ -84,6 +96,7 @@ const Subjects: React.FC = () => {
 
       {/* God's word first, every day. */}
       <section className="sj-verse" aria-label="Verse of the day">
+        <span className="sj-verse-ribbon" aria-hidden>✝</span>
         <h2>📖 Verse of the day</h2>
         <blockquote>
           <p>“{verse.text}”</p>
@@ -97,9 +110,18 @@ const Subjects: React.FC = () => {
           Choose a subject
         </h2>
         <div className="sj-grid">
-          {CARDS.filter(c => preferences.stage !== 'early' || ['/spelling', '/subjects/math', '/reading', '/bible'].includes(c.path)).map((c) => (
-            <button key={c.path} type="button" className={`sj-card sj-tone-${c.tone}`} onClick={() => navigate(c.path)}>
-              <span className="sj-icon" aria-hidden>
+          {CARDS.filter(c => preferences.stage !== 'early' || ['/spelling', '/subjects/math', '/reading', '/bible'].includes(c.path)).map((c, i) => (
+            <button
+              key={c.path}
+              type="button"
+              className={`sj-card sj-card-lux sj-tone-${c.tone}`}
+              style={{ '--i': i } as React.CSSProperties}
+              onClick={() => {
+                sfx.tap()
+                navigate(c.path)
+              }}
+            >
+              <span className="sj-icon sj-medallion" aria-hidden>
                 {c.icon}
               </span>
               <span className="sj-name">{c.name}</span>
