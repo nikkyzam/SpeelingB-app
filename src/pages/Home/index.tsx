@@ -62,6 +62,7 @@ const Home: React.FC = () => {
   const playCards = [
     { icon: '📖', label: 'Learn Words', sub: 'Meet new words', path: '/learn', tone: 'primary' },
     { icon: '✏️', label: 'Spell It!', sub: 'Type what you hear', path: '/learn?mode=spell', tone: 'secondary' },
+    { icon: '🎓', label: 'My Big Test', sub: 'Everything I\u2019ve learned', path: '/big-test', tone: 'primary' },
     {
       icon: '🎮',
       label: 'Play Games',

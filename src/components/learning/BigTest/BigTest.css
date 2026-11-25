@@ -1,0 +1,187 @@
+.big-test-intro .bt-lead {
+  font-size: 1.15rem;
+  max-width: 34rem;
+  margin: 0 auto;
+}
+
+.bt-history {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 14px 0 4px;
+}
+
+.bt-history span,
+.bt-parts span {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--primary) 12%, var(--card, #fff));
+  font-size: 0.95rem;
+}
+
+.bt-choose {
+  margin: 18px 0 8px;
+  font-weight: 700;
+}
+
+.bt-lengths {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.bt-lengths .btn {
+  min-width: 96px;
+}
+
+.bt-kind {
+  font-weight: 800;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+  margin-bottom: 8px;
+}
+
+.bt-word {
+  font-size: clamp(2rem, 7vw, 3rem);
+  font-weight: 800;
+  color: var(--text);
+  margin: 6px 0 10px;
+  word-break: break-word;
+}
+
+.bt-choices {
+  display: grid;
+  gap: 10px;
+  margin: 16px auto;
+  max-width: 560px;
+}
+
+.bt-choice-row {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.bt-choice {
+  flex: 1;
+  min-height: 56px;
+  padding: 12px 16px;
+  text-align: left;
+  font: inherit;
+  font-size: 1.02rem;
+  color: var(--text);
+  background: var(--card, #fff);
+  border: 2px solid color-mix(in srgb, var(--primary) 35%, transparent);
+  border-radius: 16px;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.bt-choice:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+}
+
+.bt-choice:disabled {
+  cursor: default;
+}
+
+.bt-hear {
+  width: 52px;
+  flex-shrink: 0;
+  font-size: 1.2rem;
+  background: var(--card, #fff);
+  border: 2px solid color-mix(in srgb, var(--primary) 25%, transparent);
+  border-radius: 16px;
+  cursor: pointer;
+}
+
+.bt-choice-row.is-right .bt-choice {
+  background: color-mix(in srgb, var(--success) 16%, var(--card, #fff));
+  border-color: var(--success);
+  font-weight: 700;
+}
+
+.bt-choice-row.is-picked .bt-choice {
+  border-color: var(--text-soft);
+  background: color-mix(in srgb, var(--text-soft) 10%, var(--card, #fff));
+}
+
+.bt-choice-row.is-dim {
+  opacity: 0.55;
+}
+
+.bt-score {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  margin: 8px auto 12px;
+  padding: 16px 32px;
+  border-radius: 24px;
+  background: var(--card, #fff);
+  border: 3px solid color-mix(in srgb, var(--primary) 30%, transparent);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+}
+
+.bt-score.bt-gold { border-color: var(--gold, #d4a017); }
+.bt-score.bt-silver { border-color: #a8b0ba; }
+.bt-score.bt-bronze { border-color: #c27c3e; }
+
+.bt-medal {
+  font-size: 3rem;
+  line-height: 1;
+  animation: bt-pop 0.5s ease-out both;
+}
+
+.bt-score-num {
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--text);
+}
+
+.bt-score-num small {
+  font-size: 1.6rem;
+  color: var(--text-soft);
+}
+
+.bt-score-pct {
+  font-weight: 700;
+  color: var(--text-soft);
+}
+
+.bt-parts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+@keyframes bt-pop {
+  from { transform: scale(0.4); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bt-medal { animation: none; }
+  .bt-choice { transition: none; }
+}
+
+html[data-calm='true'] .bt-medal { animation: none; }
+
+/* A small back button, not a bar across the page. */
+.big-test-page .mode-header {
+  align-items: flex-start;
+  /* On phones the header is a grid that would stretch the button. */
+  justify-items: start;
+}
+
+.big-test-page .mode-header .btn {
+  width: auto;
+}

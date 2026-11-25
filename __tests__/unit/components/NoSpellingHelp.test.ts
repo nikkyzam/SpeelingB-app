@@ -22,6 +22,7 @@ const sourceFiles = (dir: string): string[] =>
 const SPELLING_FILES = [
   'components/learning/SpellMode/index.tsx',
   'components/learning/QuizMode/index.tsx',
+  'components/learning/BigTest/index.tsx',
   'pages/DailyQuiz/index.tsx',
   'pages/BeeTournament/index.tsx',
   'pages/SiblingChallenge/modes/SpellTurn.tsx',

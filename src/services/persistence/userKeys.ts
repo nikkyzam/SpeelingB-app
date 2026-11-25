@@ -34,6 +34,7 @@ export const USER_KEYS = [
   'learning_preferences',
   'reading_resume',
   'quiz_resume',
+  'big_test_history',
   'family_rewards',
 
   // stars and rewards

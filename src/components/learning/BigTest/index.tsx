@@ -1,0 +1,384 @@
+import React, { useEffect, useMemo, useRef, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import SpellingInput from '../../common/SpellingInput'
+import Button from '../../common/Button'
+import { useAudio } from '../../../contexts/AudioContext'
+import { useTheme } from '../../../contexts/ThemeContext'
+import { useRewardStore } from '../../../stores/rewards/useRewardStore'
+import { Word, wordBank } from '../../../services/wordBank'
+import { HIDDEN_LIST } from '../../../services/words/hiddenWords'
+import { sameSpelling, escapeForRegExp } from '../../../services/words/spelling'
+import { praise, nearly, spellOut, sayPrompt, isStreakMilestone } from '../../../services/words/praise'
+import ReviewSchedule from '../../../services/progress/ReviewSchedule'
+import {
+  BIG_TEST_LENGTHS,
+  BIG_TEST_MIN_WORDS,
+  BigTestAnswer,
+  BigTestQuestion,
+  BigTestRecord,
+  bestBigTest,
+  bigTestMedal,
+  buildBigTest,
+  getBigTestHistory,
+  saveBigTestResult,
+  scoreBigTest,
+} from '../../../services/progress/bigTest'
+import sfx from '../../games/shared/sfx'
+import useLater from '../../games/shared/useLater'
+import Burst from '../../games/shared/Burst'
+import WordTrail from '../WordTrail'
+import { spellOutPause } from '../spellOutPause'
+import '../TestAll/TestAll.css'
+import './BigTest.css'
+
+interface BigTestProps {
+  /** Every word the child has learned so far. Must be referentially stable. */
+  words: Word[]
+}
+
+const dayLabel = (iso: string) => {
+  const d = new Date(iso)
+  return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })
+}
+
+/**
+ * "My Big Test": spelling and meanings of everything the child has learned,
+ * in one go. No hints. Each answer moves the word's review box, so a missed
+ * word comes back in review; one star per right answer; the score is kept so
+ * the child (and a grown-up) can see it grow.
+ */
+const BigTest: React.FC<BigTestProps> = ({ words }) => {
+  const navigate = useNavigate()
+  const { speak } = useAudio()
+  const { world } = useTheme()
+  const { addStars } = useRewardStore()
+  const later = useLater()
+
+  const [phase, setPhase] = useState<'intro' | 'testing' | 'done'>('intro')
+  const [questions, setQuestions] = useState<BigTestQuestion[]>([])
+  const [index, setIndex] = useState(0)
+  const [typed, setTyped] = useState('')
+  const [answers, setAnswers] = useState<BigTestAnswer[]>([])
+  const [flash, setFlash] = useState<{ ok: boolean; line: string; picked?: string } | null>(null)
+  const [streak, setStreak] = useState(0)
+  const [stars, setStars] = useState(0)
+  const [burst, setBurst] = useState(0)
+  const [history, setHistory] = useState<BigTestRecord[]>(() => getBigTestHistory())
+  const [result, setResult] = useState<BigTestRecord | null>(null)
+  const advanceTimer = useRef<number | null>(null)
+  // One star per right word while this screen is open; a second test is practice.
+  const paid = useRef(new Set<string>())
+
+  // Wrong meanings to choose from, when the child's own words run short.
+  // Hidden words' meanings are never shown.
+  const bankMeanings = useMemo(
+    () => wordBank.getAllWords().filter((w) => w.list !== HIDDEN_LIST).map((w) => w.meaning),
+    []
+  )
+
+  const clearAdvance = () => {
+    if (advanceTimer.current) {
+      window.clearTimeout(advanceTimer.current)
+      advanceTimer.current = null
+    }
+  }
+  useEffect(() => clearAdvance, [])
+
+  const count = words.length
+  const lengths = useMemo(() => {
+    const options: number[] = BIG_TEST_LENGTHS.filter((l) => l < count)
+    if (count <= BIG_TEST_LENGTHS[BIG_TEST_LENGTHS.length - 1]) options.push(count)
+    return options
+  }, [count])
+  const best = bestBigTest(history)
+  const last = history[0]
+
+  const ask = (q: BigTestQuestion | undefined, queue = false) => {
+    if (!q) return
+    const line = q.kind === 'spell' ? sayPrompt(q.word.word, q.word.sentence) : `What does ${q.word.word} mean?`
+    speak(line, queue ? { queue: true } : undefined)
+  }
+
+  const start = (length: number) => {
+    const qs = buildBigTest(words, length, bankMeanings)
+    clearAdvance()
+    setQuestions(qs)
+    setIndex(0)
+    setTyped('')
+    setAnswers([])
+    setFlash(null)
+    setStreak(0)
+    setStars(0)
+    setResult(null)
+    setPhase('testing')
+    ask(qs[0])
+  }
+
+  const finish = (all: BigTestAnswer[]) => {
+    const score = scoreBigTest(all)
+    const record = saveBigTestResult(score)
+    setResult(record)
+    setHistory(getBigTestHistory())
+    setPhase('done')
+    if (score.total && score.correct / score.total >= 0.8) {
+      sfx.fanfare()
+      window.dispatchEvent(new Event('show-confetti'))
+    } else {
+      sfx.win()
+    }
+  }
+
+  const next = (queuePrompt = false, all = answers) => {
+    clearAdvance()
+    setFlash(null)
+    setTyped('')
+    if (index < questions.length - 1) {
+      setIndex(index + 1)
+      ask(questions[index + 1], queuePrompt)
+    } else {
+      finish(all)
+    }
+  }
+
+  /** The one answer for the question on screen. `picked` is a meaning; otherwise the typed spelling. */
+  const answer = (how: 'check' | 'stuck', picked?: string) => {
+    const q = questions[index]
+    if (phase !== 'testing' || flash || !q) return
+    const ok =
+      how === 'stuck' ? false : q.kind === 'spell' ? sameSpelling(typed.trim(), q.word.word) : picked === q.word.meaning
+    const all = [...answers, { wordId: q.word.id, kind: q.kind, correct: ok }]
+    setAnswers(all)
+    ReviewSchedule.record(q.word.id, ok)
+
+    if (ok) {
+      const run = streak + 1
+      const cheer = praise(run)
+      setStreak(run)
+      setBurst((b) => b + 1)
+      sfx.correct()
+      if (isStreakMilestone(run)) later(() => sfx.star(), 180)
+      speak(cheer)
+      if (!paid.current.has(q.word.id)) {
+        paid.current.add(q.word.id)
+        addStars(1)
+        setStars((s) => s + 1)
+      }
+      setFlash({ ok: true, line: cheer, picked })
+    } else {
+      const soft = how === 'stuck' ? 'Here it is!' : nearly()
+      setStreak(0)
+      sfx.wrong()
+      speak(
+        q.kind === 'spell'
+          ? `${soft} ${q.word.word} is spelled ${spellOut(q.word.word)}.`
+          : `${soft} ${q.word.word} means ${q.word.meaning}`
+      )
+      setFlash({ ok: false, line: soft, picked })
+    }
+
+    clearAdvance()
+    const wait = ok ? 1200 : q.kind === 'spell' ? spellOutPause(q.word.word, 2800) : 4000
+    advanceTimer.current = window.setTimeout(() => {
+      advanceTimer.current = null
+      next(!ok, all)
+    }, wait)
+  }
+
+  // ----- intro -----
+  if (phase === 'intro') {
+    if (count < BIG_TEST_MIN_WORDS) {
+      return (
+        <div className="test-all-intro big-test-intro">
+          <div className="ta-intro-mascot" aria-hidden>{world.mascot}</div>
+          <h1>🎓 My Big Test</h1>
+          <p>
+            Learn {BIG_TEST_MIN_WORDS - count} more {BIG_TEST_MIN_WORDS - count === 1 ? 'word' : 'words'} and your Big
+            Test opens. It checks everything you’ve learned!
+          </p>
+          <Button onClick={() => navigate('/learn')} variant="primary" icon="📖">Learn words</Button>
+        </div>
+      )
+    }
+    return (
+      <div className="test-all-intro big-test-intro">
+        <div className="ta-intro-mascot" aria-hidden>{world.mascot}</div>
+        <h1>🎓 My Big Test</h1>
+        <p className="bt-lead">
+          You’ve learned <strong>{count}</strong> words! Spell them and tell what they mean — just you, no help.
+        </p>
+        {(best || last) && (
+          <div className="bt-history">
+            {last && <span>Last time: <strong>{last.correct}/{last.total}</strong> ({dayLabel(last.at)})</span>}
+            {best && best !== last && <span>Best: <strong>{best.correct}/{best.total}</strong> {bigTestMedal(best)?.emoji ?? ''}</span>}
+          </div>
+        )}
+        <p className="bt-choose">How many questions?</p>
+        <div className="bt-lengths">
+          {lengths.map((l) => (
+            <Button key={l} onClick={() => start(l)} variant={l === lengths[0] ? 'primary' : 'secondary'} size="large">
+              {l === count ? `All ${l}` : l}
+            </Button>
+          ))}
+        </div>
+      </div>
+    )
+  }
+
+  // ----- results -----
+  if (phase === 'done' && result) {
+    const medal = bigTestMedal(result)
+    const missed = questions.filter((q) => answers.some((a) => a.wordId === q.word.id && !a.correct))
+    const pct = result.total ? Math.round((result.correct / result.total) * 100) : 0
+    return (
+      <div className="test-completed big-test-done">
+        <div className="ta-done-mascot" aria-hidden>{world.mascot}</div>
+        <h1>🎉 Big Test done!</h1>
+        <div className={`bt-score ${medal ? `bt-${medal.name.toLowerCase()}` : ''}`}>
+          {medal && <span className="bt-medal" aria-hidden>{medal.emoji}</span>}
+          <span className="bt-score-num">{result.correct}<small>/{result.total}</small></span>
+          <span className="bt-score-pct">{pct}%{medal ? ` · ${medal.name}` : ''}</span>
+        </div>
+        <div className="bt-parts">
+          {result.spell.total > 0 && <span>✏️ Spelling <strong>{result.spell.correct}/{result.spell.total}</strong></span>}
+          {result.meaning.total > 0 && <span>💬 Meanings <strong>{result.meaning.correct}/{result.meaning.total}</strong></span>}
+          {stars > 0 && <span>⭐ +{stars} {stars === 1 ? 'star' : 'stars'}</span>}
+        </div>
+        <p className="ta-done-line">
+          {missed.length === 0
+            ? 'Every one right — you know all your words! 🌟'
+            : pct >= 70
+            ? 'Wonderful work! A few words to practise, and they’ll stick. 💪'
+            : 'Brave try! Every test helps the words stick. 💪'}
+        </p>
+
+        {missed.length > 0 && (
+          <div className="ta-practise">
+            <h3>🌱 Words to practise</h3>
+            <div className="ta-chips">
+              {missed.map((q, i) => (
+                <button
+                  key={`${q.word.id}-${i}`}
+                  className="ta-chip"
+                  onClick={() =>
+                    speak(q.kind === 'spell' ? `${q.word.word} is spelled ${spellOut(q.word.word)}.` : `${q.word.word} means ${q.word.meaning}`)
+                  }
+                >
+                  {q.word.word} {q.kind === 'meaning' ? '💬' : '✏️'} 🔊
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <div className="test-actions">
+          {missed.length > 0 && (
+            <Button
+              onClick={() => navigate('/review', { state: { missed: missed.map((q) => q.word.id) } })}
+              variant="primary"
+              icon="🧠"
+            >
+              Practise the ones I missed
+            </Button>
+          )}
+          <Button onClick={() => setPhase('intro')} variant="secondary">Take another Big Test</Button>
+        </div>
+      </div>
+    )
+  }
+
+  // ----- a question -----
+  const q = questions[index]
+  if (!q) return null
+  const solved = answers.map((a, i) => (a.correct ? i : -1)).filter((i) => i >= 0)
+
+  return (
+    <div className="test-all big-test">
+      <WordTrail total={questions.length} current={index} solved={solved} mascot={world.mascot} streak={streak} stars={stars} />
+
+      <div className="test-content">
+        <div className="ta-card">
+          <Burst trigger={burst} />
+          <div className="bt-kind">{q.kind === 'spell' ? '✏️ Spell the word' : '💬 What does it mean?'}</div>
+          {q.kind === 'spell' ? (
+            <>
+              <div className="sentence-text">
+                {q.word.sentence.replace(new RegExp(escapeForRegExp(q.word.word), 'gi'), '_______')}
+              </div>
+              <Button onClick={() => ask(q)} variant="secondary" size="small" icon="🔊">Hear it again</Button>
+            </>
+          ) : (
+            <>
+              <div className="bt-word">{q.word.word}</div>
+              <Button onClick={() => ask(q)} variant="secondary" size="small" icon="🔊">Hear it</Button>
+            </>
+          )}
+        </div>
+
+        {q.kind === 'spell' ? (
+          <div className="input-section">
+            <SpellingInput
+              type="text"
+              value={typed}
+              onChange={(e) => { if (!flash) setTyped(e.target.value) }}
+              onKeyPress={(e) => e.key === 'Enter' && typed.trim() && answer('check')}
+              className={`test-input ${flash ? (flash.ok ? 'is-right' : 'is-shown') : ''}`}
+              placeholder="Type the missing word..."
+              autoFocus
+            />
+          </div>
+        ) : (
+          <div className="bt-choices">
+            {q.choices?.map((m) => {
+              const state = !flash ? '' : m === q.word.meaning ? 'is-right' : m === flash.picked ? 'is-picked' : 'is-dim'
+              return (
+                <div key={m} className={`bt-choice-row ${state}`}>
+                  <button className="bt-choice" disabled={!!flash} onClick={() => answer('check', m)}>
+                    {m}
+                  </button>
+                  {/* Pre-readers choose by ear: every meaning can be heard. */}
+                  <button className="bt-hear" aria-label={`Hear: ${m}`} onClick={() => speak(m)}>🔊</button>
+                </div>
+              )
+            })}
+          </div>
+        )}
+
+        {flash && (
+          <div className={`ta-flash ${flash.ok ? 'ok' : 'soft'}`} role="status">
+            {flash.ok ? (
+              <>{flash.line} ⭐</>
+            ) : q.kind === 'spell' ? (
+              <>
+                <div>{flash.line} It’s <strong>{q.word.word}</strong>.</div>
+                <div className="ta-letters" aria-hidden>
+                  {[...q.word.word].map((c, i) => (
+                    <span key={i} className="ta-letter" style={{ animationDelay: `${i * 0.12}s` }}>{c}</span>
+                  ))}
+                </div>
+              </>
+            ) : (
+              <div>{flash.line} <strong>{q.word.word}</strong> means: {q.word.meaning}</div>
+            )}
+          </div>
+        )}
+
+        <div className="test-controls">
+          {flash ? (
+            <Button onClick={() => next()} variant="primary" size="large">Next →</Button>
+          ) : (
+            <>
+              {q.kind === 'spell' && (
+                <Button onClick={() => answer('check')} variant="primary" size="large" disabled={!typed.trim()}>
+                  Check it! →
+                </Button>
+              )}
+              <Button onClick={() => answer('stuck')} variant="secondary" icon="🤔">Stuck?</Button>
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export default BigTest

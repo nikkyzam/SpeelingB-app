@@ -712,6 +712,15 @@ const LearningHub: React.FC = () => {
               </div>
 
               <div className="mode-card">
+                <div className="mode-icon">🎓</div>
+                <h3>My Big Test</h3>
+                <p>Spelling and meanings of every word you&apos;ve learned so far</p>
+                <Button onClick={() => navigate('/big-test')} variant="primary">
+                  Take the Big Test
+                </Button>
+              </div>
+
+              <div className="mode-card">
                 <div className="mode-icon">🗂️</div>
                 <h3>My Word Collection</h3>
                 <p>Every word you&apos;ve met, with the stars you earned for it</p>

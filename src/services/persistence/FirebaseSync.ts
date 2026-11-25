@@ -93,6 +93,7 @@ const CHANGE_EVENTS = [
   'rewardPurchased',
   'streakUpdated',
   'subjectProgressUpdated',
+  'bigTestUpdated',
 ];
 if (typeof window !== 'undefined') {
   for (const name of CHANGE_EVENTS) {

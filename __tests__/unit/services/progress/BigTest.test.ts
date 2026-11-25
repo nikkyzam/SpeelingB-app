@@ -1,0 +1,142 @@
+import { describe, it, expect, beforeEach, vi } from 'vitest'
+import {
+  BIG_TEST_EVENT,
+  BIG_TEST_KEY,
+  bestBigTest,
+  bigTestMedal,
+  buildBigTest,
+  getBigTestHistory,
+  meaningChoices,
+  saveBigTestResult,
+  scoreBigTest,
+} from '@/services/progress/bigTest'
+import { USER_KEYS } from '@/services/persistence/userKeys'
+
+// Made-up words only.
+const word = (n: number, meaning = `meaning number ${n}`) => ({
+  id: `t-${n}`,
+  word: `blorp${n}`,
+  meaning,
+  sentence: `Sentence ${n} has blorp${n} in it.`,
+  difficulty: 1 as const,
+  category: 'test',
+})
+const WORDS = Array.from({ length: 12 }, (_, i) => word(i + 1))
+
+/** A repeatable random number source. */
+const seeded = (seed = 7) => () => {
+  seed = (seed * 9301 + 49297) % 233280
+  return seed / 233280
+}
+
+describe('the big test picks its questions from the words a child has learned', () => {
+  it('asks each word at most once, and no more questions than asked for', () => {
+    const qs = buildBigTest(WORDS, 10, [], seeded())
+    expect(qs).toHaveLength(10)
+    expect(new Set(qs.map((q) => q.word.id)).size).toBe(10)
+    for (const q of qs) expect(WORDS).toContainEqual(q.word)
+  })
+
+  it('is as long as the words allow when there are fewer words than asked for', () => {
+    expect(buildBigTest(WORDS.slice(0, 5), 20, [], seeded())).toHaveLength(5)
+  })
+
+  it('is half spelling and half meanings', () => {
+    const qs = buildBigTest(WORDS, 10, [], seeded())
+    const meanings = qs.filter((q) => q.kind === 'meaning').length
+    expect(meanings).toBe(5)
+  })
+
+  it('only spells a word that has no meaning', () => {
+    const bare = WORDS.map((w) => ({ ...w, meaning: '' }))
+    const qs = buildBigTest(bare, 8, [], seeded())
+    expect(qs.every((q) => q.kind === 'spell')).toBe(true)
+  })
+
+  it('gives a meaning question four different choices, one of them right', () => {
+    const qs = buildBigTest(WORDS, 12, [], seeded())
+    for (const q of qs.filter((x) => x.kind === 'meaning')) {
+      expect(q.choices).toHaveLength(4)
+      expect(new Set(q.choices).size).toBe(4)
+      expect(q.choices).toContain(q.word.meaning)
+    }
+  })
+})
+
+describe('meaning choices', () => {
+  it('uses the meanings of other learned words first', () => {
+    const choices = meaningChoices(WORDS[0], WORDS, ['a bank meaning'], seeded())
+    expect(choices).not.toContain('a bank meaning')
+    for (const c of choices) expect(WORDS.map((w) => w.meaning)).toContain(c)
+  })
+
+  it('fills in from the bank when the child knows too few words', () => {
+    const choices = meaningChoices(WORDS[0], WORDS.slice(0, 2), ['bank one', 'bank two', 'bank three'], seeded())
+    expect(choices).toHaveLength(4)
+    expect(choices).toContain(WORDS[0].meaning)
+    expect(choices).toContain(WORDS[1].meaning)
+  })
+
+  it('never repeats a meaning or offers the right one twice', () => {
+    const same = [WORDS[0], { ...WORDS[1], meaning: WORDS[0].meaning }, WORDS[2]]
+    const choices = meaningChoices(WORDS[0], same, ['x', 'x', 'y', 'z'], seeded())
+    expect(new Set(choices).size).toBe(choices.length)
+    expect(choices.filter((c) => c === WORDS[0].meaning)).toHaveLength(1)
+  })
+})
+
+describe('scoring and medals', () => {
+  it('counts spelling and meanings separately', () => {
+    const score = scoreBigTest([
+      { wordId: 'a', kind: 'spell', correct: true },
+      { wordId: 'b', kind: 'spell', correct: false },
+      { wordId: 'c', kind: 'meaning', correct: true },
+    ])
+    expect(score).toEqual({ correct: 2, total: 3, spell: { correct: 1, total: 2 }, meaning: { correct: 1, total: 1 } })
+  })
+
+  it('gives gold, silver and bronze at 90, 80 and 70 percent', () => {
+    expect(bigTestMedal({ correct: 9, total: 10 })?.name).toBe('Gold')
+    expect(bigTestMedal({ correct: 8, total: 10 })?.name).toBe('Silver')
+    expect(bigTestMedal({ correct: 7, total: 10 })?.name).toBe('Bronze')
+    expect(bigTestMedal({ correct: 6, total: 10 })).toBeNull()
+    expect(bigTestMedal({ correct: 0, total: 0 })).toBeNull()
+  })
+})
+
+describe('past results', () => {
+  beforeEach(() => localStorage.clear())
+
+  it('belongs to the child, so it never carries over to a sibling', () => {
+    expect(USER_KEYS).toContain(BIG_TEST_KEY)
+  })
+
+  it('keeps results newest first and announces each one so it syncs', () => {
+    const heard = vi.fn()
+    window.addEventListener(BIG_TEST_EVENT, heard)
+    saveBigTestResult(scoreBigTest([{ wordId: 'a', kind: 'spell', correct: true }]), new Date('2026-11-01'))
+    saveBigTestResult(scoreBigTest([{ wordId: 'a', kind: 'spell', correct: false }]), new Date('2026-11-02'))
+    window.removeEventListener(BIG_TEST_EVENT, heard)
+
+    const history = getBigTestHistory()
+    expect(history.map((r) => r.correct)).toEqual([0, 1])
+    expect(heard).toHaveBeenCalledTimes(2)
+  })
+
+  it('keeps only the last 20', () => {
+    for (let i = 0; i < 25; i++) saveBigTestResult(scoreBigTest([{ wordId: 'a', kind: 'spell', correct: true }]))
+    expect(getBigTestHistory()).toHaveLength(20)
+  })
+
+  it('reads nothing broken as no history', () => {
+    localStorage.setItem(BIG_TEST_KEY, '{oops')
+    expect(getBigTestHistory()).toEqual([])
+  })
+
+  it('finds the best score by share right, the longer test winning a tie', () => {
+    const r = (correct: number, total: number) => ({ ...scoreBigTest([]), correct, total, at: '' })
+    expect(bestBigTest([r(8, 10), r(18, 20), r(9, 10)])).toEqual(r(18, 20))
+    expect(bestBigTest([r(5, 10), r(10, 20)])?.total).toBe(20)
+    expect(bestBigTest([])).toBeNull()
+  })
+})

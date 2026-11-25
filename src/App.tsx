@@ -21,6 +21,7 @@ import Settings from './pages/Settings'
 import BibleDashboard from './pages/BibleDashboard'
 import ReadingHub from './pages/ReadingHub'
 import Review from './pages/Review'
+import BigTestPage from './pages/BigTest'
 import DailyQuiz from './pages/DailyQuiz'
 import WordCollection from './pages/WordCollection'
 import ProgressReport from './pages/Progress'
@@ -145,6 +146,7 @@ function App() {
                     <Route path="/spelling" element={<Home />} />
                     <Route path="/learn" element={<LearningHub />} />
                     <Route path="/review" element={<Review />} />
+                    <Route path="/big-test" element={<BigTestPage />} />
                     <Route path="/daily-quiz" element={<DailyQuiz />} />
                     <Route path="/weekly-quiz" element={<DailyQuiz mode="weekly" />} />
                     <Route path="/collection" element={<WordCollection />} />
