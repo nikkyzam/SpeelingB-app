@@ -40,6 +40,7 @@ import MathProofs from './pages/Subjects/MathProofs'
 import MathPuzzles from './pages/Subjects/MathPuzzles'
 import TopicGames from './pages/Subjects/TopicGames'
 import SiblingShowdown from './components/games/SiblingShowdown'
+import SignInGate from './components/auth/SignInGate'
 
 // Layout Components
 import Header from './components/layout/Header'
@@ -138,6 +139,8 @@ function App() {
           <ProgressProvider>
             <AudioProvider>
               <ExperiencePreferences />
+              {/* Every child signs in first, so their learning is saved to their own account. */}
+              <SignInGate>
               <div className="app-container" data-testid="app-container">
                 <Header />
                 <main className="main-content">
@@ -181,6 +184,7 @@ function App() {
                 <BuddyCompanion />
                 <FirstRunWorldPicker />
               </div>
+              </SignInGate>
             </AudioProvider>
           </ProgressProvider>
         </UserProvider>

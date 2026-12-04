@@ -12,6 +12,7 @@ import FirebaseSync from '../persistence/FirebaseSync';
 import { clearUserData, forgetDeviceUser } from '../persistence/userKeys';
 import { refreshPrivateLists } from '../wordLists';
 import { loginEmail } from './childLogin';
+import { useAuthStatus, AUTH_CHECK_TIMEOUT_MS } from './authStatus';
 
 /**
  * A friendly first name from an email address, for accounts that never set a
@@ -25,6 +26,13 @@ const nameFromEmail = (email?: string | null): string | undefined => {
 
 export class AuthService {
   static init() {
+    // Firebase always reports once, signed in or not. If it somehow doesn't
+    // (no connection at all), show the sign-in page rather than a loading
+    // screen forever.
+    window.setTimeout(() => {
+      if (useAuthStatus.getState().status === 'checking') useAuthStatus.getState().setStatus('signedOut');
+    }, AUTH_CHECK_TIMEOUT_MS);
+
     onAuthStateChanged(auth, async (firebaseUser) => {
       if (firebaseUser) {
         // Read the "admin" custom claim from the ID token. This is the source
@@ -60,14 +68,16 @@ export class AuthService {
           isGuest: false,
           isAdmin
         });
+        // Open the app only once the store holds this child, so nothing renders as a guest.
+        useAuthStatus.getState().setStatus('signedIn');
         // Pull the saved progress down FIRST. Uploads are blocked until this
         // finishes, so a fresh login can never overwrite the studied words.
         FirebaseSync.syncFromServer();
         // Word lists that only signed-in children may see (the 2026 School Bee list).
         refreshPrivateLists();
       } else {
-        // User is signed out, but we might want to keep the guest user or set to null
-        // For now, let's keep it simple
+        // Nobody is signed in: the app shows the sign-in page (see SignInGate).
+        useAuthStatus.getState().setStatus('signedOut');
       }
     });
   }

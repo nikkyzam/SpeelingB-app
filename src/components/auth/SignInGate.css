@@ -1,0 +1,79 @@
+.signin-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 32px 16px;
+  box-sizing: border-box;
+  background:
+    radial-gradient(circle at 20% 10%, color-mix(in srgb, var(--primary) 18%, transparent), transparent 45%),
+    radial-gradient(circle at 85% 90%, color-mix(in srgb, var(--accent, var(--secondary)) 18%, transparent), transparent 50%),
+    var(--bg, #fff8e7);
+}
+
+.signin-hero {
+  text-align: center;
+  max-width: 28rem;
+}
+
+.signin-hero h1 {
+  margin: 6px 0 6px;
+  font-size: clamp(1.7rem, 6vw, 2.3rem);
+  color: var(--text);
+}
+
+.signin-hero p {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 1.05rem;
+}
+
+.signin-mascot {
+  font-size: 4rem;
+  line-height: 1;
+  display: inline-grid;
+  place-items: center;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--card, #fff) 80%, transparent);
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.1);
+  animation: signin-bob 3s ease-in-out infinite;
+}
+
+.signin-card {
+  width: 100%;
+  max-width: 420px;
+}
+
+.signin-help {
+  max-width: 26rem;
+  text-align: center;
+  font-size: 0.92rem;
+  color: var(--text-soft);
+  margin: 0;
+}
+
+.signin-checking .signin-mascot {
+  animation: signin-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes signin-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes signin-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.92); opacity: 0.7; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signin-mascot { animation: none !important; }
+}
+
+html[data-calm='true'] .signin-mascot { animation: none !important; }
