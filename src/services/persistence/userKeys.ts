@@ -108,7 +108,7 @@ export const SIGNED_IN_CACHE_KEYS = ['private_word_lists'] as const
 
 /** Keys that belong to the device and survive a sign-out: a parent who muted
  *  the tablet did not mute one child. */
-export const DEVICE_KEYS = ['audioEnabled', 'family_pin_hash', LAST_USER_KEY] as const
+export const DEVICE_KEYS = ['audioEnabled', 'family_pin_hash', LAST_USER_KEY, 'device_profiles'] as const
 
 /**
  * Keys the sync already carries as typed, top-level Firestore fields

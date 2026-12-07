@@ -3,6 +3,7 @@ import {
   createUserWithEmailAndPassword,
   updateProfile,
   signOut,
+  sendPasswordResetEmail,
   onAuthStateChanged,
   User as FirebaseUser
 } from 'firebase/auth';
@@ -11,7 +12,8 @@ import { useUserStore } from '../../stores/userStore';
 import FirebaseSync from '../persistence/FirebaseSync';
 import { clearUserData, forgetDeviceUser } from '../persistence/userKeys';
 import { refreshPrivateLists } from '../wordLists';
-import { loginEmail } from './childLogin';
+import { loginEmail, loginLabel, KID_LOGIN_DOMAIN } from './childLogin';
+import { rememberDeviceProfile } from './deviceProfiles';
 import { useAuthStatus, AUTH_CHECK_TIMEOUT_MS } from './authStatus';
 
 /**
@@ -32,6 +34,15 @@ export class AuthService {
     window.setTimeout(() => {
       if (useAuthStatus.getState().status === 'checking') useAuthStatus.getState().setStatus('signedOut');
     }, AUTH_CHECK_TIMEOUT_MS);
+
+    // Keep this device's "Who's learning today?" picture current when a child
+    // changes their name or avatar (or their saved one arrives from the server).
+    useUserStore.subscribe((state) => {
+      const u = state.user;
+      if (u && !u.isGuest && u.email) {
+        rememberDeviceProfile({ login: loginLabel(u.email), name: u.name, avatar: u.avatar }, { touch: false });
+      }
+    });
 
     onAuthStateChanged(auth, async (firebaseUser) => {
       if (firebaseUser) {
@@ -68,6 +79,11 @@ export class AuthService {
           isGuest: false,
           isAdmin
         });
+        // Put them on this device's sign-in page, so next time they just tap their picture.
+        if (firebaseUser.email) {
+          const signedIn = useUserStore.getState().user;
+          rememberDeviceProfile({ login: loginLabel(firebaseUser.email), name: signedIn?.name || '', avatar: signedIn?.avatar });
+        }
         // Open the app only once the store holds this child, so nothing renders as a guest.
         useAuthStatus.getState().setStatus('signedIn');
         // Pull the saved progress down FIRST. Uploads are blocked until this
@@ -91,6 +107,18 @@ export class AuthService {
       console.error('Login error:', error);
       throw error;
     }
+  }
+
+  /**
+   * Email a grown-up a link to choose a new password. Children's logins have
+   * no real mailbox, so a login name is refused here: their grown-up helps.
+   */
+  static async sendPasswordReset(email: string) {
+    const value = email.trim();
+    if (!value.includes('@') || value.toLowerCase().endsWith(`@${KID_LOGIN_DOMAIN}`)) {
+      throw { code: 'auth/child-login-reset' };
+    }
+    await sendPasswordResetEmail(auth, value);
   }
 
   /**

@@ -325,6 +325,20 @@
   align-self: flex-start;
 }
 
+.sj-auth-buttons,
+.sj-switch-ask {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.sj-switch-ask p {
+  margin: 0;
+  font-weight: 700;
+  text-align: center;
+}
+
 .sj-streak-saved {
   margin: 0;
   padding: var(--spacing-md, 16px);

@@ -34,7 +34,7 @@ export const SignInPage: React.FC = () => {
         <AuthForm variant="page" />
       </div>
       <p className="signin-help">
-        Each child has their own login. A grown-up can make one in <strong>Settings → For grown-ups → Add a child</strong>.
+        New child? A grown-up can make them a login in <strong>Settings → For grown-ups → Add a child</strong>.
       </p>
     </div>
   );
@@ -46,6 +46,7 @@ export const SignInChecking: React.FC = () => {
   return (
     <div className="signin-page signin-checking" role="status" aria-label="Loading">
       <div className="signin-mascot" aria-hidden>{world.mascot}</div>
+      <p className="signin-help">Getting things ready…</p>
     </div>
   );
 };

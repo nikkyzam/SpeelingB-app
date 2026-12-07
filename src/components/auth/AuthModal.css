@@ -97,15 +97,185 @@
   color: var(--text-soft);
 }
 
+
+/* ---- Friendlier sign-in: Show/Hide, links, notices ---- */
+.password-wrap {
+  position: relative;
+}
+
+.password-wrap input {
+  padding-right: 96px;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  min-height: 40px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--primary, #4ECDC4) 14%, transparent);
+  color: var(--text);
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.password-toggle:focus-visible {
+  outline: 3px solid var(--primary, #4ECDC4);
+  outline-offset: 2px;
+}
+
+.auth-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-top: 16px;
+}
+
+.auth-links button,
 .auth-switch button {
   background: none;
   border: none;
-  color: #4ECDC4;
+  color: color-mix(in srgb, var(--primary, #2a9d8f) 70%, var(--text, #333));
   font-weight: 700;
+  font-size: 15px;
   cursor: pointer;
-  margin-left: 5px;
+  min-height: 44px;
+  padding: 0 4px;
 }
 
+.auth-links button:hover,
 .auth-switch button:hover {
   text-decoration: underline;
+}
+
+.auth-notice {
+  background: #eefbf3;
+  color: #1f6b3a;
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.forgot-box {
+  background: color-mix(in srgb, var(--primary, #4ECDC4) 10%, var(--card, #fff));
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin: 8px 0 18px;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.forgot-box p {
+  margin: 0;
+}
+
+/* ---- Who's learning today? ---- */
+.auth-step .read-aloud-button {
+  display: block;
+  margin: -12px auto 14px;
+}
+
+.profile-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 12px;
+}
+
+.profile-tile {
+  position: relative;
+  width: 100%;
+  min-height: 118px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 6px;
+  border: 3px solid var(--border, #eee);
+  border-radius: 18px;
+  background: var(--card-soft, #fff);
+  color: var(--text);
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.profile-tile:hover,
+.profile-tile:focus-visible {
+  border-color: var(--primary, #4ECDC4);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.profile-tile:active {
+  transform: scale(0.97);
+}
+
+.profile-avatar {
+  font-size: 2.6rem;
+  line-height: 1;
+}
+
+.profile-name {
+  font-weight: 800;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.profile-new {
+  border-style: dashed;
+  color: var(--text-soft);
+}
+
+.profile-new .profile-avatar {
+  font-size: 2rem;
+}
+
+.profile-removing {
+  border-color: #f3b3b3;
+}
+
+.profile-x {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #ff6b6b;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.profile-hello {
+  text-align: center;
+}
+
+.profile-avatar-big {
+  display: inline-grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  font-size: 3rem;
+  background: color-mix(in srgb, var(--primary, #4ECDC4) 14%, var(--card, #fff));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-tile { transition: none; }
+  .profile-tile:hover, .profile-tile:focus-visible, .profile-tile:active { transform: none; }
 }

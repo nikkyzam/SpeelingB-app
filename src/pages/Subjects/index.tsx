@@ -45,6 +45,7 @@ const Subjects: React.FC = () => {
   // The streak counts days the child came to learn anything, so it is kept here.
   const { streakData, updateStreak, freezeUsed } = useStreak()
   const [authOpen, setAuthOpen] = useState(false)
+  const [switching, setSwitching] = useState(false)
 
   useEffect(() => {
     updateStreak()
@@ -81,8 +82,17 @@ const Subjects: React.FC = () => {
         <div className="sj-welcome-auth">
           {user?.isGuest ? (
             <GrownUpGate label="Save progress"><Button onClick={() => setAuthOpen(true)}>Save family progress</Button></GrownUpGate>
+          ) : switching ? (
+            <div className="sj-switch-ask" role="group" aria-label="Switch child">
+              <p>Let someone else sign in?</p>
+              <Button size="small" onClick={logout}>Yes, switch</Button>
+              <Button variant="secondary" size="small" onClick={() => setSwitching(false)}>Stay as {name}</Button>
+            </div>
           ) : (
-            <Button variant="secondary" size="small" onClick={() => navigate('/settings')}>My settings</Button>
+            <div className="sj-auth-buttons">
+              <Button variant="secondary" size="small" onClick={() => setSwitching(true)}>👋 Switch child</Button>
+              <Button variant="secondary" size="small" onClick={() => navigate('/settings')}>My settings</Button>
+            </div>
           )}
         </div>
       </header>

@@ -12,6 +12,7 @@ vi.mock('firebase/auth', () => ({
   createUserWithEmailAndPassword: vi.fn(),
   updateProfile: vi.fn(),
   signOut: vi.fn(),
+  sendPasswordResetEmail: vi.fn(async () => {}),
 }))
 vi.mock('@/services/persistence/FirebaseSync', () => ({
   default: { syncFromServer: vi.fn(), syncToServer: vi.fn(), resetHydration: vi.fn(), ensureUserDocument: vi.fn() },
@@ -21,6 +22,8 @@ vi.mock('@/services/wordLists', () => ({ refreshPrivateLists: vi.fn() }))
 import { AuthService } from '@/services/auth/AuthService'
 import { useAuthStatus, AUTH_CHECK_TIMEOUT_MS } from '@/services/auth/authStatus'
 import { useUserStore } from '@/stores/userStore'
+import { getDeviceProfiles } from '@/services/auth/deviceProfiles'
+import { sendPasswordResetEmail } from 'firebase/auth'
 
 describe('the app knows whether anyone is signed in', () => {
   beforeEach(() => {
@@ -61,5 +64,51 @@ describe('the app knows whether anyone is signed in', () => {
     await h.listener!({ uid: 'kid-2', displayName: 'Ava', email: null, getIdTokenResult: async () => ({ claims: {} }) })
     vi.advanceTimersByTime(AUTH_CHECK_TIMEOUT_MS)
     expect(useAuthStatus.getState().status).toBe('signedIn')
+  })
+})
+
+describe('signing in puts a child on this device’s sign-in page', () => {
+  beforeEach(() => {
+    localStorage.clear()
+    h.listener = null
+  })
+
+  it('remembers a child by login name, not the hidden address', async () => {
+    AuthService.init()
+    await h.listener!({
+      uid: 'kid-3',
+      displayName: 'Josiah',
+      email: 'josiah@kids.spellingb-5ebae.web.app',
+      getIdTokenResult: async () => ({ claims: {} }),
+    })
+    expect(getDeviceProfiles()).toMatchObject([{ login: 'josiah', name: 'Josiah' }])
+  })
+
+  it('updates the picture when the child picks a new avatar', async () => {
+    AuthService.init()
+    await h.listener!({
+      uid: 'kid-4',
+      displayName: 'Ava',
+      email: 'ava@kids.spellingb-5ebae.web.app',
+      getIdTokenResult: async () => ({ claims: {} }),
+    })
+    useUserStore.getState().setUser({ ...(useUserStore.getState().user as any), avatar: '🦋' })
+    expect(getDeviceProfiles().find((p) => p.login === 'ava')?.avatar).toBe('🦋')
+  })
+})
+
+describe('forgotten passwords', () => {
+  it('emails a grown-up a reset link', async () => {
+    await AuthService.sendPasswordReset(' mum@example.com ')
+    expect(sendPasswordResetEmail).toHaveBeenCalledWith(expect.anything(), 'mum@example.com')
+  })
+
+  it('cannot email a child’s login, which has no mailbox', async () => {
+    vi.mocked(sendPasswordResetEmail).mockClear()
+    await expect(AuthService.sendPasswordReset('josiah')).rejects.toMatchObject({ code: 'auth/child-login-reset' })
+    await expect(AuthService.sendPasswordReset('josiah@kids.spellingb-5ebae.web.app')).rejects.toMatchObject({
+      code: 'auth/child-login-reset',
+    })
+    expect(sendPasswordResetEmail).not.toHaveBeenCalled()
   })
 })

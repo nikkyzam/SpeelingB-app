@@ -13,7 +13,9 @@ export const friendlyAuthError = (err: any): string => {
     case 'auth/invalid-credential':
     case 'auth/wrong-password':
     case 'auth/user-not-found':
-      return 'Wrong login or password. Please try again.';
+      return 'Wrong login or password. Check the spelling and try again.';
+    case 'auth/child-login-reset':
+      return 'A child’s password can’t be emailed. Ask the grown-up who made your login to help. 🙂';
     case 'auth/too-many-requests':
       return 'Too many tries — please wait a minute and try again.';
     case 'auth/network-request-failed':
