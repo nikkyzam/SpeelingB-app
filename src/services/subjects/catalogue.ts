@@ -195,6 +195,23 @@ export const TESTS: SubjectTest[] = [
 export const testsFor = (subject: SubjectId): SubjectTest[] => TESTS.filter((t) => t.subject === subject)
 export const testById = (id: string): SubjectTest | undefined => TESTS.find((t) => t.id === id)
 
+/**
+ * Which grades a subject is for, so a younger child can see before tapping
+ * that Science (say) only has Grade 6 tests so far. Math also has Math Quest
+ * for every grade.
+ */
+export const gradeTag = (subjectId: SubjectId): string | undefined => {
+  if (subjectId === 'math') return 'K – Grade 8'
+  const grades = [...new Set(testsFor(subjectId).map((t) => t.grade))].sort((a, b) =>
+    a === 'k' ? -1 : b === 'k' ? 1 : Number(a) - Number(b)
+  )
+  if (grades.length === 0) return undefined
+  const label = (g: string) => (g === 'k' ? 'K' : g)
+  return grades.length === 1
+    ? `Grade ${label(grades[0])}`
+    : `Grades ${label(grades[0])}–${label(grades[grades.length - 1])}`
+}
+
 export const gradeLabel = (g: string): string => (g === 'k' ? 'Kindergarten' : `Grade ${g}`)
 
 // ---------------- Math Quest ----------------

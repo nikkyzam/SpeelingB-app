@@ -243,9 +243,18 @@ describe('LearningHub Page - Group Succession', () => {
   it('keeps the level picker off the lesson and under "More" on the hub', () => {
     vi.mocked(LearningFlowController).mockImplementation(() => createMockLearningFlow({}))
     renderWithProviders(<LearningHub />)
-    expect(screen.queryByText('🐝 Word level')).not.toBeInTheDocument()
+    expect(screen.queryByText('🐝 Which words?')).not.toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: /More/ }))
-    expect(screen.getByText('🐝 Word level')).toBeInTheDocument()
+    expect(screen.getByText('🐝 Which words?')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: '1-Word Test' })).toBeInTheDocument()
+  })
+
+  it('always says which words the child is on, with a way to change them', () => {
+    vi.mocked(LearningFlowController).mockImplementation(() => createMockLearningFlow({}))
+    renderWithProviders(<LearningHub />)
+    expect(screen.getByText(/Your words:/)).toHaveTextContent(/Your words: (🐝|🌟)/)
+    fireEvent.click(screen.getByRole('button', { name: 'Change words' }))
+    expect(screen.getByText('🐝 Which words?')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /▲ Less/ })).toBeInTheDocument()
   })
 })

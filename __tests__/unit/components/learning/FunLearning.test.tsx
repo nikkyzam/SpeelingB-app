@@ -407,6 +407,14 @@ describe('the fun: speech, praise and streaks', () => {
     rerender(<WordTrail total={4} current={3} solved={[0, 2]} />)
     expect(screen.getByRole('status')).toHaveTextContent('One to go!')
   })
+
+  it('WordTrail says which one you are on out of how many', () => {
+    const { rerender } = render(<WordTrail total={5} current={0} />)
+    expect(document.querySelector('.wt-count')).toHaveTextContent('Word 1 of 5')
+    rerender(<WordTrail total={40} current={11} unit="Question" />)
+    expect(document.querySelector('.wt-count')).toHaveTextContent('Question 12 of 40')
+    expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuetext', 'Question 12 of 40')
+  })
 })
 
 describe('the learning screens speak gently', () => {

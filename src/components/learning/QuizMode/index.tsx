@@ -390,6 +390,7 @@ const QuizMode: React.FC<QuizModeProps> = ({
         mascot={world.mascot}
         streak={streak}
         stars={stars}
+        unit="Question"
       />
 
       <div className="question-display">

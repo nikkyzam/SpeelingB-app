@@ -1135,7 +1135,8 @@ const GameCenter: React.FC = () => {
         </div>
       </div>
 
-      <p className="game-access-message">{learningFlow.gameAccessMessage()}</p>
+      {/* The rule for opening games is told once, by the tip above and the
+          daily-gate card below (which has the button), not a third time here. */}
       {/* Optional gift, after the main choices. */}
       <details className="daily-gift"><summary>A little gift 🎁</summary><PrizeWheel /></details>
 

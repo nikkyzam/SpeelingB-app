@@ -13,6 +13,11 @@ import ReviewSchedule from '../../../services/progress/ReviewSchedule'
 import {
   BIG_TEST_LENGTHS,
   BIG_TEST_MIN_WORDS,
+  BIG_TEST_MODES,
+  BigTestMode,
+  bigTestModeInfo,
+  recordMode,
+  wordsForMode,
   BigTestAnswer,
   BigTestQuestion,
   BigTestRecord,
@@ -34,6 +39,8 @@ import './BigTest.css'
 interface BigTestProps {
   /** Every word the child has learned so far. Must be referentially stable. */
   words: Word[]
+  /** Open straight on one test (from a link such as /big-test?type=spelling). */
+  initialMode?: BigTestMode
 }
 
 const dayLabel = (iso: string) => {
@@ -42,12 +49,12 @@ const dayLabel = (iso: string) => {
 }
 
 /**
- * "My Big Test": spelling and meanings of everything the child has learned,
- * in one go. No hints. Each answer moves the word's review box, so a missed
+ * "My Big Test": everything the child has learned, as a Spelling test, a
+ * Vocabulary (meanings) test, or both mixed. No hints. Each answer moves the word's review box, so a missed
  * word comes back in review; one star per right answer; the score is kept so
  * the child (and a grown-up) can see it grow.
  */
-const BigTest: React.FC<BigTestProps> = ({ words }) => {
+const BigTest: React.FC<BigTestProps> = ({ words, initialMode }) => {
   const navigate = useNavigate()
   const { speak } = useAudio()
   const { world } = useTheme()
@@ -55,6 +62,8 @@ const BigTest: React.FC<BigTestProps> = ({ words }) => {
   const later = useLater()
 
   const [phase, setPhase] = useState<'intro' | 'testing' | 'done'>('intro')
+  // Which test the child chose; null shows the choice.
+  const [mode, setMode] = useState<BigTestMode | null>(initialMode ?? null)
   const [questions, setQuestions] = useState<BigTestQuestion[]>([])
   const [index, setIndex] = useState(0)
   const [typed, setTyped] = useState('')
@@ -85,13 +94,18 @@ const BigTest: React.FC<BigTestProps> = ({ words }) => {
   useEffect(() => clearAdvance, [])
 
   const count = words.length
+  /** How many words each test can ask about (a vocabulary test needs meanings). */
+  const countFor = (m: BigTestMode) => wordsForMode(words, m).length
+  const modeCount = mode ? countFor(mode) : count
   const lengths = useMemo(() => {
-    const options: number[] = BIG_TEST_LENGTHS.filter((l) => l < count)
-    if (count <= BIG_TEST_LENGTHS[BIG_TEST_LENGTHS.length - 1]) options.push(count)
+    const options: number[] = BIG_TEST_LENGTHS.filter((l) => l < modeCount)
+    if (modeCount <= BIG_TEST_LENGTHS[BIG_TEST_LENGTHS.length - 1]) options.push(modeCount)
     return options
-  }, [count])
-  const best = bestBigTest(history)
-  const last = history[0]
+  }, [modeCount])
+  const historyFor = (m: BigTestMode) => history.filter((r) => recordMode(r) === m)
+  const modeHistory = mode ? historyFor(mode) : history
+  const best = bestBigTest(modeHistory)
+  const last = modeHistory[0]
 
   const ask = (q: BigTestQuestion | undefined, queue = false) => {
     if (!q) return
@@ -100,7 +114,7 @@ const BigTest: React.FC<BigTestProps> = ({ words }) => {
   }
 
   const start = (length: number) => {
-    const qs = buildBigTest(words, length, bankMeanings)
+    const qs = buildBigTest(words, length, bankMeanings, Math.random, mode ?? 'mixed')
     clearAdvance()
     setQuestions(qs)
     setIndex(0)
@@ -116,7 +130,7 @@ const BigTest: React.FC<BigTestProps> = ({ words }) => {
 
   const finish = (all: BigTestAnswer[]) => {
     const score = scoreBigTest(all)
-    const record = saveBigTestResult(score)
+    const record = saveBigTestResult(score, new Date(), mode ?? 'mixed')
     setResult(record)
     setHistory(getBigTestHistory())
     setPhase('done')
@@ -199,12 +213,59 @@ const BigTest: React.FC<BigTestProps> = ({ words }) => {
         </div>
       )
     }
+    // First: which test?
+    if (!mode) {
+      return (
+        <div className="test-all-intro big-test-intro">
+          <div className="ta-intro-mascot" aria-hidden>{world.mascot}</div>
+          <h1>🎓 My Big Test</h1>
+          <p className="bt-lead">
+            You’ve learned <strong>{count}</strong> words! Which test would you like?
+          </p>
+          <div className="bt-modes">
+            {BIG_TEST_MODES.map((m) => {
+              const n = countFor(m.mode)
+              const ready = n >= BIG_TEST_MIN_WORDS
+              const top = bestBigTest(historyFor(m.mode))
+              return (
+                <button
+                  key={m.mode}
+                  type="button"
+                  className={`bt-mode bt-mode-${m.mode}`}
+                  disabled={!ready}
+                  onClick={() => {
+                    sfx.tap()
+                    setMode(m.mode)
+                  }}
+                >
+                  <span className="bt-mode-icon" aria-hidden>{m.icon}</span>
+                  <span className="bt-mode-title">{m.title}</span>
+                  <span className="bt-mode-blurb">{ready ? m.blurb : 'Learn a few more words with meanings first'}</span>
+                  {top && (
+                    <span className="bt-mode-best">
+                      Best {top.correct}/{top.total} {bigTestMedal(top)?.emoji ?? ''}
+                    </span>
+                  )}
+                </button>
+              )
+            })}
+          </div>
+        </div>
+      )
+    }
+
+    // Then: how long?
+    const info = bigTestModeInfo(mode)
     return (
       <div className="test-all-intro big-test-intro">
         <div className="ta-intro-mascot" aria-hidden>{world.mascot}</div>
-        <h1>🎓 My Big Test</h1>
+        <h1>{info.icon} {info.title}</h1>
         <p className="bt-lead">
-          You’ve learned <strong>{count}</strong> words! Spell them and tell what they mean — just you, no help.
+          {mode === 'spelling'
+            ? <>Spell your <strong>{modeCount}</strong> words — listen, then type. Just you, no help.</>
+            : mode === 'vocabulary'
+            ? <>What do your <strong>{modeCount}</strong> words mean? Pick the right meaning — just you, no help.</>
+            : <>Spell your <strong>{modeCount}</strong> words and tell what they mean — just you, no help.</>}
         </p>
         {(best || last) && (
           <div className="bt-history">
@@ -216,10 +277,13 @@ const BigTest: React.FC<BigTestProps> = ({ words }) => {
         <div className="bt-lengths">
           {lengths.map((l) => (
             <Button key={l} onClick={() => start(l)} variant={l === lengths[0] ? 'primary' : 'secondary'} size="large">
-              {l === count ? `All ${l}` : l}
+              {l === modeCount ? `All ${l}` : l}
             </Button>
           ))}
         </div>
+        <button type="button" className="bt-other" onClick={() => setMode(null)}>
+          ← Pick a different test
+        </button>
       </div>
     )
   }
@@ -232,7 +296,7 @@ const BigTest: React.FC<BigTestProps> = ({ words }) => {
     return (
       <div className="test-completed big-test-done">
         <div className="ta-done-mascot" aria-hidden>{world.mascot}</div>
-        <h1>🎉 Big Test done!</h1>
+        <h1>🎉 {mode ? bigTestModeInfo(mode).title : 'Big Test'} done!</h1>
         <div className={`bt-score ${medal ? `bt-${medal.name.toLowerCase()}` : ''}`}>
           {medal && <span className="bt-medal" aria-hidden>{medal.emoji}</span>}
           <span className="bt-score-num">{result.correct}<small>/{result.total}</small></span>
@@ -280,7 +344,16 @@ const BigTest: React.FC<BigTestProps> = ({ words }) => {
               Practise the ones I missed
             </Button>
           )}
-          <Button onClick={() => setPhase('intro')} variant="secondary">Take another Big Test</Button>
+          <Button onClick={() => setPhase('intro')} variant="secondary">Take it again</Button>
+          <Button
+            onClick={() => {
+              setMode(null)
+              setPhase('intro')
+            }}
+            variant="secondary"
+          >
+            Try a different test
+          </Button>
         </div>
       </div>
     )
@@ -293,7 +366,15 @@ const BigTest: React.FC<BigTestProps> = ({ words }) => {
 
   return (
     <div className="test-all big-test">
-      <WordTrail total={questions.length} current={index} solved={solved} mascot={world.mascot} streak={streak} stars={stars} />
+      <WordTrail
+        total={questions.length}
+        current={index}
+        solved={solved}
+        mascot={world.mascot}
+        streak={streak}
+        stars={stars}
+        unit="Question"
+      />
 
       <div className="test-content">
         <div className="ta-card">

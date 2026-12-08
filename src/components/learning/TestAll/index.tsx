@@ -297,6 +297,7 @@ const TestAll: React.FC<TestAllProps> = ({
         mascot={world.mascot}
         streak={streak}
         stars={stars}
+        unit="Question"
       />
 
       <div className="test-content">

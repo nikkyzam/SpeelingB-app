@@ -16,6 +16,8 @@ interface WordTrailProps {
   streak?: number
   /** Stars earned in this set. Shown as a ⭐ chip when given. */
   stars?: number
+  /** What each stone is, for the "Question 3 of 10" count: tests ask questions, lessons have words. */
+  unit?: 'Word' | 'Question'
 }
 
 /** More stones than this would wrap into a wall; past it the trail is one track. */
@@ -34,9 +36,11 @@ export const trailCheer = (done: number, total: number): string | null => {
  * on. Halfway and one-to-go get a little cheer.
  *
  * "Word 3 of 5" is a number a five-year-old has to read and work out; a bee
- * three stones along a path of five is something they can see.
+ * three stones along a path of five is something they can see. Older
+ * children (and long tests, where the stones become one track) want the
+ * number too, so it is shown beside the path.
  */
-const WordTrail: React.FC<WordTrailProps> = ({ total, current, solved = [], mascot = '🐝', streak = 0, stars }) => {
+const WordTrail: React.FC<WordTrailProps> = ({ total, current, solved = [], mascot = '🐝', streak = 0, stars, unit = 'Word' }) => {
   const done = Math.max(0, Math.min(current, total))
   const cheer = trailCheer(done, total)
   const milestone = isStreakMilestone(streak)
@@ -52,6 +56,9 @@ const WordTrail: React.FC<WordTrailProps> = ({ total, current, solved = [], masc
   return (
     <div className="word-trail">
       <div className="wt-top">
+        <span className="wt-chip wt-count">
+          {unit} <strong>{here + 1}</strong> of <strong>{total}</strong>
+        </span>
         {typeof stars === 'number' && (
           <span className="wt-chip wt-stars" aria-label={`${stars} stars`}>⭐ {stars}</span>
         )}
@@ -76,7 +83,7 @@ const WordTrail: React.FC<WordTrailProps> = ({ total, current, solved = [], masc
         aria-valuemin={1}
         aria-valuemax={total}
         aria-valuenow={here + 1}
-        aria-valuetext={`Word ${here + 1} of ${total}`}
+        aria-valuetext={`${unit} ${here + 1} of ${total}`}
       >
         {total > MAX_STONES ? (
           <div className="wt-track">

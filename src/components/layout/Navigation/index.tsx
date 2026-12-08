@@ -21,7 +21,7 @@ const Navigation: React.FC = () => {
       icon: '🐝',
       label: 'Spelling',
       badge: dailyGoalCompleted ? '🎯' : null,
-      alsoOn: ['/learn', '/review', '/daily-quiz', '/weekly-quiz', '/collection', '/progress', '/sentences', '/tournament', '/trophies', '/challenge', '/hunt'],
+      alsoOn: ['/learn', '/review', '/big-test', '/daily-quiz', '/weekly-quiz', '/collection', '/progress', '/sentences', '/tournament', '/trophies', '/challenge', '/hunt', '/showdown'],
     },
     { path: '/bible', icon: '⛪', label: 'Bible', badge: null },
     { path: '/games', icon: '🎮', label: 'Games', badge: null },

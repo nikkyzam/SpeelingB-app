@@ -1,13 +1,25 @@
 import type { Word } from '../wordBank'
 
 /**
- * "My Big Test": everything a child has learned so far, in one test. Half the
- * questions ask them to spell a word they hear, half ask what a word means.
+ * "My Big Test": everything a child has learned so far. A child picks a
+ * Spelling test (spell each word they hear), a Vocabulary test (what does
+ * each word mean?) or both mixed, half and half.
  * This module is the pure part (choosing questions, scoring) plus the small
  * saved history of past scores.
  */
 
 export type BigTestKind = 'spell' | 'meaning'
+
+/** Which test: spelling only, vocabulary (meanings) only, or both mixed. */
+export type BigTestMode = 'spelling' | 'vocabulary' | 'mixed'
+
+export const BIG_TEST_MODES: readonly { mode: BigTestMode; icon: string; title: string; blurb: string }[] = [
+  { mode: 'spelling', icon: '✏️', title: 'Spelling test', blurb: 'Hear each word and spell it' },
+  { mode: 'vocabulary', icon: '💬', title: 'Vocabulary test', blurb: 'Pick what each word means' },
+  { mode: 'mixed', icon: '🎓', title: 'Both mixed', blurb: 'Half spelling, half meanings' },
+]
+
+export const bigTestModeInfo = (mode: BigTestMode) => BIG_TEST_MODES.find((m) => m.mode === mode)!
 
 export interface BigTestQuestion {
   word: Word
@@ -32,7 +44,12 @@ export interface BigTestScore {
 export interface BigTestRecord extends BigTestScore {
   /** ISO time the test was finished. */
   at: string
+  /** Which test it was. Results saved before the split have none: they were mixed. */
+  mode?: BigTestMode
 }
+
+/** The test a saved result came from. */
+export const recordMode = (r: Pick<BigTestRecord, 'mode'>): BigTestMode => r.mode ?? 'mixed'
 
 /** How long a test can be. A child picks one that fits their words. */
 export const BIG_TEST_LENGTHS = [10, 20, 40] as const
@@ -53,7 +70,11 @@ const shuffle = <T,>(items: readonly T[], rand: () => number): T[] => {
   return out
 }
 
-const hasMeaning = (w: Word) => !!w.meaning && w.meaning.trim().length > 0
+export const hasMeaning = (w: Word) => !!w.meaning && w.meaning.trim().length > 0
+
+/** The words a test can ask about: a vocabulary test needs words with a meaning. */
+export const wordsForMode = (learned: readonly Word[], mode: BigTestMode): Word[] =>
+  mode === 'vocabulary' ? learned.filter(hasMeaning) : [...learned]
 
 /**
  * Four meanings for a word: its own and three others. Other words the child
@@ -72,26 +93,33 @@ export function meaningChoices(word: Word, learned: readonly Word[], bankMeaning
 }
 
 /**
- * Pick the questions. Each word is asked once at most. Meaning and spelling
- * alternate, so the test is half and half; a word with no meaning is only ever
- * spelled. With fewer words than the length asked for, the test is as long
- * as the words allow.
+ * Pick the questions. Each word is asked once at most. A spelling test only
+ * spells and a vocabulary test only asks meanings (of words that have one).
+ * Mixed alternates the two, so it is half and half; a word with no meaning is
+ * only ever spelled. With fewer words than the length asked for, the test is
+ * as long as the words allow.
  */
 export function buildBigTest(
   learned: readonly Word[],
   length: number,
   bankMeanings: readonly string[] = [],
-  rand: () => number = Math.random
+  rand: () => number = Math.random,
+  mode: BigTestMode = 'mixed'
 ): BigTestQuestion[] {
-  const picked = shuffle(learned, rand).slice(0, Math.max(0, length))
+  const picked = shuffle(wordsForMode(learned, mode), rand).slice(0, Math.max(0, length))
+  const meaningQuestion = (word: Word): BigTestQuestion => ({
+    word,
+    kind: 'meaning',
+    choices: meaningChoices(word, learned, bankMeanings, rand),
+  })
+  if (mode === 'spelling') return picked.map((word) => ({ word, kind: 'spell' as const }))
+  if (mode === 'vocabulary') return picked.map(meaningQuestion)
   // Words with a meaning are shared out to meaning questions first, every other one.
   let wantMeaning = rand() < 0.5
   return picked.map((word) => {
     const kind: BigTestKind = wantMeaning && hasMeaning(word) ? 'meaning' : 'spell'
     if (hasMeaning(word)) wantMeaning = !wantMeaning
-    return kind === 'meaning'
-      ? { word, kind, choices: meaningChoices(word, learned, bankMeanings, rand) }
-      : { word, kind }
+    return kind === 'meaning' ? meaningQuestion(word) : { word, kind }
   })
 }
 
@@ -128,8 +156,12 @@ export function getBigTestHistory(): BigTestRecord[] {
   }
 }
 
-export function saveBigTestResult(score: BigTestScore, now: Date = new Date()): BigTestRecord {
-  const record: BigTestRecord = { ...score, at: now.toISOString() }
+export function saveBigTestResult(
+  score: BigTestScore,
+  now: Date = new Date(),
+  mode: BigTestMode = 'mixed'
+): BigTestRecord {
+  const record: BigTestRecord = { ...score, at: now.toISOString(), mode }
   try {
     const history = [record, ...getBigTestHistory()].slice(0, HISTORY_LIMIT)
     localStorage.setItem(BIG_TEST_KEY, JSON.stringify(history))

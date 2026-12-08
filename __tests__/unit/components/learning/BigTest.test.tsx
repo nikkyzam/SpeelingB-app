@@ -67,9 +67,60 @@ describe('My Big Test', () => {
     expect(screen.getByText(/Learn 2 more words/)).toBeInTheDocument()
   })
 
-  it('tests every learned word, spelling and meanings, and keeps the score', () => {
+  it('lets a child choose a spelling test, a vocabulary test, or both', () => {
     renderTest()
     expect(screen.getByText(/You’ve learned/)).toHaveTextContent('5')
+    expect(screen.getByRole('button', { name: /Spelling test/ })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Vocabulary test/ })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Both mixed/ })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'All 5' })).not.toBeInTheDocument()
+  })
+
+  it('a spelling test asks only spellings and says which question you are on', () => {
+    renderTest()
+    fireEvent.click(screen.getByRole('button', { name: /Spelling test/ }))
+    expect(screen.getByRole('heading', { name: /Spelling test/ })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'All 5' }))
+    for (let i = 1; i <= 5; i++) {
+      expect(document.querySelector('.wt-count')).toHaveTextContent(`Question ${i} of 5`)
+      expect(screen.getByText('✏️ Spell the word')).toBeInTheDocument()
+      answerOne(() => false)
+    }
+    expect(screen.getByText('🎉 Spelling test done!')).toBeInTheDocument()
+    expect(getBigTestHistory()[0]).toMatchObject({ correct: 5, total: 5, mode: 'spelling' })
+  })
+
+  it('a vocabulary test asks only meanings', () => {
+    renderTest()
+    fireEvent.click(screen.getByRole('button', { name: /Vocabulary test/ }))
+    fireEvent.click(screen.getByRole('button', { name: 'All 5' }))
+    for (let i = 0; i < 5; i++) {
+      expect(screen.getByText('💬 What does it mean?')).toBeInTheDocument()
+      answerOne(() => false)
+    }
+    expect(screen.getByText('🎉 Vocabulary test done!')).toBeInTheDocument()
+    expect(document.querySelector('.bt-parts')).toHaveTextContent('Meanings 5/5')
+    expect(document.querySelector('.bt-parts')).not.toHaveTextContent('Spelling')
+  })
+
+  it('can open straight on one test', () => {
+    render(
+      <MemoryRouter>
+        <ThemeProvider>
+          <AudioProvider>
+            <BigTest words={WORDS} initialMode="vocabulary" />
+          </AudioProvider>
+        </ThemeProvider>
+      </MemoryRouter>
+    )
+    expect(screen.getByRole('heading', { name: /Vocabulary test/ })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /Pick a different test/ }))
+    expect(screen.getByRole('button', { name: /Spelling test/ })).toBeInTheDocument()
+  })
+
+  it('both mixed tests spelling and meanings, and keeps the score', () => {
+    renderTest()
+    fireEvent.click(screen.getByRole('button', { name: /Both mixed/ }))
     fireEvent.click(screen.getByRole('button', { name: 'All 5' }))
 
     let spells = 0
@@ -82,7 +133,7 @@ describe('My Big Test', () => {
     expect(spells).toBeGreaterThan(0)
     expect(meanings).toBeGreaterThan(0)
 
-    expect(screen.getByText('🎉 Big Test done!')).toBeInTheDocument()
+    expect(screen.getByText('🎉 Both mixed done!')).toBeInTheDocument()
     expect(document.querySelector('.bt-score-num')).toHaveTextContent('5/5')
     expect(screen.getByText(/Every one right/)).toBeInTheDocument()
     expect(getBigTestHistory()[0]).toMatchObject({ correct: 5, total: 5 })
@@ -90,6 +141,7 @@ describe('My Big Test', () => {
 
   it('sends a missed word back to review and offers to practise it', () => {
     renderTest()
+    fireEvent.click(screen.getByRole('button', { name: /Both mixed/ }))
     fireEvent.click(screen.getByRole('button', { name: 'All 5' }))
     for (let i = 0; i < 5; i++) answerOne((n) => n === 3)
 
@@ -101,11 +153,15 @@ describe('My Big Test', () => {
     expect(ReviewSchedule.all()['t-1'].box).toBeGreaterThan(1)
   })
 
-  it('shows the last score next time', () => {
+  it('shows the last score of the same test next time, and the best on the choice', () => {
     renderTest()
+    fireEvent.click(screen.getByRole('button', { name: /Spelling test/ }))
     fireEvent.click(screen.getByRole('button', { name: 'All 5' }))
     for (let i = 0; i < 5; i++) answerOne(() => false)
-    fireEvent.click(screen.getByRole('button', { name: 'Take another Big Test' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Take it again' }))
     expect(screen.getByText(/Last time:/)).toHaveTextContent('5/5')
+    fireEvent.click(screen.getByRole('button', { name: /Pick a different test/ }))
+    expect(screen.getByRole('button', { name: /Spelling test/ })).toHaveTextContent('Best 5/5')
+    expect(screen.getByRole('button', { name: /Vocabulary test/ })).not.toHaveTextContent('Best')
   })
 })

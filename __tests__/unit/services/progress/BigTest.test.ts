@@ -7,7 +7,9 @@ import {
   buildBigTest,
   getBigTestHistory,
   meaningChoices,
+  recordMode,
   saveBigTestResult,
+  wordsForMode,
   scoreBigTest,
 } from '@/services/progress/bigTest'
 import { USER_KEYS } from '@/services/persistence/userKeys'
@@ -138,5 +140,42 @@ describe('past results', () => {
     expect(bestBigTest([r(8, 10), r(18, 20), r(9, 10)])).toEqual(r(18, 20))
     expect(bestBigTest([r(5, 10), r(10, 20)])?.total).toBe(20)
     expect(bestBigTest([])).toBeNull()
+  })
+})
+
+describe('a spelling test and a vocabulary test, as well as both mixed', () => {
+  it('a spelling test only asks for spellings', () => {
+    const qs = buildBigTest(WORDS, 10, [], seeded(), 'spelling')
+    expect(qs).toHaveLength(10)
+    expect(qs.every((q) => q.kind === 'spell' && !q.choices)).toBe(true)
+  })
+
+  it('a vocabulary test only asks meanings, each with four choices', () => {
+    const qs = buildBigTest(WORDS, 10, [], seeded(), 'vocabulary')
+    expect(qs).toHaveLength(10)
+    for (const q of qs) {
+      expect(q.kind).toBe('meaning')
+      expect(q.choices).toHaveLength(4)
+      expect(q.choices).toContain(q.word.meaning)
+    }
+  })
+
+  it('a vocabulary test leaves out words with no meaning', () => {
+    const mixed = [...WORDS.slice(0, 4), word(50, ''), word(51, '   ')]
+    expect(wordsForMode(mixed, 'vocabulary')).toHaveLength(4)
+    expect(wordsForMode(mixed, 'spelling')).toHaveLength(6)
+    const qs = buildBigTest(mixed, 10, [], seeded(), 'vocabulary')
+    expect(qs.map((q) => q.word.id).sort()).toEqual(['t-1', 't-2', 't-3', 't-4'])
+  })
+
+  it('remembers which test each result came from', () => {
+    localStorage.clear()
+    saveBigTestResult(scoreBigTest([{ wordId: 't-1', kind: 'spell', correct: true }]), new Date(), 'spelling')
+    expect(getBigTestHistory()[0].mode).toBe('spelling')
+  })
+
+  it('treats results saved before the split as mixed', () => {
+    expect(recordMode({})).toBe('mixed')
+    expect(recordMode({ mode: 'vocabulary' })).toBe('vocabulary')
   })
 })

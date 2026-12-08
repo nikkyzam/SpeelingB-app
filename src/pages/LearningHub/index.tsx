@@ -47,11 +47,32 @@ const LearningHub: React.FC = () => {
   }, [])
   const listReady = !!wordList && wordBank.hasList(wordList)
   const difficulty: Difficulty = levels.length === 1 ? levels[0] : undefined
+  const privateList = listReady ? PRIVATE_LISTS.find((l) => l.id === wordList) : undefined
+  const currentListLabel = privateList
+    ? `${privateList.icon} ${privateList.title}`
+    : difficulty === 1
+    ? '🐝 One Bee'
+    : difficulty === 2
+    ? '🐝🐝 Two Bee'
+    : difficulty === 3
+    ? '🐝🐝🐝 Three Bee'
+    : '🌟 All Words'
   const [selectedGroup, setSelectedGroup] = useState(() => learningFlow.getSelectedGroup())
   const [isGroupsExpanded, setIsGroupsExpanded] = useState(false)
   // Tests, the collection and the word-level pickers: folded under "More" so
   // the hub leads with one big next step.
   const [showMore, setShowMore] = useState(false)
+  const levelPickerRef = useRef<HTMLDivElement>(null)
+  const [scrollToPicker, setScrollToPicker] = useState(false)
+  const openLevelPicker = () => {
+    setShowMore(true)
+    setScrollToPicker(true)
+  }
+  useEffect(() => {
+    if (!scrollToPicker || !showMore) return
+    levelPickerRef.current?.scrollIntoView?.({ behavior: 'smooth', block: 'center' })
+    setScrollToPicker(false)
+  }, [scrollToPicker, showMore])
   // The finish moment for a spelled set (it used to snap straight back here).
   const [spellDone, setSpellDone] = useState<CelebrationData | null>(null)
   // Re-read today's challenge whenever a word is learned or spelled.
@@ -192,8 +213,8 @@ const LearningHub: React.FC = () => {
 
   const renderCommonSelectors = () => (
     <>
-      <div className="difficulty-selector">
-        <h3>🐝 Word level</h3>
+      <div className="difficulty-selector" ref={levelPickerRef}>
+        <h3>🐝 Which words?</h3>
         <div className="difficulty-buttons">
           <Button
             onClick={() => handleDifficultySelect(1)}
@@ -536,6 +557,20 @@ const LearningHub: React.FC = () => {
         </Button>
       </div>
 
+      {/* Which words am I learning? Always visible, so a child (or a grown-up
+          looking for the 2026 School Bee list) never has to dig for it. The
+          picker itself stays under More, away from the lesson buttons. */}
+      {!seasonalEvent && (
+        <div className="word-list-line">
+          <span>
+            Your words: <strong>{currentListLabel}</strong>
+          </span>
+          <button type="button" className="word-list-change" onClick={openLevelPicker}>
+            Change words
+          </button>
+        </div>
+      )}
+
       {/* The rank that only ever goes up — tap it to see the words behind it. */}
       <ExplorerLevel onClick={() => navigate('/collection')} />
 
@@ -714,7 +749,7 @@ const LearningHub: React.FC = () => {
               <div className="mode-card">
                 <div className="mode-icon">🎓</div>
                 <h3>My Big Test</h3>
-                <p>Spelling and meanings of every word you&apos;ve learned so far</p>
+                <p>A spelling test or a vocabulary test on every word you&apos;ve learned so far</p>
                 <Button onClick={() => navigate('/big-test')} variant="primary">
                   Take the Big Test
                 </Button>

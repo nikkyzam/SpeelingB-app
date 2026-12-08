@@ -29,6 +29,12 @@
   line-height: 1.2;
 }
 .wt-streak { border-color: var(--primary); }
+/* "Question 3 of 10" */
+.wt-count {
+  font-weight: 700;
+  border-color: var(--primary);
+}
+.wt-count strong { font-weight: 900; }
 .wt-streak.is-milestone {
   color: #fff;
   background: linear-gradient(135deg, var(--primary), var(--primary-2));

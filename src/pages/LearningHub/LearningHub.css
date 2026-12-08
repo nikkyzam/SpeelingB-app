@@ -517,3 +517,36 @@
   font-size: 0.9rem;
   color: var(--text-soft);
 }
+
+/* "Your words: One Bee · Change words" — always visible under Next up. */
+.word-list-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 12px;
+  margin: 0 auto 16px;
+  padding: 10px 16px;
+  max-width: 560px;
+  border-radius: 999px;
+  background: var(--card, #fff);
+  border: 2px solid var(--border, #eee);
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.word-list-change {
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 2px solid var(--primary, #4ECDC4);
+  background: transparent;
+  color: var(--text);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.word-list-change:focus-visible {
+  outline: 3px solid var(--primary, #4ECDC4);
+  outline-offset: 2px;
+}

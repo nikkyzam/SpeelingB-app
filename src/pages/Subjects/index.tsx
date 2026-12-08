@@ -4,7 +4,7 @@ import { useUser } from '../../contexts/UserContext'
 import { useTheme } from '../../contexts/ThemeContext'
 import { useRewardStore } from '../../stores/rewards/useRewardStore'
 import { useStreak } from '../../hooks/useStreak'
-import { SUBJECTS } from '../../services/subjects/catalogue'
+import { SUBJECTS, gradeTag } from '../../services/subjects/catalogue'
 import Button from '../../components/common/Button'
 import AuthModal from '../../components/auth/AuthModal'
 import MysteryBox from '../../components/rewards/MysteryBox'
@@ -20,11 +20,11 @@ const greeting = (hour = new Date().getHours()) =>
   hour < 12 ? { word: 'Good morning', icon: '☀️' } : hour < 17 ? { word: 'Good afternoon', icon: '🌤️' } : { word: 'Good evening', icon: '🌙' }
 
 /** Spelling, reading and Bible have their own homes; they sit beside the other subjects here. */
-const CARDS = [
-  { path: '/spelling', icon: '🐝', name: 'Spelling', blurb: 'Learn new words and spell them', tone: 'success' },
-  ...SUBJECTS.map((s) => ({ path: `/subjects/${s.id}`, icon: s.icon, name: s.name, blurb: s.blurb, tone: s.tone })),
-  { path: '/reading', icon: '📚', name: 'Reading', blurb: 'Books to read and words to find', tone: 'secondary' },
-  { path: '/bible', icon: '⛪', name: 'Bible', blurb: 'Verses, stories and trivia', tone: 'primary' },
+const CARDS: { path: string; icon: string; name: string; blurb: string; tone: string; tag?: string }[] = [
+  { path: '/spelling', icon: '🐝', name: 'Spelling', blurb: 'Learn new words and spell them', tone: 'success', tag: 'Every age' },
+  ...SUBJECTS.map((s) => ({ path: `/subjects/${s.id}`, icon: s.icon, name: s.name, blurb: s.blurb, tone: s.tone, tag: gradeTag(s.id) })),
+  { path: '/reading', icon: '📚', name: 'Reading', blurb: 'Books to read and words to find', tone: 'secondary', tag: 'Every age' },
+  { path: '/bible', icon: '⛪', name: 'Bible', blurb: 'Verses, stories and trivia', tone: 'primary', tag: 'Every age' },
 ]
 
 const EXTRAS = [
@@ -136,6 +136,7 @@ const Subjects: React.FC = () => {
               </span>
               <span className="sj-name">{c.name}</span>
               <span className="sj-blurb">{c.blurb}</span>
+              {c.tag && <span className="sj-tag">{c.tag}</span>}
             </button>
           ))}
         </div>

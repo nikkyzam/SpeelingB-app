@@ -185,3 +185,72 @@ html[data-calm='true'] .bt-medal { animation: none; }
 .big-test-page .mode-header .btn {
   width: auto;
 }
+
+/* ---- Which test? Spelling / Vocabulary / Both ---- */
+.bt-modes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  max-width: 640px;
+  margin: 20px auto 0;
+}
+
+.bt-mode {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-height: 150px;
+  padding: 18px 14px;
+  border-radius: 20px;
+  border: 3px solid var(--border, #eee);
+  background: var(--card, #fff);
+  color: var(--text);
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.bt-mode:hover:not(:disabled),
+.bt-mode:focus-visible {
+  border-color: var(--primary);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.bt-mode:active:not(:disabled) { transform: scale(0.98); }
+
+.bt-mode:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.bt-mode-icon { font-size: 2.4rem; line-height: 1; }
+.bt-mode-title { font-weight: 900; font-size: 1.15rem; }
+.bt-mode-blurb { color: var(--text-soft); font-size: 0.95rem; }
+
+.bt-mode-best {
+  margin-top: 4px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--primary) 12%, var(--card, #fff));
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.bt-other {
+  display: block;
+  margin: 18px auto 0;
+  min-height: 44px;
+  background: none;
+  border: none;
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bt-mode { transition: none; }
+  .bt-mode:hover:not(:disabled), .bt-mode:focus-visible, .bt-mode:active:not(:disabled) { transform: none; }
+}

@@ -16,6 +16,7 @@ import WordProgress from '../../components/progress/WordProgress'
 import WordOfTheDay from '../../components/learning/WordOfTheDay'
 import SeasonalBanner from '../../components/seasonal/SeasonalBanner'
 import ReviewSchedule from '../../services/progress/ReviewSchedule'
+import { verseOfTheDay } from '../../services/faith/verses'
 import './Home.css'
 
 const Home: React.FC = () => {
@@ -59,10 +60,13 @@ const Home: React.FC = () => {
     ? `Woohoo, ${name}! You crushed today's goal! 🎉`
     : `Hi ${name}! Ready to play with some words?`
 
+  // The same KJV verse the front page shows today.
+  const verse = verseOfTheDay()
+
   const playCards = [
     { icon: '📖', label: 'Learn Words', sub: 'Meet new words', path: '/learn', tone: 'primary' },
     { icon: '✏️', label: 'Spell It!', sub: 'Type what you hear', path: '/learn?mode=spell', tone: 'secondary' },
-    { icon: '🎓', label: 'My Big Test', sub: 'Everything I\u2019ve learned', path: '/big-test', tone: 'primary' },
+    { icon: '🎓', label: 'My Big Test', sub: 'Spelling or vocabulary', path: '/big-test', tone: 'primary' },
     {
       icon: '🎮',
       label: 'Play Games',
@@ -76,7 +80,7 @@ const Home: React.FC = () => {
     { icon: '🏆', label: 'Spelling Bee', sub: 'Enter the tournament', path: '/tournament', tone: 'accent' },
     { icon: '🏅', label: 'Trophy Room', sub: 'See what you\u2019ve won', path: '/trophies', tone: 'success' },
     { icon: '🗂️', label: 'My Words', sub: 'Your word collection', path: '/collection', tone: 'success' },
-    { icon: '🏆', label: 'My Prizes', sub: 'Spend your stars', path: '/rewards', tone: 'success' },
+    { icon: '🎁', label: 'My Prizes', sub: 'Spend your stars', path: '/rewards', tone: 'success' },
   ] as const
 
   return (
@@ -115,6 +119,26 @@ const Home: React.FC = () => {
 
       {/* One clear thing to do, before any of the other choices */}
       <NextUp />
+
+      {/* Big play buttons: right under the next step, so a child sees every
+          choice without scrolling past the buddy and the word of the day. */}
+      <section className="play-section">
+        <h2>✨ What do you want to do?</h2>
+        <div className="play-grid">
+          {playCards.filter(c => preferences.stage !== 'early' || ['/learn', '/games', '/rewards', '/challenge'].includes(c.path)).map((c) => (
+            <button
+              key={c.label}
+              className={`play-card tone-${c.tone}`}
+              onClick={() => navigate(c.path)}
+            >
+              <span className="play-icon">{c.icon}</span>
+              <span className="play-label">{c.label}</span>
+              <span className="play-sub">{c.sub}</span>
+            </button>
+          ))}
+        </div>
+      </section>
+
 
       {/* The buddy: the friend who grows because the child learns */}
       <section className="buddy-section">
@@ -197,32 +221,11 @@ const Home: React.FC = () => {
       {/* One free word a day, with nothing to prove */}
       <WordOfTheDay />
 
-      {/* Big play buttons */}
-      <section className="play-section">
-        <h2>✨ What do you want to do?</h2>
-        <div className="play-grid">
-          {playCards.filter(c => preferences.stage !== 'early' || ['/learn', '/games', '/rewards', '/challenge'].includes(c.path)).map((c) => (
-            <button
-              key={c.label}
-              className={`play-card tone-${c.tone}`}
-              onClick={() => navigate(c.path)}
-            >
-              <span className="play-icon">{c.icon}</span>
-              <span className="play-label">{c.label}</span>
-              <span className="play-sub">{c.sub}</span>
-            </button>
-          ))}
-        </div>
-      </section>
-
       {/* Daily Bible verse */}
       <section className="verse-card">
         <h2>📖 Verse of the Day</h2>
-        <p className="verse-text">
-          &ldquo;For God so loved the world that he gave his one and only Son, that whoever
-          believes in him shall not perish but have eternal life.&rdquo;
-        </p>
-        <p className="verse-ref">John 3:16</p>
+        <p className="verse-text">&ldquo;{verse.text}&rdquo;</p>
+        <p className="verse-ref">{verse.ref}</p>
         <Button variant="secondary" icon="⭐" onClick={() => navigate('/games', { state: { startGame: 'bible-trivia' } })}>
           Play &amp; earn stars
         </Button>
