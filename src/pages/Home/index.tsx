@@ -66,7 +66,10 @@ const Home: React.FC = () => {
   const playCards = [
     { icon: '📖', label: 'Learn Words', sub: 'Meet new words', path: '/learn', tone: 'primary' },
     { icon: '✏️', label: 'Spell It!', sub: 'Type what you hear', path: '/learn?mode=spell', tone: 'secondary' },
-    { icon: '🎓', label: 'My Big Test', sub: 'Spelling or vocabulary', path: '/big-test', tone: 'primary' },
+    // Two doors, not one: a child who wants the vocabulary test should see it
+    // here, not find it one screen into a "Big Test" button.
+    { icon: '🎓', label: 'Big Spelling Test', sub: 'Spell every word you know', path: '/big-test?type=spelling', tone: 'primary' },
+    { icon: '💬', label: 'Big Vocabulary Test', sub: 'What does each word mean?', path: '/big-test?type=vocabulary', tone: 'secondary' },
     {
       icon: '🎮',
       label: 'Play Games',

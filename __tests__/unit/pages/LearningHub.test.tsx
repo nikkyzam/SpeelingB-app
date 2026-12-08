@@ -5,7 +5,7 @@ import { UserProvider } from '@/contexts/UserContext'
 import { ProgressProvider } from '@/contexts/ProgressContext'
 import { AudioProvider } from '@/contexts/AudioContext'
 import { ThemeProvider } from '@/contexts/ThemeContext'
-import { MemoryRouter } from 'react-router-dom'
+import { MemoryRouter, useLocation } from 'react-router-dom'
 import React from 'react'
 import { LearningFlowController } from '@/services/progress/LearningFlow'
 import { useUserStore } from '@/stores/userStore'
@@ -256,5 +256,26 @@ describe('LearningHub Page - Group Succession', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Change words' }))
     expect(screen.getByText('🐝 Which words?')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /▲ Less/ })).toBeInTheDocument()
+  })
+
+  it('has a separate Big Spelling Test and Big Vocabulary Test, each opening its own test', () => {
+    vi.mocked(LearningFlowController).mockImplementation(() => createMockLearningFlow({}))
+    const Where = () => {
+      const { pathname, search } = useLocation()
+      return <div data-testid="where">{pathname + search}</div>
+    }
+    renderWithProviders(
+      <>
+        <LearningHub />
+        <Where />
+      </>
+    )
+    fireEvent.click(screen.getByRole('button', { name: /More/ }))
+    expect(screen.getByText('Big Spelling Test')).toBeInTheDocument()
+    expect(screen.getByText('Big Vocabulary Test')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Vocabulary Test' }))
+    expect(screen.getByTestId('where')).toHaveTextContent('/big-test?type=vocabulary')
+    fireEvent.click(screen.getByRole('button', { name: 'Spelling Test' }))
+    expect(screen.getByTestId('where')).toHaveTextContent('/big-test?type=spelling')
   })
 })

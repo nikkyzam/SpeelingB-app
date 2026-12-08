@@ -164,4 +164,29 @@ describe('My Big Test', () => {
     expect(screen.getByRole('button', { name: /Spelling test/ })).toHaveTextContent('Best 5/5')
     expect(screen.getByRole('button', { name: /Vocabulary test/ })).not.toHaveTextContent('Best')
   })
+
+  it('always offers a test on every learned word, even a lot of them', () => {
+    const many = Array.from({ length: 57 }, (_, i) => ({
+      id: `m-${i}`,
+      word: `zibble${i}`,
+      meaning: `zibble meaning ${i}`,
+      sentence: `Here is zibble${i} today.`,
+      difficulty: 1 as const,
+      category: 'test',
+    }))
+    renderTest(many)
+    fireEvent.click(screen.getByRole('button', { name: /Spelling test/ }))
+    for (const n of ['10', '20', '40', 'All 57']) expect(screen.getByRole('button', { name: n })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'All 57' }))
+    expect(document.querySelector('.wt-count')).toHaveTextContent('Question 1 of 57')
+  })
+
+  it('shows the question count inside the question card, where it stays in view above the typing box', () => {
+    renderTest()
+    fireEvent.click(screen.getByRole('button', { name: /Spelling test/ }))
+    fireEvent.click(screen.getByRole('button', { name: /^All/ }))
+    const counts = document.querySelectorAll('.wt-count')
+    expect(counts).toHaveLength(1)
+    expect(document.querySelector('.ta-card .wt-count')).toHaveTextContent(/^Question 1 of \d+$/)
+  })
 })

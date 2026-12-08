@@ -35,6 +35,14 @@
   border-color: var(--primary);
 }
 .wt-count strong { font-weight: 900; }
+/* In a question card it sits on top, above the word, where the child looks
+   (and stays in view when the keypad scrolls the page down to the typing box). */
+.card-count {
+  display: flex;
+  justify-content: center;
+  margin-bottom: var(--spacing-sm);
+}
+.card-count .wt-count { background: var(--card); }
 .wt-streak.is-milestone {
   color: #fff;
   background: linear-gradient(135deg, var(--primary), var(--primary-2));

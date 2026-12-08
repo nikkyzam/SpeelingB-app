@@ -11,7 +11,7 @@ import sfx from '../../games/shared/sfx'
 import useLater from '../../games/shared/useLater'
 import Burst from '../../games/shared/Burst'
 import Button from '../../common/Button'
-import WordTrail from '../WordTrail'
+import WordTrail, { TrailCount } from '../WordTrail'
 import { spellOutPause } from '../spellOutPause'
 import './TestAll.css'
 
@@ -298,11 +298,15 @@ const TestAll: React.FC<TestAllProps> = ({
         streak={streak}
         stars={stars}
         unit="Question"
+        hideCount
       />
 
       <div className="test-content">
         <div className="ta-card">
           <Burst trigger={burst} />
+          <div className="card-count">
+            <TrailCount total={words.length} current={currentIndex} unit="Question" />
+          </div>
           {timed && (
             // A ring that slowly fills — no red, no ticking numbers, no pulse.
             <div className="ta-ring" role="timer" aria-label={`${timeLeft} seconds left`}>

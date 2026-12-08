@@ -37,7 +37,8 @@ const BigTestPage: React.FC = () => {
           ← Spelling
         </Button>
       </div>
-      <BigTest words={words} initialMode={initialMode} />
+      {/* Keyed on the test asked for, so following a link to the other test starts it fresh. */}
+      <BigTest key={initialMode ?? 'choose'} words={words} initialMode={initialMode} />
     </div>
   )
 }

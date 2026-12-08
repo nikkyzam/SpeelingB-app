@@ -18,6 +18,31 @@ interface WordTrailProps {
   stars?: number
   /** What each stone is, for the "Question 3 of 10" count: tests ask questions, lessons have words. */
   unit?: 'Word' | 'Question'
+  /**
+   * Leave the count off the trail because the page shows a `<TrailCount>` in
+   * the question card instead. Tests with a typing box need that: on a
+   * phone or iPad the keypad opens and the page scrolls down to the box,
+   * which takes the trail (and a count on it) off the top of the screen.
+   */
+  hideCount?: boolean
+}
+
+interface TrailCountProps {
+  total: number
+  /** 0-based, like WordTrail's `current`. */
+  current: number
+  unit?: 'Word' | 'Question'
+}
+
+/** "Question 3 of 10": the count chip, for pages that put it in the card. */
+export const TrailCount: React.FC<TrailCountProps> = ({ total, current, unit = 'Word' }) => {
+  if (total <= 0) return null
+  const here = Math.min(current, total - 1)
+  return (
+    <span className="wt-chip wt-count">
+      {unit} <strong>{here + 1}</strong> of <strong>{total}</strong>
+    </span>
+  )
 }
 
 /** More stones than this would wrap into a wall; past it the trail is one track. */
@@ -40,7 +65,7 @@ export const trailCheer = (done: number, total: number): string | null => {
  * children (and long tests, where the stones become one track) want the
  * number too, so it is shown beside the path.
  */
-const WordTrail: React.FC<WordTrailProps> = ({ total, current, solved = [], mascot = '🐝', streak = 0, stars, unit = 'Word' }) => {
+const WordTrail: React.FC<WordTrailProps> = ({ total, current, solved = [], mascot = '🐝', streak = 0, stars, unit = 'Word', hideCount = false }) => {
   const done = Math.max(0, Math.min(current, total))
   const cheer = trailCheer(done, total)
   const milestone = isStreakMilestone(streak)
@@ -56,9 +81,7 @@ const WordTrail: React.FC<WordTrailProps> = ({ total, current, solved = [], masc
   return (
     <div className="word-trail">
       <div className="wt-top">
-        <span className="wt-chip wt-count">
-          {unit} <strong>{here + 1}</strong> of <strong>{total}</strong>
-        </span>
+        {!hideCount && <TrailCount total={total} current={current} unit={unit} />}
         {typeof stars === 'number' && (
           <span className="wt-chip wt-stars" aria-label={`${stars} stars`}>⭐ {stars}</span>
         )}

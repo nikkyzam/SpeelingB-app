@@ -31,7 +31,7 @@ import {
 import sfx from '../../games/shared/sfx'
 import useLater from '../../games/shared/useLater'
 import Burst from '../../games/shared/Burst'
-import WordTrail from '../WordTrail'
+import WordTrail, { TrailCount } from '../WordTrail'
 import { spellOutPause } from '../spellOutPause'
 import '../TestAll/TestAll.css'
 import './BigTest.css'
@@ -97,9 +97,11 @@ const BigTest: React.FC<BigTestProps> = ({ words, initialMode }) => {
   /** How many words each test can ask about (a vocabulary test needs meanings). */
   const countFor = (m: BigTestMode) => wordsForMode(words, m).length
   const modeCount = mode ? countFor(mode) : count
+  // Shorter tests for a quick go, and always one on every word learned so far,
+  // however many that is: that is what the Big Test is for.
   const lengths = useMemo(() => {
     const options: number[] = BIG_TEST_LENGTHS.filter((l) => l < modeCount)
-    if (modeCount <= BIG_TEST_LENGTHS[BIG_TEST_LENGTHS.length - 1]) options.push(modeCount)
+    options.push(modeCount)
     return options
   }, [modeCount])
   const historyFor = (m: BigTestMode) => history.filter((r) => recordMode(r) === m)
@@ -273,10 +275,10 @@ const BigTest: React.FC<BigTestProps> = ({ words, initialMode }) => {
             {best && best !== last && <span>Best: <strong>{best.correct}/{best.total}</strong> {bigTestMedal(best)?.emoji ?? ''}</span>}
           </div>
         )}
-        <p className="bt-choose">How many questions?</p>
+        <p className="bt-choose">How many questions? Pick <strong>All {modeCount}</strong> to test every word.</p>
         <div className="bt-lengths">
           {lengths.map((l) => (
-            <Button key={l} onClick={() => start(l)} variant={l === lengths[0] ? 'primary' : 'secondary'} size="large">
+            <Button key={l} onClick={() => start(l)} variant={l === modeCount ? 'primary' : 'secondary'} size="large">
               {l === modeCount ? `All ${l}` : l}
             </Button>
           ))}
@@ -374,11 +376,15 @@ const BigTest: React.FC<BigTestProps> = ({ words, initialMode }) => {
         streak={streak}
         stars={stars}
         unit="Question"
+        hideCount
       />
 
       <div className="test-content">
         <div className="ta-card">
           <Burst trigger={burst} />
+          <div className="card-count">
+            <TrailCount total={questions.length} current={index} unit="Question" />
+          </div>
           <div className="bt-kind">{q.kind === 'spell' ? '✏️ Spell the word' : '💬 What does it mean?'}</div>
           {q.kind === 'spell' ? (
             <>

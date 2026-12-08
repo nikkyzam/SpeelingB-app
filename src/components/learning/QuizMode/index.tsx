@@ -13,7 +13,7 @@ import sfx from '../../games/shared/sfx'
 import useLater from '../../games/shared/useLater'
 import Burst from '../../games/shared/Burst'
 import Button from '../../common/Button'
-import WordTrail from '../WordTrail'
+import WordTrail, { TrailCount } from '../WordTrail'
 import { spellOutPause } from '../spellOutPause'
 import './QuizMode.css'
 import SpellingInput from '../../common/SpellingInput'
@@ -391,10 +391,14 @@ const QuizMode: React.FC<QuizModeProps> = ({
         streak={streak}
         stars={stars}
         unit="Question"
+        hideCount
       />
 
       <div className="question-display">
         <Burst trigger={burst} />
+        <div className="card-count">
+          <TrailCount total={questions.length} current={currentQuestion} unit="Question" />
+        </div>
 
         {type === 'vocab' ? (
           <>

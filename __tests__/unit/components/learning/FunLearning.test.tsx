@@ -47,7 +47,7 @@ import QuizMode from '@/components/learning/QuizMode'
 import TestAll from '@/components/learning/TestAll'
 import LearnMode from '@/components/learning/LearnMode'
 import QuickCheck from '@/components/learning/QuickCheck'
-import WordTrail from '@/components/learning/WordTrail'
+import WordTrail, { TrailCount } from '@/components/learning/WordTrail'
 import Review from '@/pages/Review'
 
 const W = (id: string, word: string, meaning: string) => ({
@@ -414,6 +414,18 @@ describe('the fun: speech, praise and streaks', () => {
     rerender(<WordTrail total={40} current={11} unit="Question" />)
     expect(document.querySelector('.wt-count')).toHaveTextContent('Question 12 of 40')
     expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuetext', 'Question 12 of 40')
+  })
+
+  it('WordTrail can leave the count to a TrailCount in the question card', () => {
+    render(
+      <>
+        <WordTrail total={30} current={2} unit="Question" hideCount />
+        <TrailCount total={30} current={2} unit="Question" />
+      </>,
+    )
+    expect(document.querySelectorAll('.wt-count')).toHaveLength(1)
+    expect(document.querySelector('.wt-count')).toHaveTextContent('Question 3 of 30')
+    expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuetext', 'Question 3 of 30')
   })
 })
 
