@@ -189,4 +189,77 @@ describe('My Big Test', () => {
     expect(counts).toHaveLength(1)
     expect(document.querySelector('.ta-card .wt-count')).toHaveTextContent(/^Question 1 of \d+$/)
   })
+
+  describe('when the child studies a word list', () => {
+    // A pretend list of eight: the five learned words plus three not learned yet.
+    const LIST_WORDS = [
+      ...WORDS,
+      ...[6, 7, 8].map((n) => ({
+        id: `p-${n}`,
+        word: `blorp${n}`,
+        meaning: `meaning number ${n}`,
+        sentence: `Sentence ${n} says blorp${n}.`,
+        difficulty: 1 as const,
+        category: 'test',
+        list: 'pretend',
+      })),
+    ]
+    // Learned off the list too: must stay out of a list test.
+    const OUTSIDE = {
+      id: 'o-9',
+      word: 'blorp9',
+      meaning: 'meaning number 9',
+      sentence: 'Sentence 9 says blorp9.',
+      difficulty: 1 as const,
+      category: 'test',
+    }
+    const LISTS = [{ id: 'pretend', title: 'Pretend Bee', icon: '🏫', words: LIST_WORDS }]
+    const renderList = (initialScope = 'pretend') =>
+      render(
+        <MemoryRouter>
+          <ThemeProvider>
+            <AudioProvider>
+              <BigTest words={[...WORDS, OUTSIDE]} lists={LISTS} initialScope={initialScope} />
+            </AudioProvider>
+          </ThemeProvider>
+        </MemoryRouter>
+      )
+
+    it('tests every word on the list and nothing learned elsewhere', () => {
+      renderList()
+      expect(screen.getByText(/words on the Pretend Bee list/)).toHaveTextContent('All 8 words')
+      fireEvent.click(screen.getByRole('button', { name: /Spelling test/ }))
+      fireEvent.click(screen.getByRole('button', { name: 'All 8' }))
+      const asked: string[] = []
+      for (let i = 1; i <= 8; i++) {
+        expect(document.querySelector('.wt-count')).toHaveTextContent(`Question ${i} of 8`)
+        asked.push(screen.getByText(/^Sentence \d/).textContent!.match(/Sentence (\d)/)![1])
+        answerOne(() => false)
+      }
+      expect(asked.sort()).toEqual(['1', '2', '3', '4', '5', '6', '7', '8'])
+    })
+
+    it('puts only learned words into review, never list words not taught yet', () => {
+      renderList()
+      fireEvent.click(screen.getByRole('button', { name: /Spelling test/ }))
+      fireEvent.click(screen.getByRole('button', { name: 'All 8' }))
+      for (let i = 1; i <= 8; i++) answerOne(() => false)
+      expect(Object.keys(ReviewSchedule.all()).sort()).toEqual(['t-1', 't-2', 't-3', 't-4', 't-5'])
+    })
+
+    it('can switch to every word learned, list or not', () => {
+      renderList()
+      expect(screen.getByRole('button', { name: /Pretend Bee · 8/ })).toHaveAttribute('aria-pressed', 'true')
+      fireEvent.click(screen.getByRole('button', { name: /All my words · 6/ }))
+      expect(screen.getByText(/You’ve learned/)).toHaveTextContent('6')
+      fireEvent.click(screen.getByRole('button', { name: /Spelling test/ }))
+      expect(screen.getByRole('button', { name: 'All 6' })).toBeInTheDocument()
+    })
+
+    it('starts on every word learned when the child is not on the list', () => {
+      renderList('learned')
+      expect(screen.getByRole('button', { name: /All my words · 6/ })).toHaveAttribute('aria-pressed', 'true')
+      expect(screen.getByText(/You’ve learned/)).toHaveTextContent('6')
+    })
+  })
 })

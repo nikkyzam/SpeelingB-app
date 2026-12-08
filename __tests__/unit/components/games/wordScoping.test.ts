@@ -34,7 +34,8 @@ const playPages = fs
   .filter((p) => fs.existsSync(p.file))
   // Pages that legitimately present the whole bank: the hub is where words are
   // chosen in the first place, and Review/DailyQuiz work off the same list.
-  .filter((p) => !['LearningHub', 'Review', 'DailyQuiz', 'GameCenter'].includes(p.name))
+  // BigTest covers the child's chosen study list whole; it has its own check below.
+  .filter((p) => !['LearningHub', 'Review', 'DailyQuiz', 'GameCenter', 'BigTest'].includes(p.name))
 
 /**
  * The learn/quiz components are where the day's words are actually taught, and
@@ -97,6 +98,12 @@ describe('games only use the words a child is learning', () => {
       const leaks = src.match(/wordBank\.(getRandomWords?|getAllWords|getWordsByDifficulty|getWordsForLevels|getLearningList|getWordsForList|getUnlearnedWords|getWordsByCategory|searchWords)\b/g)
       expect(leaks, `${name} sources words outside the child's own list`).toBeNull()
     })
+  })
+
+  it('the Big Test page takes only the child\'s learned words and their study list, nothing else from the bank', () => {
+    const src = fs.readFileSync(path.join(PAGES_DIR, 'BigTest/index.tsx'), 'utf-8')
+    const uses = [...new Set(src.match(/wordBank\.(\w+)/g) || [])]
+    expect(uses.sort()).toEqual(['wordBank.getWordById', 'wordBank.getWordsForList', 'wordBank.hasList'])
   })
 
   it('WordChef uses the bank only to check spelling, never to pick words', () => {

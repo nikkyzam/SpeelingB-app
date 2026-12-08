@@ -254,3 +254,37 @@ html[data-calm='true'] .bt-medal { animation: none; }
   .bt-mode { transition: none; }
   .bt-mode:hover:not(:disabled), .bt-mode:focus-visible, .bt-mode:active:not(:disabled) { transform: none; }
 }
+
+/* "Which words?": the child's list, or every word they've learned. */
+.bt-scope {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 4px auto 14px;
+}
+.bt-scope-label {
+  font-weight: 800;
+  color: var(--text-soft);
+}
+.bt-scope-btn {
+  padding: 6px 14px;
+  border-radius: var(--radius-round);
+  border: 2px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  font-family: var(--font-primary);
+  font-weight: 800;
+  font-size: 0.95rem;
+  cursor: pointer;
+  min-height: 40px;
+}
+.bt-scope-btn.is-on {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 16%, var(--card));
+}
+.bt-scope-btn:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}

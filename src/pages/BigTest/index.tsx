@@ -4,12 +4,15 @@ import { useProgress } from '../../contexts/ProgressContext'
 import { Word, wordBank } from '../../services/wordBank'
 import { HIDDEN_LIST } from '../../services/words/hiddenWords'
 import Button from '../../components/common/Button'
-import BigTest from '../../components/learning/BigTest'
+import BigTest, { ALL_LEARNED, BigTestList } from '../../components/learning/BigTest'
 import { BIG_TEST_MODES, BigTestMode } from '../../services/progress/bigTest'
+import { PRIVATE_LISTS } from '../../services/wordLists'
 
 /**
- * `/big-test`: the Big Test over every word this child has learned so far,
- * from every level and list. `?type=spelling|vocabulary|mixed` opens one test. Only words they have met — never the whole bank.
+ * `/big-test`: the Big Test. A child studying a word list (the 2026 School
+ * Bee list) is tested on that whole list; otherwise on every word they have
+ * learned so far. They can switch between the two. Never the whole bank.
+ * `?type=spelling|vocabulary|mixed` opens one test.
  */
 const BigTestPage: React.FC = () => {
   const navigate = useNavigate()
@@ -30,6 +33,20 @@ const BigTestPage: React.FC = () => {
     [key]
   )
 
+  // Lists loaded on this device (they arrive after sign-in), each covered whole.
+  const lists = useMemo<BigTestList[]>(
+    () =>
+      PRIVATE_LISTS.filter((l) => wordBank.hasList(l.id)).map((l) => ({
+        id: l.id,
+        title: l.title,
+        icon: l.icon,
+        words: wordBank.getWordsForList(l.id).filter((w) => w.list !== HIDDEN_LIST && !!w.word),
+      })),
+    []
+  )
+  const studying = learningFlow.getWordList()
+  const initialScope = lists.some((l) => l.id === studying) ? (studying as string) : ALL_LEARNED
+
   return (
     <div className="learning-mode-container big-test-page">
       <div className="mode-header">
@@ -38,7 +55,13 @@ const BigTestPage: React.FC = () => {
         </Button>
       </div>
       {/* Keyed on the test asked for, so following a link to the other test starts it fresh. */}
-      <BigTest key={initialMode ?? 'choose'} words={words} initialMode={initialMode} />
+      <BigTest
+        key={initialMode ?? 'choose'}
+        words={words}
+        initialMode={initialMode}
+        lists={lists}
+        initialScope={initialScope}
+      />
     </div>
   )
 }

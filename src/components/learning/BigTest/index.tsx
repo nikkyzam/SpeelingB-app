@@ -36,11 +36,31 @@ import { spellOutPause } from '../spellOutPause'
 import '../TestAll/TestAll.css'
 import './BigTest.css'
 
+/** A word list the Big Test can cover whole, such as the 2026 School Bee list. */
+export interface BigTestList {
+  id: string
+  title: string
+  icon: string
+  /** Every word on the list. Must be referentially stable. */
+  words: Word[]
+}
+
+/** The Big Test's "which words" choice: a list's id, or every word learned. */
+export const ALL_LEARNED = 'learned'
+
 interface BigTestProps {
   /** Every word the child has learned so far. Must be referentially stable. */
   words: Word[]
   /** Open straight on one test (from a link such as /big-test?type=spelling). */
   initialMode?: BigTestMode
+  /**
+   * Lists the test can cover instead of everything learned. A child studying
+   * the School Bee list wants a test on exactly that list, not on words
+   * picked up elsewhere.
+   */
+  lists?: BigTestList[]
+  /** Which words to start on: a list id from `lists`, or ALL_LEARNED (the default). */
+  initialScope?: string
 }
 
 const dayLabel = (iso: string) => {
@@ -54,7 +74,7 @@ const dayLabel = (iso: string) => {
  * word comes back in review; one star per right answer; the score is kept so
  * the child (and a grown-up) can see it grow.
  */
-const BigTest: React.FC<BigTestProps> = ({ words, initialMode }) => {
+const BigTest: React.FC<BigTestProps> = ({ words: learned, initialMode, lists = [], initialScope = ALL_LEARNED }) => {
   const navigate = useNavigate()
   const { speak } = useAudio()
   const { world } = useTheme()
@@ -64,6 +84,13 @@ const BigTest: React.FC<BigTestProps> = ({ words, initialMode }) => {
   const [phase, setPhase] = useState<'intro' | 'testing' | 'done'>('intro')
   // Which test the child chose; null shows the choice.
   const [mode, setMode] = useState<BigTestMode | null>(initialMode ?? null)
+  // Which words: one list, or everything learned.
+  const [scope, setScope] = useState(() => (lists.some((l) => l.id === initialScope) ? initialScope : ALL_LEARNED))
+  const scopeList = lists.find((l) => l.id === scope) ?? null
+  const words = scopeList ? scopeList.words : learned
+  // Only words the child was taught go into their review boxes: a list test
+  // can ask about words not learned yet, and those must not land in review.
+  const learnedIds = useMemo(() => new Set(learned.map((w) => w.id)), [learned])
   const [questions, setQuestions] = useState<BigTestQuestion[]>([])
   const [index, setIndex] = useState(0)
   const [typed, setTyped] = useState('')
@@ -164,7 +191,7 @@ const BigTest: React.FC<BigTestProps> = ({ words, initialMode }) => {
       how === 'stuck' ? false : q.kind === 'spell' ? sameSpelling(typed.trim(), q.word.word) : picked === q.word.meaning
     const all = [...answers, { wordId: q.word.id, kind: q.kind, correct: ok }]
     setAnswers(all)
-    ReviewSchedule.record(q.word.id, ok)
+    if (learnedIds.has(q.word.id)) ReviewSchedule.record(q.word.id, ok)
 
     if (ok) {
       const run = streak + 1
@@ -200,6 +227,32 @@ const BigTest: React.FC<BigTestProps> = ({ words, initialMode }) => {
     }, wait)
   }
 
+  // "Which words?" — only when there is a list to choose.
+  const scopeSwitch = lists.length > 0 && (
+    <div className="bt-scope" role="group" aria-label="Which words?">
+      <span className="bt-scope-label">Which words?</span>
+      {lists.map((l) => (
+        <button
+          key={l.id}
+          type="button"
+          className={`bt-scope-btn ${scope === l.id ? 'is-on' : ''}`}
+          aria-pressed={scope === l.id}
+          onClick={() => setScope(l.id)}
+        >
+          {l.icon} {l.title} · {l.words.length}
+        </button>
+      ))}
+      <button
+        type="button"
+        className={`bt-scope-btn ${scope === ALL_LEARNED ? 'is-on' : ''}`}
+        aria-pressed={scope === ALL_LEARNED}
+        onClick={() => setScope(ALL_LEARNED)}
+      >
+        ⭐ All my words · {learned.length}
+      </button>
+    </div>
+  )
+
   // ----- intro -----
   if (phase === 'intro') {
     if (count < BIG_TEST_MIN_WORDS) {
@@ -207,6 +260,7 @@ const BigTest: React.FC<BigTestProps> = ({ words, initialMode }) => {
         <div className="test-all-intro big-test-intro">
           <div className="ta-intro-mascot" aria-hidden>{world.mascot}</div>
           <h1>🎓 My Big Test</h1>
+          {scopeSwitch}
           <p>
             Learn {BIG_TEST_MIN_WORDS - count} more {BIG_TEST_MIN_WORDS - count === 1 ? 'word' : 'words'} and your Big
             Test opens. It checks everything you’ve learned!
@@ -221,8 +275,13 @@ const BigTest: React.FC<BigTestProps> = ({ words, initialMode }) => {
         <div className="test-all-intro big-test-intro">
           <div className="ta-intro-mascot" aria-hidden>{world.mascot}</div>
           <h1>🎓 My Big Test</h1>
+          {scopeSwitch}
           <p className="bt-lead">
-            You’ve learned <strong>{count}</strong> words! Which test would you like?
+            {scopeList ? (
+              <>All <strong>{count}</strong> words on the {scopeList.title} list! Which test would you like?</>
+            ) : (
+              <>You’ve learned <strong>{count}</strong> words! Which test would you like?</>
+            )}
           </p>
           <div className="bt-modes">
             {BIG_TEST_MODES.map((m) => {
@@ -262,6 +321,7 @@ const BigTest: React.FC<BigTestProps> = ({ words, initialMode }) => {
       <div className="test-all-intro big-test-intro">
         <div className="ta-intro-mascot" aria-hidden>{world.mascot}</div>
         <h1>{info.icon} {info.title}</h1>
+        {scopeSwitch}
         <p className="bt-lead">
           {mode === 'spelling'
             ? <>Spell your <strong>{modeCount}</strong> words — listen, then type. Just you, no help.</>
