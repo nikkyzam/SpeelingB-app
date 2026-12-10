@@ -14,7 +14,11 @@ import {
   BIG_TEST_LENGTHS,
   BIG_TEST_MIN_WORDS,
   BIG_TEST_MODES,
+  BigTestGroup,
   BigTestMode,
+  bigTestGroupKey,
+  bigTestGroupLabel,
+  bigTestGroups,
   bigTestModeInfo,
   recordMode,
   wordsForMode,
@@ -92,6 +96,8 @@ const BigTest: React.FC<BigTestProps> = ({ words: learned, initialMode, lists = 
   // can ask about words not learned yet, and those must not land in review.
   const learnedIds = useMemo(() => new Set(learned.map((w) => w.id)), [learned])
   const [questions, setQuestions] = useState<BigTestQuestion[]>([])
+  // The group of 100 being tested, when the child picked one.
+  const [group, setGroup] = useState<BigTestGroup | null>(null)
   const [index, setIndex] = useState(0)
   const [typed, setTyped] = useState('')
   const [answers, setAnswers] = useState<BigTestAnswer[]>([])
@@ -124,6 +130,10 @@ const BigTest: React.FC<BigTestProps> = ({ words: learned, initialMode, lists = 
   /** How many words each test can ask about (a vocabulary test needs meanings). */
   const countFor = (m: BigTestMode) => wordsForMode(words, m).length
   const modeCount = mode ? countFor(mode) : count
+  // In list order, so "1–100" is the list's first hundred words.
+  const modeWords = useMemo(() => (mode ? wordsForMode(words, mode) : words), [words, mode])
+  const groups = bigTestGroups(modeCount)
+  const groupKey = (g: BigTestGroup) => bigTestGroupKey(scope, g)
   // Shorter tests for a quick go, and always one on every word learned so far,
   // however many that is: that is what the Big Test is for.
   const lengths = useMemo(() => {
@@ -142,9 +152,11 @@ const BigTest: React.FC<BigTestProps> = ({ words: learned, initialMode, lists = 
     speak(line, queue ? { queue: true } : undefined)
   }
 
-  const start = (length: number) => {
-    const qs = buildBigTest(words, length, bankMeanings, Math.random, mode ?? 'mixed')
+  const start = (length: number, range: BigTestGroup | null = null) => {
+    const pool = range ? modeWords.slice(range.from - 1, range.to) : words
+    const qs = buildBigTest(pool, range ? pool.length : length, bankMeanings, Math.random, mode ?? 'mixed')
     clearAdvance()
+    setGroup(range)
     setQuestions(qs)
     setIndex(0)
     setTyped('')
@@ -159,7 +171,7 @@ const BigTest: React.FC<BigTestProps> = ({ words: learned, initialMode, lists = 
 
   const finish = (all: BigTestAnswer[]) => {
     const score = scoreBigTest(all)
-    const record = saveBigTestResult(score, new Date(), mode ?? 'mixed')
+    const record = saveBigTestResult(score, new Date(), mode ?? 'mixed', group ? groupKey(group) : undefined)
     setResult(record)
     setHistory(getBigTestHistory())
     setPhase('done')
@@ -335,14 +347,55 @@ const BigTest: React.FC<BigTestProps> = ({ words: learned, initialMode, lists = 
             {best && best !== last && <span>Best: <strong>{best.correct}/{best.total}</strong> {bigTestMedal(best)?.emoji ?? ''}</span>}
           </div>
         )}
-        <p className="bt-choose">How many questions? Pick <strong>All {modeCount}</strong> to test every word.</p>
-        <div className="bt-lengths">
-          {lengths.map((l) => (
-            <Button key={l} onClick={() => start(l)} variant={l === modeCount ? 'primary' : 'secondary'} size="large">
-              {l === modeCount ? `All ${l}` : l}
-            </Button>
-          ))}
-        </div>
+        {groups.length > 0 ? (
+          <>
+            <p className="bt-choose">Pick a group of 100 words, or <strong>All {modeCount}</strong>.</p>
+            <div className="bt-groups">
+              {groups.map((g) => {
+                const top = bestBigTest(modeHistory.filter((r) => r.group === groupKey(g)))
+                return (
+                  <button
+                    key={g.from}
+                    type="button"
+                    className={`bt-group ${top ? 'is-done' : ''}`}
+                    onClick={() => start(g.to - g.from + 1, g)}
+                  >
+                    <span className="bt-group-label">Words {bigTestGroupLabel(g)}</span>
+                    <span className="bt-group-best">
+                      {top ? <>Best {top.correct}/{top.total} {bigTestMedal(top)?.emoji ?? ''}</> : `${g.to - g.from + 1} questions`}
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
+            <div className="bt-lengths">
+              <Button onClick={() => start(modeCount)} variant="primary" size="large">
+                All {modeCount}
+              </Button>
+            </div>
+            <p className="bt-choose bt-quick-label">Or a quick test:</p>
+            <div className="bt-lengths">
+              {lengths
+                .filter((l) => l !== modeCount)
+                .map((l) => (
+                  <Button key={l} onClick={() => start(l)} variant="secondary">
+                    {l}
+                  </Button>
+                ))}
+            </div>
+          </>
+        ) : (
+          <>
+            <p className="bt-choose">How many questions? Pick <strong>All {modeCount}</strong> to test every word.</p>
+            <div className="bt-lengths">
+              {lengths.map((l) => (
+                <Button key={l} onClick={() => start(l)} variant={l === modeCount ? 'primary' : 'secondary'} size="large">
+                  {l === modeCount ? `All ${l}` : l}
+                </Button>
+              ))}
+            </div>
+          </>
+        )}
         <button type="button" className="bt-other" onClick={() => setMode(null)}>
           ← Pick a different test
         </button>
@@ -358,7 +411,10 @@ const BigTest: React.FC<BigTestProps> = ({ words: learned, initialMode, lists = 
     return (
       <div className="test-completed big-test-done">
         <div className="ta-done-mascot" aria-hidden>{world.mascot}</div>
-        <h1>🎉 {mode ? bigTestModeInfo(mode).title : 'Big Test'} done!</h1>
+        <h1>
+          🎉 {mode ? bigTestModeInfo(mode).title : 'Big Test'}
+          {group ? ` · Words ${bigTestGroupLabel(group)}` : ''} done!
+        </h1>
         <div className={`bt-score ${medal ? `bt-${medal.name.toLowerCase()}` : ''}`}>
           {medal && <span className="bt-medal" aria-hidden>{medal.emoji}</span>}
           <span className="bt-score-num">{result.correct}<small>/{result.total}</small></span>

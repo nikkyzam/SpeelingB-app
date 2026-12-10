@@ -288,3 +288,41 @@ html[data-calm='true'] .bt-medal { animation: none; }
   outline: 3px solid var(--primary);
   outline-offset: 2px;
 }
+
+/* A long list in groups of 100: 1–100, 101–200, … */
+.bt-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  max-width: 640px;
+  margin: 12px auto 14px;
+}
+.bt-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 12px 10px;
+  min-height: 64px;
+  border-radius: var(--radius-lg);
+  border: 3px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  font-family: var(--font-primary);
+  cursor: pointer;
+  transition: transform var(--transition-normal), border-color var(--transition-normal);
+}
+.bt-group:hover { transform: translateY(-2px); border-color: var(--primary); }
+.bt-group:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+.bt-group.is-done {
+  border-color: var(--success);
+  background: color-mix(in srgb, var(--success) 10%, var(--card));
+}
+.bt-group-label { font-weight: 900; font-size: 1.1rem; }
+.bt-group-best { font-size: 0.85rem; font-weight: 700; color: var(--text-soft); }
+.bt-quick-label { margin-top: 16px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bt-group { transition: none; }
+  .bt-group:hover { transform: none; }
+}

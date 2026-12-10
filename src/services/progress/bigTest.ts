@@ -46,6 +46,8 @@ export interface BigTestRecord extends BigTestScore {
   at: string
   /** Which test it was. Results saved before the split have none: they were mixed. */
   mode?: BigTestMode
+  /** Which group of words, from bigTestGroupKey, when the test was one group of a long list. */
+  group?: string
 }
 
 /** The test a saved result came from. */
@@ -56,10 +58,36 @@ export const BIG_TEST_LENGTHS = [10, 20, 40] as const
 /** Fewer learned words than this and there is nothing worth testing yet. */
 export const BIG_TEST_MIN_WORDS = 4
 
+/** A long list is also offered in groups this size: 1–100, 101–200, … */
+export const BIG_TEST_GROUP_SIZE = 100
+
+/** One group of a long list, by position: 1-based, both ends included. */
+export interface BigTestGroup {
+  from: number
+  to: number
+}
+
+/**
+ * A long list in groups of 100 (the last one takes what is left: 401–450).
+ * None for a list of 100 or fewer: one group would be the whole test.
+ */
+export function bigTestGroups(count: number, size: number = BIG_TEST_GROUP_SIZE): BigTestGroup[] {
+  if (count <= size) return []
+  const groups: BigTestGroup[] = []
+  for (let from = 1; from <= count; from += size) groups.push({ from, to: Math.min(from + size - 1, count) })
+  return groups
+}
+
+/** "101–200" */
+export const bigTestGroupLabel = (g: BigTestGroup) => `${g.from}–${g.to}`
+
+/** Saved with a result, so each group keeps its own best. `scope` tells a list from all words learned. */
+export const bigTestGroupKey = (scope: string, g: BigTestGroup) => `${scope}:${g.from}-${g.to}`
+
 export const BIG_TEST_KEY = 'big_test_history'
 export const BIG_TEST_EVENT = 'bigTestUpdated'
-/** Only the most recent results are kept. */
-const HISTORY_LIMIT = 20
+/** Only the most recent results are kept: enough for every group of every test. */
+const HISTORY_LIMIT = 60
 
 const shuffle = <T,>(items: readonly T[], rand: () => number): T[] => {
   const out = [...items]
@@ -159,9 +187,10 @@ export function getBigTestHistory(): BigTestRecord[] {
 export function saveBigTestResult(
   score: BigTestScore,
   now: Date = new Date(),
-  mode: BigTestMode = 'mixed'
+  mode: BigTestMode = 'mixed',
+  group?: string
 ): BigTestRecord {
-  const record: BigTestRecord = { ...score, at: now.toISOString(), mode }
+  const record: BigTestRecord = { ...score, at: now.toISOString(), mode, ...(group ? { group } : {}) }
   try {
     const history = [record, ...getBigTestHistory()].slice(0, HISTORY_LIMIT)
     localStorage.setItem(BIG_TEST_KEY, JSON.stringify(history))

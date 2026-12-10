@@ -262,4 +262,49 @@ describe('My Big Test', () => {
       expect(screen.getByText(/You’ve learned/)).toHaveTextContent('6')
     })
   })
+
+  describe('a long list', () => {
+    // 250 made-up words, numbered in list order.
+    const LONG = Array.from({ length: 250 }, (_, i) => ({
+      id: `g-${i + 1}`,
+      word: `quoggle${i + 1}`,
+      meaning: `quoggle meaning ${i + 1}`,
+      sentence: `Here is quoggle${i + 1} today.`,
+      difficulty: 1 as const,
+      category: 'test',
+    }))
+
+    it('is offered in groups of 100, as well as all of it and a quick test', () => {
+      renderTest(LONG)
+      fireEvent.click(screen.getByRole('button', { name: /Spelling test/ }))
+      for (const g of ['Words 1–100', 'Words 101–200', 'Words 201–250']) {
+        expect(screen.getByRole('button', { name: new RegExp(g) })).toBeInTheDocument()
+      }
+      expect(screen.getByRole('button', { name: 'All 250' })).toBeInTheDocument()
+      for (const n of ['10', '20', '40']) expect(screen.getByRole('button', { name: n })).toBeInTheDocument()
+    })
+
+    it('a group asks about exactly the words in it', () => {
+      renderTest(LONG)
+      fireEvent.click(screen.getByRole('button', { name: /Vocabulary test/ }))
+      fireEvent.click(screen.getByRole('button', { name: /Words 201–250/ }))
+      expect(document.querySelector('.wt-count')).toHaveTextContent('Question 1 of 50')
+      const n = Number(document.querySelector('.bt-word')!.textContent!.replace('quoggle', ''))
+      expect(n).toBeGreaterThanOrEqual(201)
+      expect(n).toBeLessThanOrEqual(250)
+    })
+
+    it('shows each group its own best score', () => {
+      localStorage.setItem(
+        'big_test_history',
+        JSON.stringify([
+          { correct: 90, total: 100, spell: { correct: 90, total: 100 }, meaning: { correct: 0, total: 0 }, at: '2026-12-01T00:00:00.000Z', mode: 'spelling', group: 'learned:1-100' },
+        ])
+      )
+      renderTest(LONG)
+      fireEvent.click(screen.getByRole('button', { name: /Spelling test/ }))
+      expect(screen.getByRole('button', { name: /Words 1–100/ })).toHaveTextContent('Best 90/100')
+      expect(screen.getByRole('button', { name: /Words 101–200/ })).toHaveTextContent('100 questions')
+    })
+  })
 })

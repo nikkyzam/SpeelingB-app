@@ -3,6 +3,9 @@ import {
   BIG_TEST_EVENT,
   BIG_TEST_KEY,
   bestBigTest,
+  bigTestGroupKey,
+  bigTestGroupLabel,
+  bigTestGroups,
   bigTestMedal,
   buildBigTest,
   getBigTestHistory,
@@ -125,9 +128,9 @@ describe('past results', () => {
     expect(heard).toHaveBeenCalledTimes(2)
   })
 
-  it('keeps only the last 20', () => {
-    for (let i = 0; i < 25; i++) saveBigTestResult(scoreBigTest([{ wordId: 'a', kind: 'spell', correct: true }]))
-    expect(getBigTestHistory()).toHaveLength(20)
+  it('keeps only the last 60, enough for every group of every test', () => {
+    for (let i = 0; i < 65; i++) saveBigTestResult(scoreBigTest([{ wordId: 'a', kind: 'spell', correct: true }]))
+    expect(getBigTestHistory()).toHaveLength(60)
   })
 
   it('reads nothing broken as no history', () => {
@@ -177,5 +180,23 @@ describe('a spelling test and a vocabulary test, as well as both mixed', () => {
   it('treats results saved before the split as mixed', () => {
     expect(recordMode({})).toBe('mixed')
     expect(recordMode({ mode: 'vocabulary' })).toBe('vocabulary')
+  })
+})
+
+describe('a long list in groups of 100', () => {
+  it('splits 450 words into 1–100 … 401–450', () => {
+    expect(bigTestGroups(450).map(bigTestGroupLabel)).toEqual(['1–100', '101–200', '201–300', '301–400', '401–450'])
+  })
+
+  it('has no groups for 100 words or fewer, and a short last group otherwise', () => {
+    expect(bigTestGroups(100)).toEqual([])
+    expect(bigTestGroups(30)).toEqual([])
+    expect(bigTestGroups(101)).toEqual([{ from: 1, to: 100 }, { from: 101, to: 101 }])
+  })
+
+  it('saves which group a result was for, so each group keeps its own best', () => {
+    const key = bigTestGroupKey('school', { from: 101, to: 200 })
+    saveBigTestResult(scoreBigTest([{ wordId: 'a', kind: 'spell', correct: true }]), new Date(), 'spelling', key)
+    expect(getBigTestHistory()[0]).toMatchObject({ mode: 'spelling', group: 'school:101-200' })
   })
 })
