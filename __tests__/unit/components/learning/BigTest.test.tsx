@@ -1,4 +1,5 @@
 import React from 'react'
+import type { Word } from '@/services/wordBank'
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
@@ -27,7 +28,7 @@ import BigTest from '@/components/learning/BigTest'
 import ReviewSchedule from '@/services/progress/ReviewSchedule'
 import { getBigTestHistory } from '@/services/progress/bigTest'
 
-const renderTest = (words = WORDS) =>
+const renderTest = (words: Word[] = WORDS) =>
   render(
     <MemoryRouter>
       <ThemeProvider>
@@ -263,48 +264,55 @@ describe('My Big Test', () => {
     })
   })
 
-  describe('a long list', () => {
-    // 250 made-up words, numbered in list order.
+  describe('harder words on their own', () => {
+    // 250 made-up words: 1–100 One Bee, 101–180 Two Bee, 181–250 Three Bee.
+    const level = (n: number) => (n <= 100 ? 1 : n <= 180 ? 2 : 3) as 1 | 2 | 3
     const LONG = Array.from({ length: 250 }, (_, i) => ({
       id: `g-${i + 1}`,
       word: `quoggle${i + 1}`,
       meaning: `quoggle meaning ${i + 1}`,
       sentence: `Here is quoggle${i + 1} today.`,
-      difficulty: 1 as const,
+      difficulty: level(i + 1),
       category: 'test',
     }))
 
-    it('is offered in groups of 100, as well as all of it and a quick test', () => {
+    it('offers One Bee, Two Bee and Three Bee, as well as all of it and a quick test', () => {
       renderTest(LONG)
       fireEvent.click(screen.getByRole('button', { name: /Spelling test/ }))
-      for (const g of ['Words 1–100', 'Words 101–200', 'Words 201–250']) {
-        expect(screen.getByRole('button', { name: new RegExp(g) })).toBeInTheDocument()
-      }
+      expect(screen.getByRole('button', { name: /One Bee/ })).toHaveTextContent('Easier · 100 words')
+      expect(screen.getByRole('button', { name: /Two Bee/ })).toHaveTextContent('Harder · 80 words')
+      expect(screen.getByRole('button', { name: /Three Bee/ })).toHaveTextContent('Hardest · 70 words')
       expect(screen.getByRole('button', { name: 'All 250' })).toBeInTheDocument()
       for (const n of ['10', '20', '40']) expect(screen.getByRole('button', { name: n })).toBeInTheDocument()
     })
 
-    it('a group asks about exactly the words in it', () => {
+    it('a level asks about only that level’s words', () => {
       renderTest(LONG)
       fireEvent.click(screen.getByRole('button', { name: /Vocabulary test/ }))
-      fireEvent.click(screen.getByRole('button', { name: /Words 201–250/ }))
-      expect(document.querySelector('.wt-count')).toHaveTextContent('Question 1 of 50')
+      fireEvent.click(screen.getByRole('button', { name: /Three Bee/ }))
+      expect(document.querySelector('.wt-count')).toHaveTextContent('Question 1 of 70')
       const n = Number(document.querySelector('.bt-word')!.textContent!.replace('quoggle', ''))
-      expect(n).toBeGreaterThanOrEqual(201)
-      expect(n).toBeLessThanOrEqual(250)
+      expect(level(n)).toBe(3)
     })
 
-    it('shows each group its own best score', () => {
+    it('shows each level its own best score', () => {
       localStorage.setItem(
         'big_test_history',
         JSON.stringify([
-          { correct: 90, total: 100, spell: { correct: 90, total: 100 }, meaning: { correct: 0, total: 0 }, at: '2026-12-01T00:00:00.000Z', mode: 'spelling', group: 'learned:1-100' },
+          { correct: 63, total: 70, spell: { correct: 63, total: 70 }, meaning: { correct: 0, total: 0 }, at: '2026-12-01T00:00:00.000Z', mode: 'spelling', group: 'learned:level-3' },
         ])
       )
       renderTest(LONG)
       fireEvent.click(screen.getByRole('button', { name: /Spelling test/ }))
-      expect(screen.getByRole('button', { name: /Words 1–100/ })).toHaveTextContent('Best 90/100')
-      expect(screen.getByRole('button', { name: /Words 101–200/ })).toHaveTextContent('100 questions')
+      expect(screen.getByRole('button', { name: /Three Bee/ })).toHaveTextContent('Best 63/70')
+      expect(screen.getByRole('button', { name: /One Bee/ })).not.toHaveTextContent('Best')
+    })
+
+    it('has no level buttons when every word is the same level', () => {
+      renderTest(LONG.slice(0, 100))
+      fireEvent.click(screen.getByRole('button', { name: /Spelling test/ }))
+      expect(screen.queryByRole('button', { name: /One Bee/ })).toBeNull()
+      expect(screen.getByRole('button', { name: 'All 100' })).toBeInTheDocument()
     })
   })
 })

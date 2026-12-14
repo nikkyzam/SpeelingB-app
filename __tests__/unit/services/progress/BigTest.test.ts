@@ -3,9 +3,8 @@ import {
   BIG_TEST_EVENT,
   BIG_TEST_KEY,
   bestBigTest,
-  bigTestGroupKey,
-  bigTestGroupLabel,
-  bigTestGroups,
+  bigTestLevelGroups,
+  bigTestLevelKey,
   bigTestMedal,
   buildBigTest,
   getBigTestHistory,
@@ -183,20 +182,28 @@ describe('a spelling test and a vocabulary test, as well as both mixed', () => {
   })
 })
 
-describe('a long list in groups of 100', () => {
-  it('splits 450 words into 1–100 … 401–450', () => {
-    expect(bigTestGroups(450).map(bigTestGroupLabel)).toEqual(['1–100', '101–200', '201–300', '301–400', '401–450'])
+describe('tests by Bee level', () => {
+  const at = (n: number, level: 1 | 2 | 3) => ({ ...word(n), difficulty: level })
+  const MIXED = [...[1, 2, 3, 4, 5].map((n) => at(n, 1)), ...[6, 7, 8, 9].map((n) => at(n, 2)), ...[10, 11, 12, 13, 14, 15].map((n) => at(n, 3))]
+
+  it('splits the words into One Bee, Two Bee and Three Bee, easiest first', () => {
+    const groups = bigTestLevelGroups(MIXED)
+    expect(groups.map((g) => [g.name, g.tag, g.words.length])).toEqual([
+      ['One Bee', 'Easier', 5],
+      ['Two Bee', 'Harder', 4],
+      ['Three Bee', 'Hardest', 6],
+    ])
+    expect(groups[2].words.every((w) => w.difficulty === 3)).toBe(true)
   })
 
-  it('has no groups for 100 words or fewer, and a short last group otherwise', () => {
-    expect(bigTestGroups(100)).toEqual([])
-    expect(bigTestGroups(30)).toEqual([])
-    expect(bigTestGroups(101)).toEqual([{ from: 1, to: 100 }, { from: 101, to: 101 }])
+  it('leaves out a level with too few words, and does not split one level', () => {
+    expect(bigTestLevelGroups([...MIXED.slice(0, 5), at(20, 2), ...MIXED.slice(9)]).map((g) => g.level)).toEqual([1, 3])
+    expect(bigTestLevelGroups(WORDS)).toEqual([])
   })
 
-  it('saves which group a result was for, so each group keeps its own best', () => {
-    const key = bigTestGroupKey('school', { from: 101, to: 200 })
+  it('saves which level a result was for, so each level keeps its own best', () => {
+    const key = bigTestLevelKey('school', 3)
     saveBigTestResult(scoreBigTest([{ wordId: 'a', kind: 'spell', correct: true }]), new Date(), 'spelling', key)
-    expect(getBigTestHistory()[0]).toMatchObject({ mode: 'spelling', group: 'school:101-200' })
+    expect(getBigTestHistory()[0]).toMatchObject({ mode: 'spelling', group: 'school:level-3' })
   })
 })

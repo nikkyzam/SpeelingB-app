@@ -46,7 +46,7 @@ export interface BigTestRecord extends BigTestScore {
   at: string
   /** Which test it was. Results saved before the split have none: they were mixed. */
   mode?: BigTestMode
-  /** Which group of words, from bigTestGroupKey, when the test was one group of a long list. */
+  /** Which level, from bigTestLevelKey, when the test was one Bee level. */
   group?: string
 }
 
@@ -58,35 +58,44 @@ export const BIG_TEST_LENGTHS = [10, 20, 40] as const
 /** Fewer learned words than this and there is nothing worth testing yet. */
 export const BIG_TEST_MIN_WORDS = 4
 
-/** A long list is also offered in groups this size: 1–100, 101–200, … */
-export const BIG_TEST_GROUP_SIZE = 100
+/** The Bee levels, easiest first. Every word carries one (its `difficulty`). */
+export const BIG_TEST_LEVELS = [
+  { level: 1, name: 'One Bee', icon: '🐝', tag: 'Easier' },
+  { level: 2, name: 'Two Bee', icon: '🐝🐝', tag: 'Harder' },
+  { level: 3, name: 'Three Bee', icon: '🐝🐝🐝', tag: 'Hardest' },
+] as const
 
-/** One group of a long list, by position: 1-based, both ends included. */
-export interface BigTestGroup {
-  from: number
-  to: number
+export type BigTestLevel = (typeof BIG_TEST_LEVELS)[number]['level']
+
+/** One level's words, for a test of just that level. */
+export interface BigTestLevelGroup {
+  level: BigTestLevel
+  name: string
+  icon: string
+  /** Easier, Harder, Hardest. */
+  tag: string
+  words: Word[]
 }
 
 /**
- * A long list in groups of 100 (the last one takes what is left: 401–450).
- * None for a list of 100 or fewer: one group would be the whole test.
+ * The words split by Bee level, easiest first, so a child can take the
+ * harder words on their own. A level with too few words to test is left out
+ * (those words are still in "All"), and with only one level there is
+ * nothing to split: the whole test is that level.
  */
-export function bigTestGroups(count: number, size: number = BIG_TEST_GROUP_SIZE): BigTestGroup[] {
-  if (count <= size) return []
-  const groups: BigTestGroup[] = []
-  for (let from = 1; from <= count; from += size) groups.push({ from, to: Math.min(from + size - 1, count) })
-  return groups
+export function bigTestLevelGroups(words: readonly Word[]): BigTestLevelGroup[] {
+  const groups = BIG_TEST_LEVELS.map((l) => ({ ...l, words: words.filter((w) => w.difficulty === l.level) })).filter(
+    (g) => g.words.length >= BIG_TEST_MIN_WORDS
+  )
+  return groups.length > 1 ? groups : []
 }
 
-/** "101–200" */
-export const bigTestGroupLabel = (g: BigTestGroup) => `${g.from}–${g.to}`
-
-/** Saved with a result, so each group keeps its own best. `scope` tells a list from all words learned. */
-export const bigTestGroupKey = (scope: string, g: BigTestGroup) => `${scope}:${g.from}-${g.to}`
+/** Saved with a result, so each level keeps its own best. `scope` tells a list from all words learned. */
+export const bigTestLevelKey = (scope: string, level: BigTestLevel) => `${scope}:level-${level}`
 
 export const BIG_TEST_KEY = 'big_test_history'
 export const BIG_TEST_EVENT = 'bigTestUpdated'
-/** Only the most recent results are kept: enough for every group of every test. */
+/** Only the most recent results are kept: enough for every level of every test. */
 const HISTORY_LIMIT = 60
 
 const shuffle = <T,>(items: readonly T[], rand: () => number): T[] => {
