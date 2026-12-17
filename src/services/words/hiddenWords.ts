@@ -15,6 +15,9 @@ export const HIDDEN_WORDS: ReadonlySet<string> = new Set([
   'elixir', 'ensorcell', 'fang shih', 'golem', 'haunted', 'magician', 'merlin', 'oracle',
   'phantasmagoria', 'phantasmal', 'revenant', 'shaman', 'shazam', 'soothsayer', 'spectral',
   'sprite', 'talisman', 'warlock', 'wiccan', 'zombielike',
+  // From the 2027 champions list (a private list): divination, spirits and spells.
+  'anito', 'apotropaic', 'asura', 'dryad', 'faun', 'fravashi', 'hexenbesen', 'korrigan',
+  'nomancy', 'numerology', 'querent', 'sortileger', 'telepathic', 'theosophy', 'wabeno', 'witch of agnesi', 'zemi',
 ])
 
 export const isHiddenWord = (word: string): boolean => HIDDEN_WORDS.has(word.toLowerCase().trim())

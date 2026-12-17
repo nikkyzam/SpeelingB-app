@@ -70,6 +70,7 @@ const Home: React.FC = () => {
     // here, not find it one screen into a "Big Test" button.
     { icon: '🎓', label: 'Big Spelling Test', sub: 'Spell every word you know', path: '/big-test?type=spelling', tone: 'primary' },
     { icon: '💬', label: 'Big Vocabulary Test', sub: 'What does each word mean?', path: '/big-test?type=vocabulary', tone: 'secondary' },
+    { icon: '📚', label: 'Lydia Hart Books', sub: 'A story full of bee words', path: '/novels', tone: 'accent' },
     {
       icon: '🎮',
       label: 'Play Games',

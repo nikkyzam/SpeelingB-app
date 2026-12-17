@@ -13,8 +13,11 @@
 import { doc, getDoc } from 'firebase/firestore'
 import { db } from '../../config/firebase'
 import { wordBank, type Word } from '../wordBank'
+import { HIDDEN_LIST, isHiddenWord } from '../words/hiddenWords'
 
 export const SCHOOL_2026 = 'school-2026'
+/** The 2026–27 Words of the Champions list (about 4,000 words, three Bee levels). */
+export const CHAMPIONS_2027 = 'champions-2027'
 
 /** Device cache of downloaded lists. Not the child's data: never synced, cleared on sign-out. */
 export const PRIVATE_LISTS_KEY = 'private_word_lists'
@@ -22,7 +25,10 @@ export const PRIVATE_LISTS_KEY = 'private_word_lists'
 export const WORD_LISTS_EVENT = 'wordListsUpdated'
 
 /** The lists the app knows how to offer. */
-export const PRIVATE_LISTS = [{ id: SCHOOL_2026, title: '2026 School Bee', icon: '🏫' }] as const
+export const PRIVATE_LISTS = [
+  { id: SCHOOL_2026, title: '2026 School Bee', icon: '🏫' },
+  { id: CHAMPIONS_2027, title: '2027 Champions', icon: '🏆' },
+] as const
 
 export interface PrivateListEntry {
   /** Its number on the official list; ids are built from it so they never move. */
@@ -40,7 +46,15 @@ export interface PrivateList {
   /** Bumped by the upload script whenever the content changes. */
   version: number
   words: PrivateListEntry[]
+  /**
+   * A long list doesn't fit in one Firestore document (1 MiB), so its words
+   * are split across `wordLists/{id}--1` … `--{chunks}` and `words` here is empty.
+   */
+  chunks?: number
 }
+
+/** The id of one piece of a list stored in several documents. */
+export const listChunkId = (id: string, i: number) => `${id}--${i}`
 
 const firstSentence = (s: string) => (s.match(/^.*?[.!?](\s|$)/)?.[0] ?? s).trim()
 
@@ -61,7 +75,9 @@ export const listToWords = (list: PrivateList): Word[] =>
       phonetic: `/${e.word}/`,
       synonyms: [],
       source: list.id,
-      list: list.id,
+      // The upload leaves out magic and occult words; this keeps any that slip
+      // through out of lessons, like the bundled lists' hidden words.
+      list: isHiddenWord(e.word) ? HIDDEN_LIST : list.id,
     }))
 
 const readCache = (): Record<string, PrivateList> => {
@@ -127,13 +143,20 @@ export const refreshPrivateLists = async (): Promise<void> => {
       const list = snap.data() as PrivateList
       if (!Array.isArray(list.words)) continue
       const had = cache[id]
+      if (list.chunks && !(had && had.version === list.version)) {
+        // Only a new version is worth fetching the pieces for.
+        const pieces = await Promise.all(
+          Array.from({ length: list.chunks }, (_, i) => getDoc(doc(db, 'wordLists', listChunkId(id, i + 1))))
+        )
+        list.words = pieces.flatMap((p) => (p.exists() ? ((p.data() as { words?: PrivateListEntry[] }).words ?? []) : []))
+      }
       // Already cached — but make sure it is in the bank (it may have been
       // cached by a newer upload after this page loaded).
       if (had && had.version === list.version) {
         if (!wordBank.hasList(id)) wordBank.registerWords(listToWords(had))
         continue
       }
-      cache[id] = { ...list, id }
+      cache[id] = { id, title: list.title, version: list.version, words: list.words }
       if (had && wordBank.hasList(id)) changed = true
       else {
         wordBank.registerWords(listToWords(cache[id]))
