@@ -16,13 +16,14 @@ const beeLevel = (w: Word): 1 | 2 | 3 | null =>
 
 /**
  * The highest Bee level open on this list: the lowest level that still has a
- * word to learn. With every word learned, everything is open.
+ * word to learn. With every word learned, everything is open. Levels below
+ * `startLevel` are skipped (a child who starts the list at Two Bee).
  */
-export function openBeeLevel(words: readonly Word[], learnedIds: ReadonlySet<string>): 1 | 2 | 3 {
+export function openBeeLevel(words: readonly Word[], learnedIds: ReadonlySet<string>, startLevel = 1): 1 | 2 | 3 {
   let open: 1 | 2 | 3 = 3
   for (const w of words) {
     const level = beeLevel(w)
-    if (level !== null && level < open && !learnedIds.has(w.id)) open = level
+    if (level !== null && level >= startLevel && level < open && !learnedIds.has(w.id)) open = level
   }
   return open
 }

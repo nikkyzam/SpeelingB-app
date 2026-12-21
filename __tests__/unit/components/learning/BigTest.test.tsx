@@ -310,14 +310,14 @@ describe('My Big Test', () => {
 
     describe('on a study list, levels open in order', () => {
       const ON_LIST = LONG.map((w) => ({ ...w, list: 'pretend' }))
-      const renderOnList = (learned: Word[]) =>
+      const renderOnList = (learned: Word[], startLevel?: number) =>
         render(
           <MemoryRouter>
             <ThemeProvider>
               <AudioProvider>
                 <BigTest
                   words={learned}
-                  lists={[{ id: 'pretend', title: 'Pretend Bee', icon: '🏫', words: ON_LIST }]}
+                  lists={[{ id: 'pretend', title: 'Pretend Bee', icon: '🏫', words: ON_LIST, startLevel }]}
                   initialScope="pretend"
                 />
               </AudioProvider>
@@ -336,6 +336,14 @@ describe('My Big Test', () => {
         // A shut level can't be started.
         fireEvent.click(two)
         expect(document.querySelector('.wt-count')).toBeNull()
+      })
+
+      it('opens Two Bee at once for a child who starts the list at Two Bee', () => {
+        renderOnList([], 2)
+        fireEvent.click(screen.getByRole('button', { name: /Spelling test/ }))
+        expect(screen.getByRole('button', { name: /^One Bee/ })).toBeEnabled()
+        expect(screen.getByRole('button', { name: /^Two Bee/ })).toBeEnabled()
+        expect(screen.getByRole('button', { name: /^Three Bee/ })).toBeDisabled()
       })
 
       it('opens Two Bee once One Bee is learned, and Three Bee once Two Bee is', () => {

@@ -47,6 +47,8 @@ export interface BigTestList {
   icon: string
   /** Every word on the list. Must be referentially stable. */
   words: Word[]
+  /** The Bee level the child starts this list at; easier levels count as open. */
+  startLevel?: number
 }
 
 /** The Big Test's "which words" choice: a list's id, or every word learned. */
@@ -135,7 +137,7 @@ const BigTest: React.FC<BigTestProps> = ({ words: learned, initialMode, lists = 
   const groupKey = (g: BigTestLevelGroup) => bigTestLevelKey(scope, g.level)
   // On a study list the levels open in order, as lessons do: Two Bee once every
   // One Bee word is learned, Three Bee once every Two Bee word is.
-  const openLevel = useMemo(() => (scopeList ? openBeeLevel(scopeList.words, learnedIds) : 3), [scopeList, learnedIds])
+  const openLevel = useMemo(() => (scopeList ? openBeeLevel(scopeList.words, learnedIds, scopeList.startLevel) : 3), [scopeList, learnedIds])
   // Shorter tests for a quick go, and always one on every word learned so far,
   // however many that is: that is what the Big Test is for.
   const lengths = useMemo(() => {

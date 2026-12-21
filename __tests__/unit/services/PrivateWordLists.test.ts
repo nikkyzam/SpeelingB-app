@@ -56,6 +56,13 @@ describe('private word lists', () => {
     expect(wordBank.getLearningList([1], null)).toEqual(wordBank.getWordsForLevels([1]))
   })
 
+  it('skips the easier Bee levels for a child who starts the list later', () => {
+    // test-list-1 is Two Bee, test-list-2 is One Bee.
+    expect(wordBank.getLearningList([1], 'test-list', 2).map((w) => w.id)).toEqual(['test-list-1'])
+    expect(wordBank.getLearningList([1], 'test-list', 1).map((w) => w.id)).toEqual(['test-list-1', 'test-list-2'])
+    expect(wordBank.getLearningList([1], 'test-list', 3)).toEqual([])
+  })
+
   it('keeps a magic word that slipped into a list out of lessons', () => {
     const words = listToWords({ ...list, words: [{ ...list.words[0], word: 'talisman', sentence: 'x talisman' }] })
     expect(words[0].list).toBe(HIDDEN_LIST)

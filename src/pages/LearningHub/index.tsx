@@ -47,6 +47,8 @@ const LearningHub: React.FC = () => {
     return () => window.removeEventListener(WORD_LISTS_EVENT, onLists)
   }, [])
   const listReady = !!wordList && wordBank.hasList(wordList)
+  // Where this child starts the list: Two Bee skips the One Bee words.
+  const [startLevel, setStartLevel] = useState<1 | 2 | 3>(() => learningFlow.getListStartLevel())
   const difficulty: Difficulty = levels.length === 1 ? levels[0] : undefined
   const privateList = listReady ? PRIVATE_LISTS.find((l) => l.id === wordList) : undefined
   const currentListLabel = privateList
@@ -111,9 +113,9 @@ const LearningHub: React.FC = () => {
     // A grown-up can pick one Bee level or a blend of them; getWordsForLevels
     // interleaves a blend so every group mixes, and falls back to everything if
     // the chosen levels turn out to be empty.
-    const base = wordBank.getLearningList(levels, wordList)
+    const base = wordBank.getLearningList(levels, wordList, startLevel)
     return base.length > 0 ? base : wordBank.getAllWords()
-  }, [levels, wordList, listReady, seasonalEvent, preferences.stage])
+  }, [levels, wordList, listReady, seasonalEvent, preferences.stage, startLevel])
 
   const groupsCount = Math.max(1, Math.ceil(filteredWords.length / groupSize))
   const groupAt = (i: number) => filteredWords.slice(i * groupSize, (i + 1) * groupSize)
@@ -208,6 +210,14 @@ const LearningHub: React.FC = () => {
     setWordList(list)
     setSelectedGroup(0)
     learningFlow.setWordList(list)
+    setStartLevel(learningFlow.getListStartLevel(list))
+  }
+
+  const handleStartLevelSelect = (level: 1 | 2 | 3) => {
+    if (!wordList) return
+    setStartLevel(level)
+    setSelectedGroup(0)
+    learningFlow.setListStartLevel(wordList, level)
   }
 
   /**
@@ -301,6 +311,28 @@ const LearningHub: React.FC = () => {
           })}
         </div>
       </div>
+      {listReady && wordList && (
+        <div className="difficulty-selector start-level-selector">
+          <h3>🚩 Start at</h3>
+          <div className="difficulty-buttons">
+            {([1, 2, 3] as const).map((level) => (
+              <Button
+                key={level}
+                onClick={() => handleStartLevelSelect(level)}
+                variant={startLevel === level ? 'primary' : 'secondary'}
+                aria-pressed={startLevel === level}
+              >
+                {'🐝'.repeat(level)} {['One', 'Two', 'Three'][level - 1]} Bee
+              </Button>
+            ))}
+          </div>
+          <p className="list-status-note">
+            {startLevel === 1
+              ? 'From the first word on the list.'
+              : `Skips the easier words and starts with the ${['One', 'Two', 'Three'][startLevel - 1]} Bee words.`}
+          </p>
+        </div>
+      )}
       {(() => {
         const st = getListStatus()
         if (st.state === 'error') return <p className="list-status-note">Couldn&apos;t get the list: {st.message}</p>

@@ -74,6 +74,8 @@ const createMockLearningFlow = (overrides: Partial<LearningFlowController>) => (
   getDifficulty: () => 1,
   getWordLevels: () => [1],
   getWordList: () => null,
+  getListStartLevel: () => 1,
+  setListStartLevel: vi.fn(),
   setWordLevels: vi.fn(),
   getSelectedGroup: () => 0,
   getMissedDays: () => [],
@@ -278,6 +280,22 @@ describe('LearningHub Page - Group Succession', () => {
       expect(screen.getByText(/Group 2 •/)).toBeInTheDocument()
       fireEvent.click(screen.getByRole('button', { name: /Meet your next words/ }))
       expect(flow.setSelectedGroup).toHaveBeenLastCalledWith(0)
+    })
+
+    it('lets a child start the list at Two Bee, skipping the One Bee words', () => {
+      const flow = onList({ getListStartLevel: () => 2 })
+      vi.mocked(wordBank.getLearningList).mockImplementation(((_l: unknown, _list: unknown, start = 1) =>
+        LIST.filter((w) => w.difficulty >= start)) as any)
+      renderWithProviders(<LearningHub />)
+      // Learning starts on the Two Bee words, with nothing shut.
+      expect(wordBank.getLearningList).toHaveBeenCalledWith(expect.anything(), 'pretend', 2)
+      expect(screen.getByText(/Group 1 •/)).toBeInTheDocument()
+      expect(screen.queryByText(/words open once you’ve learned/)).toBeNull()
+      // The choice is under More, with the other word choices.
+      fireEvent.click(screen.getByRole('button', { name: /More/ }))
+      expect(screen.getByRole('button', { name: /Two Bee/, pressed: true })).toBeInTheDocument()
+      fireEvent.click(screen.getByRole('button', { name: /🐝🐝🐝 Three Bee/, pressed: false }))
+      expect(flow.setListStartLevel).toHaveBeenCalledWith('pretend', 3)
     })
 
     it('opens Two Bee once every One Bee word is learned', () => {

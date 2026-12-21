@@ -208,9 +208,15 @@ export class WordBank {
    * The words a child learns from: their chosen private list when it is
    * loaded here, otherwise their Bee levels. A list that isn't available
    * (signed out, not downloaded yet) falls back to the levels.
+   *
+   * `startLevel` skips a list's easier Bee levels, for a child who starts it
+   * at Two Bee or Three Bee.
    */
-  getLearningList(levels: readonly number[], list?: string | null): Word[] {
-    if (list && this.hasList(list)) return this.getWordsForList(list)
+  getLearningList(levels: readonly number[], list?: string | null, startLevel = 1): Word[] {
+    if (list && this.hasList(list)) {
+      const words = this.getWordsForList(list)
+      return startLevel > 1 ? words.filter((w) => !(w.difficulty && w.difficulty < startLevel)) : words
+    }
     const words = this.getWordsForLevels(levels)
     if (getPreferences().stage !== 'early') return words
     const short = Object.keys(EARLY_READER_WORDS).flatMap(text => {

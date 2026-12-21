@@ -124,4 +124,17 @@ describe('the setting survives on a child’s record', () => {
     flow.setWordLevels([1, 2])
     expect(new LearningFlowController().getWordLevels()).toEqual([1, 2])
   })
+
+  it('keeps where a child starts each list, from the first group', () => {
+    flow.setWordList('pretend')
+    expect(flow.getListStartLevel()).toBe(1)
+    flow.setSelectedGroup(7)
+    flow.setListStartLevel('pretend', 2)
+    expect(flow.getListStartLevel()).toBe(2)
+    expect(flow.getListStartLevel('other-list')).toBe(1)
+    expect(flow.getSelectedGroup()).toBe(0)
+    expect(new LearningFlowController().getListStartLevel('pretend')).toBe(2)
+    flow.setListStartLevel('pretend', 1)
+    expect(flow.getListStartLevel()).toBe(1)
+  })
 })

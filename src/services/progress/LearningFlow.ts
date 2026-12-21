@@ -14,7 +14,13 @@ export const weekOf = (d: Date): string =>
  * The word bank lives outside this module, so the app registers a way to ask
  * (App.tsx). Without one — tests, scripts — a goal is simply the goal.
  */
-export type WordsLeftCounter = (levels: (1 | 2 | 3)[], learned: readonly string[], list: string | null) => number
+export type WordsLeftCounter = (
+  levels: (1 | 2 | 3)[],
+  learned: readonly string[],
+  list: string | null,
+  /** On a list, the Bee level the child starts at; easier words are skipped. */
+  startLevel?: 1 | 2 | 3
+) => number
 let countWordsLeft: WordsLeftCounter | null = null
 export const setWordsLeftCounter = (fn: WordsLeftCounter | null): void => {
   countWordsLeft = fn
@@ -23,8 +29,9 @@ export const setWordsLeftCounter = (fn: WordsLeftCounter | null): void => {
 export const wordsLeftFor = (
   levels: (1 | 2 | 3)[],
   learned: readonly string[],
-  list?: string | null
-): number | null => (countWordsLeft ? countWordsLeft(levels, learned, list ?? null) : null)
+  list?: string | null,
+  startLevel: 1 | 2 | 3 = 1
+): number | null => (countWordsLeft ? countWordsLeft(levels, learned, list ?? null, startLevel) : null)
 
 export interface LearningProgress {
   wordsLearnedToday: string[]
@@ -48,6 +55,12 @@ export interface LearningProgress {
   wordLevels?: (1 | 2 | 3)[]
   /** A private word list (e.g. 'school-2026') chosen instead of the Bee levels. */
   wordList?: string
+  /**
+   * The Bee level a child starts at on each list (absent means One Bee). A
+   * child who already knows the One Bee words starts at Two Bee: lessons skip
+   * the easier words and the next level opens from there.
+   */
+  listStartLevels?: Record<string, 1 | 2 | 3>
   /**
    * The saved group for each learning stage. Early-reader mode learns from the
    * starter words, a different list, so each stage keeps its own place.
@@ -213,6 +226,22 @@ export class LearningFlowController {
   /** The private word list this child learns from, or null for the Bee levels. */
   getWordList(): string | null {
     return this.progress.wordList || null
+  }
+
+  /** The Bee level this child starts at on a list: 1 unless a later one was chosen. */
+  getListStartLevel(list: string | null = this.getWordList()): 1 | 2 | 3 {
+    const level = list ? this.progress.listStartLevels?.[list] : undefined
+    return level === 2 || level === 3 ? level : 1
+  }
+
+  /** Start a list at a later Bee level (or back at One Bee). The groups change, so back to the first. */
+  setListStartLevel(list: string, level: 1 | 2 | 3): void {
+    const levels = { ...(this.progress.listStartLevels ?? {}) }
+    if (level === 1) delete levels[list]
+    else levels[list] = level
+    this.progress.listStartLevels = levels
+    this.progress.selectedGroup = 0
+    this.saveProgress()
   }
 
   /** Learn from a private list (null goes back to the Bee levels). Starts at its first group. */
@@ -475,13 +504,13 @@ export class LearningFlowController {
    */
   getLearnGoalToday(): number {
     const goal = this.progress.dailyGoal
-    const left = wordsLeftFor(this.getWordLevels(), this.progress.wordsLearnedTotal, this.getWordList())
+    const left = wordsLeftFor(this.getWordLevels(), this.progress.wordsLearnedTotal, this.getWordList(), this.getListStartLevel())
     return left === null ? goal : Math.min(goal, this.progress.wordsLearnedToday.length + left)
   }
 
   /** Every word in the child's levels has been met. */
   isLevelFinished(): boolean {
-    return wordsLeftFor(this.getWordLevels(), this.progress.wordsLearnedTotal, this.getWordList()) === 0
+    return wordsLeftFor(this.getWordLevels(), this.progress.wordsLearnedTotal, this.getWordList(), this.getListStartLevel()) === 0
   }
 
   getWordsPracticedToday(): string[] {

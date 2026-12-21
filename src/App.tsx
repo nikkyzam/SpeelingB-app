@@ -78,14 +78,14 @@ function ExperiencePreferences() {
 {
   let lastKey = ''
   let lastLeft = 0
-  setWordsLeftCounter((levels, learned, list) => {
+  setWordsLeftCounter((levels, learned, list, startLevel = 1) => {
     // A private list counts only once it is loaded on this device; until then
     // the child is on their levels, so the count must follow that too.
     const onList = !!list && wordBank.hasList(list)
-    const key = `${onList ? list : levels.join(',')}|${getPreferences().stage}|${learned.length}|${learned[learned.length - 1] ?? ''}`
+    const key = `${onList ? `${list}@${startLevel}` : levels.join(',')}|${getPreferences().stage}|${learned.length}|${learned[learned.length - 1] ?? ''}`
     if (key !== lastKey) {
       const known = new Set(learned)
-      lastLeft = wordBank.getLearningList(levels, list).filter((w) => !known.has(w.id)).length
+      lastLeft = wordBank.getLearningList(levels, list, startLevel).filter((w) => !known.has(w.id)).length
       lastKey = key
     }
     return lastLeft

@@ -29,6 +29,12 @@ describe('Bee levels opening in order', () => {
     expect(openBeeLevel(WORDS, allButFirst)).toBe(1)
   })
 
+  it('counts the levels below where a child starts as open', () => {
+    expect(openBeeLevel(WORDS, learned(0), 2)).toBe(2)
+    expect(openBeeLevel(WORDS, new Set(WORDS.slice(6, 10).map((w) => w.id)), 2)).toBe(3)
+    expect(openBeeLevel(WORDS, learned(0), 3)).toBe(3)
+  })
+
   it('shuts a level above the open one', () => {
     expect(isBeeLevelLocked(1, 1)).toBe(false)
     expect(isBeeLevelLocked(2, 1)).toBe(true)

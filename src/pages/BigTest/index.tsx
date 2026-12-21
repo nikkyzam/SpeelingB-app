@@ -41,6 +41,7 @@ const BigTestPage: React.FC = () => {
         title: l.title,
         icon: l.icon,
         words: wordBank.getWordsForList(l.id).filter((w) => w.list !== HIDDEN_LIST && !!w.word),
+        startLevel: learningFlow.getListStartLevel(l.id),
       })),
     []
   )
