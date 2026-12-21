@@ -11,6 +11,8 @@ interface QuestMapProps {
   learnedIds: string[]
   spelledIds: string[]
   onSelect: (groupIndex: number) => void
+  /** A group shut for another reason (a Bee level not open yet). */
+  isLocked?: (groupIndex: number) => boolean
 }
 
 interface Node {
@@ -39,7 +41,7 @@ const VIEW_W = 300
  * world mascot standing on today's stop. Finishing a group visibly moves the
  * mascot along the trail — progress you can point at.
  */
-const QuestMap: React.FC<QuestMapProps> = ({ words, groupSize, current, learnedIds, spelledIds, onSelect }) => {
+const QuestMap: React.FC<QuestMapProps> = ({ words, groupSize, current, learnedIds, spelledIds, onSelect, isLocked }) => {
   const { world } = useTheme()
 
   const nodes = useMemo<Node[]>(() => {
@@ -78,6 +80,7 @@ const QuestMap: React.FC<QuestMapProps> = ({ words, groupSize, current, learnedI
 
       let state: Node['state']
       if (done) state = 'done'
+      else if (isLocked?.(i)) state = 'locked'
       else if (i === current) state = 'current'
       else if (frontierOpen) state = 'open'
       else state = 'locked'
@@ -101,7 +104,7 @@ const QuestMap: React.FC<QuestMapProps> = ({ words, groupSize, current, learnedI
       })
     }
     return list
-  }, [words, groupSize, current, learnedIds, spelledIds])
+  }, [words, groupSize, current, learnedIds, spelledIds, isLocked])
 
   const rows = Math.max(1, Math.ceil(nodes.length / COLS.length))
   const viewH = rows * ROW_H + 40

@@ -37,6 +37,7 @@ import Burst from '../../games/shared/Burst'
 import WordTrail, { TrailCount } from '../WordTrail'
 import { spellOutPause } from '../spellOutPause'
 import '../TestAll/TestAll.css'
+import { beeLockNote, isBeeLevelLocked, openBeeLevel } from '../../../services/progress/beeLevelLock'
 import './BigTest.css'
 
 /** A word list the Big Test can cover whole, such as the 2026 School Bee list. */
@@ -132,6 +133,9 @@ const BigTest: React.FC<BigTestProps> = ({ words: learned, initialMode, lists = 
   // One Bee, Two Bee and Three Bee on their own, so the harder words can be tested apart.
   const groups = useMemo(() => bigTestLevelGroups(mode ? wordsForMode(words, mode) : words), [words, mode])
   const groupKey = (g: BigTestLevelGroup) => bigTestLevelKey(scope, g.level)
+  // On a study list the levels open in order, as lessons do: Two Bee once every
+  // One Bee word is learned, Three Bee once every Two Bee word is.
+  const openLevel = useMemo(() => (scopeList ? openBeeLevel(scopeList.words, learnedIds) : 3), [scopeList, learnedIds])
   // Shorter tests for a quick go, and always one on every word learned so far,
   // however many that is: that is what the Big Test is for.
   const lengths = useMemo(() => {
@@ -351,17 +355,21 @@ const BigTest: React.FC<BigTestProps> = ({ words: learned, initialMode, lists = 
             <div className="bt-groups">
               {groups.map((g) => {
                 const top = bestBigTest(modeHistory.filter((r) => r.group === groupKey(g)))
+                const shut = isBeeLevelLocked(g.level, openLevel)
                 return (
                   <button
                     key={g.level}
                     type="button"
-                    className={`bt-group bt-level-${g.level} ${top ? 'is-done' : ''}`}
+                    className={`bt-group bt-level-${g.level} ${top ? 'is-done' : ''} ${shut ? 'is-locked' : ''}`}
                     onClick={() => start(g.words.length, g)}
+                    disabled={shut}
                   >
-                    <span className="bt-group-icon" aria-hidden>{g.icon}</span>
+                    <span className="bt-group-icon" aria-hidden>{shut ? '🔒' : g.icon}</span>
                     <span className="bt-group-label">{g.name}</span>
-                    <span className="bt-group-tag">{g.tag} · {g.words.length} words</span>
-                    {top && (
+                    <span className="bt-group-tag">
+                      {shut ? beeLockNote(g.level) : `${g.tag} · ${g.words.length} words`}
+                    </span>
+                    {!shut && top && (
                       <span className="bt-group-best">
                         Best {top.correct}/{top.total} {bigTestMedal(top)?.emoji ?? ''}
                       </span>

@@ -14,6 +14,7 @@ import WordMastery, {
 import ExplorerLevel from '../../components/progress/ExplorerLevel'
 import { PRIVATE_LISTS, WORD_LISTS_EVENT, getListStatus, refreshPrivateLists } from '../../services/wordLists'
 import QuestMap from '../../components/progress/QuestMap'
+import { beeLockNote, firstOpenGroup, isGroupLocked, openBeeLevel } from '../../services/progress/beeLevelLock'
 import Button from '../../components/common/Button'
 import Celebration, { CelebrationData } from '../../components/common/Celebration'
 import LearnMode from '../../components/learning/LearnMode'
@@ -115,6 +116,18 @@ const LearningHub: React.FC = () => {
   }, [levels, wordList, listReady, seasonalEvent, preferences.stage])
 
   const groupsCount = Math.max(1, Math.ceil(filteredWords.length / groupSize))
+  const groupAt = (i: number) => filteredWords.slice(i * groupSize, (i + 1) * groupSize)
+
+  // On a study list the Bee levels open in order: no Two Bee group until every
+  // One Bee word is learned, no Three Bee until every Two Bee word is.
+  const learnedTotalNow = learningFlow.getWordsLearnedTotal()
+  const learnedSet = useMemo(() => new Set(learnedTotalNow), [learnedTotalNow.length, learnedTotalNow[learnedTotalNow.length - 1]])
+  const beeLock = !seasonalEvent && listReady
+  const openLevel = beeLock ? openBeeLevel(filteredWords, learnedSet) : 3
+  const groupShut = (i: number) => beeLock && isGroupLocked(groupAt(i), openLevel)
+  const levelShut = beeLock && filteredWords.some((w) => (w.difficulty ?? 0) > openLevel)
+  // Said once when a child reaches for a shut group and is taken back.
+  const [lockNote, setLockNote] = useState<string | null>(null)
 
   // A stored group can point past the end (e.g. after finishing the last group,
   // or after switching to a level with fewer words). Clamp it, or the learner
@@ -126,11 +139,16 @@ const LearningHub: React.FC = () => {
     // fires — but that is a temporary detour, not a move. Writing it back would
     // lose the child's place in the main list (group 37 becomes group 1).
     if (seasonalEvent) return
-    if (safeGroup !== selectedGroup) {
-      setSelectedGroup(safeGroup)
-      learningFlow.setSelectedGroup(safeGroup)
+    // A saved place in a level that isn't open yet (picked before the levels
+    // locked, or moved on by a quiz) goes back to the next words to learn.
+    const open = groupShut(safeGroup) ? firstOpenGroup(filteredWords, groupSize, learnedSet, openLevel) : null
+    const target = open ?? safeGroup
+    if (target !== selectedGroup) {
+      setSelectedGroup(target)
+      learningFlow.setSelectedGroup(target)
     }
-  }, [safeGroup, selectedGroup, learningFlow, seasonalEvent])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [safeGroup, selectedGroup, learningFlow, seasonalEvent, openLevel, filteredWords, groupSize])
 
   const groupWords = useMemo(() => {
     const start = safeGroup * groupSize
@@ -199,7 +217,15 @@ const LearningHub: React.FC = () => {
    * event's count) moved a child on group 37 back to group 2.
    */
   const goToGroup = (index: number) => {
-    const target = Math.min(Math.max(index, 0), groupsCount - 1)
+    let target = Math.min(Math.max(index, 0), groupsCount - 1)
+    if (groupShut(target)) {
+      // "Next words" into a shut level means the next words still to learn.
+      const level = Math.min(...groupAt(target).map((w) => w.difficulty ?? 3))
+      setLockNote(`🔒 ${beeLockNote(level)}`)
+      target = firstOpenGroup(filteredWords, groupSize, learnedSet, openLevel) ?? safeGroup
+    } else {
+      setLockNote(null)
+    }
     setSelectedGroup(target)
     if (!seasonalEvent) learningFlow.setSelectedGroup(target)
   }
@@ -290,16 +316,21 @@ const LearningHub: React.FC = () => {
           </div>
           {isGroupsExpanded && (
             <div className="group-buttons">
-              {Array.from({ length: groupsCount }).map((_, i) => (
-                <Button
-                  key={i}
-                  onClick={() => handleGroupSelect(i)}
-                  variant={safeGroup === i ? 'primary' : 'secondary'}
-                  size="small"
-                >
-                  Group {i + 1} ({i * groupSize + 1}-{Math.min((i + 1) * groupSize, filteredWords.length)})
-                </Button>
-              ))}
+              {Array.from({ length: groupsCount }).map((_, i) => {
+                const shut = groupShut(i)
+                return (
+                  <Button
+                    key={i}
+                    onClick={() => handleGroupSelect(i)}
+                    variant={safeGroup === i ? 'primary' : 'secondary'}
+                    size="small"
+                    disabled={shut}
+                    aria-label={shut ? `Group ${i + 1}, locked` : undefined}
+                  >
+                    {shut ? '🔒 ' : ''}Group {i + 1} ({i * groupSize + 1}-{Math.min((i + 1) * groupSize, filteredWords.length)})
+                  </Button>
+                )
+              })}
             </div>
           )}
         </div>
@@ -601,7 +632,14 @@ const LearningHub: React.FC = () => {
           learnedIds={learnedTotal}
           spelledIds={spelledTotal}
           onSelect={handleGroupSelect}
+          isLocked={groupShut}
         />
+
+        {levelShut && (
+          <p className="bee-lock-note" role="status">
+            {lockNote ?? `🔒 ${beeLockNote(openLevel + 1)}`}
+          </p>
+        )}
 
         {/* The end of the word list: nothing new is left to meet, so say so
             rather than asking for words that don't exist. */}

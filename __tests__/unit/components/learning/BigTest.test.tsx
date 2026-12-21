@@ -308,6 +308,62 @@ describe('My Big Test', () => {
       expect(screen.getByRole('button', { name: /One Bee/ })).not.toHaveTextContent('Best')
     })
 
+    describe('on a study list, levels open in order', () => {
+      const ON_LIST = LONG.map((w) => ({ ...w, list: 'pretend' }))
+      const renderOnList = (learned: Word[]) =>
+        render(
+          <MemoryRouter>
+            <ThemeProvider>
+              <AudioProvider>
+                <BigTest
+                  words={learned}
+                  lists={[{ id: 'pretend', title: 'Pretend Bee', icon: '🏫', words: ON_LIST }]}
+                  initialScope="pretend"
+                />
+              </AudioProvider>
+            </ThemeProvider>
+          </MemoryRouter>
+        )
+
+      it('keeps Two Bee and Three Bee shut until every One Bee word is learned', () => {
+        renderOnList(ON_LIST.slice(0, 99))
+        fireEvent.click(screen.getByRole('button', { name: /Spelling test/ }))
+        expect(screen.getByRole('button', { name: /^One Bee/ })).toBeEnabled()
+        const two = screen.getByRole('button', { name: /^Two Bee/ })
+        expect(two).toBeDisabled()
+        expect(two).toHaveTextContent('Two Bee words open once you’ve learned every One Bee word.')
+        expect(screen.getByRole('button', { name: /^Three Bee/ })).toBeDisabled()
+        // A shut level can't be started.
+        fireEvent.click(two)
+        expect(document.querySelector('.wt-count')).toBeNull()
+      })
+
+      it('opens Two Bee once One Bee is learned, and Three Bee once Two Bee is', () => {
+        const { unmount } = renderOnList(ON_LIST.slice(0, 100))
+        fireEvent.click(screen.getByRole('button', { name: /Spelling test/ }))
+        expect(screen.getByRole('button', { name: /^Two Bee/ })).toBeEnabled()
+        expect(screen.getByRole('button', { name: /^Three Bee/ })).toBeDisabled()
+        unmount()
+        renderOnList(ON_LIST.slice(0, 180))
+        fireEvent.click(screen.getByRole('button', { name: /Spelling test/ }))
+        expect(screen.getByRole('button', { name: /^Three Bee/ })).toBeEnabled()
+      })
+
+      it('leaves every level open on all words learned, which only holds learned words', () => {
+        render(
+          <MemoryRouter>
+            <ThemeProvider>
+              <AudioProvider>
+                <BigTest words={LONG} />
+              </AudioProvider>
+            </ThemeProvider>
+          </MemoryRouter>
+        )
+        fireEvent.click(screen.getByRole('button', { name: /Spelling test/ }))
+        expect(screen.getByRole('button', { name: /^Three Bee/ })).toBeEnabled()
+      })
+    })
+
     it('has no level buttons when every word is the same level', () => {
       renderTest(LONG.slice(0, 100))
       fireEvent.click(screen.getByRole('button', { name: /Spelling test/ }))

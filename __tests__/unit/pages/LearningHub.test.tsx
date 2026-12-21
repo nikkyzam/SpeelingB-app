@@ -1,5 +1,5 @@
 import { render, screen, within, fireEvent } from '@testing-library/react'
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import LearningHub from '@/pages/LearningHub'
 import { UserProvider } from '@/contexts/UserContext'
 import { ProgressProvider } from '@/contexts/ProgressContext'
@@ -223,6 +223,70 @@ describe('LearningHub Page - Group Succession', () => {
     } finally {
       vi.mocked(wordBank.getWordsForLevels).mockReturnValue(one as any)
     }
+  })
+
+  describe('on a study list, Bee levels open in order', () => {
+    // Made-up list in groups of two: One Bee, One Bee, then Two Bee, Two Bee.
+    const LIST = [
+      { id: 'q-1', word: 'snorbel', meaning: 'made up', difficulty: 1, list: 'pretend' },
+      { id: 'q-2', word: 'fendle', meaning: 'made up', difficulty: 1, list: 'pretend' },
+      { id: 'q-3', word: 'wuzzock', meaning: 'made up', difficulty: 2, list: 'pretend' },
+      { id: 'q-4', word: 'plimmet', meaning: 'made up', difficulty: 2, list: 'pretend' },
+    ]
+    const onList = (overrides: Partial<LearningFlowController>) => {
+      vi.mocked(wordBank.hasList).mockReturnValue(true)
+      vi.mocked(wordBank.getLearningList).mockReturnValue(LIST as any)
+      // Remembers the saved group, as the real one does.
+      let saved = (overrides.getSelectedGroup as () => number | undefined)?.() ?? 0
+      const flow = createMockLearningFlow({
+        getDailyGoal: () => 2,
+        getWordList: () => 'pretend',
+        ...overrides,
+        getSelectedGroup: () => saved,
+        setSelectedGroup: vi.fn((g: number) => { saved = g }),
+      })
+      vi.mocked(LearningFlowController).mockImplementation(() => flow)
+      return flow
+    }
+    afterEach(() => {
+      vi.mocked(wordBank.hasList).mockReturnValue(false)
+      vi.mocked(wordBank.getLearningList).mockImplementation((levels: any) => wordBank.getWordsForLevels(levels))
+    })
+
+    it('takes a child saved in Two Bee back to the One Bee words still to learn', () => {
+      const flow = onList({ getSelectedGroup: () => 1, getWordsLearnedTotal: () => ['q-1'] })
+      renderWithProviders(<LearningHub />)
+      expect(flow.setSelectedGroup).toHaveBeenCalledWith(0)
+      expect(screen.getByText(/Group 1 •/)).toBeInTheDocument()
+      expect(screen.getByText('🔒 Two Bee words open once you’ve learned every One Bee word.')).toBeInTheDocument()
+    })
+
+    it('sends "next words" back to One Bee words skipped earlier, and says why', () => {
+      const SIX = [
+        { id: 'r-1', word: 'grommick', meaning: 'made up', difficulty: 1, list: 'pretend' },
+        { id: 'r-2', word: 'tamble', meaning: 'made up', difficulty: 1, list: 'pretend' },
+        ...LIST,
+      ]
+      // Groups: [r-1 r-2] One Bee, [q-1 q-2] One Bee, [q-3 q-4] Two Bee. Group 2 is done; group 1 was skipped.
+      const flow = onList({
+        getSelectedGroup: () => 1,
+        getWordsLearnedTotal: () => ['q-1', 'q-2'],
+        getWordsSpelledTotal: () => ['q-1', 'q-2'],
+      })
+      vi.mocked(wordBank.getLearningList).mockReturnValue(SIX as any)
+      renderWithProviders(<LearningHub />)
+      expect(screen.getByText(/Group 2 •/)).toBeInTheDocument()
+      fireEvent.click(screen.getByRole('button', { name: /Meet your next words/ }))
+      expect(flow.setSelectedGroup).toHaveBeenLastCalledWith(0)
+    })
+
+    it('opens Two Bee once every One Bee word is learned', () => {
+      const flow = onList({ getSelectedGroup: () => 1, getWordsLearnedTotal: () => ['q-1', 'q-2'] })
+      renderWithProviders(<LearningHub />)
+      expect(flow.setSelectedGroup).not.toHaveBeenCalled()
+      expect(screen.getByText(/Group 2 •/)).toBeInTheDocument()
+      expect(screen.queryByText(/words open once you’ve learned/)).toBeNull()
+    })
   })
 
   it('greets the child by name, never by an email, and lists no missed days', () => {

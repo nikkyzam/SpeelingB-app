@@ -314,6 +314,14 @@ html[data-calm='true'] .bt-medal { animation: none; }
 }
 .bt-group:hover { transform: translateY(-2px); border-color: var(--primary); }
 .bt-group:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+/* A level that opens once the one before is learned. */
+.bt-group.is-locked,
+.bt-group.is-locked:hover {
+  cursor: not-allowed;
+  opacity: 0.6;
+  transform: none;
+  border-color: var(--border);
+}
 .bt-group.is-done {
   border-color: var(--success);
   background: color-mix(in srgb, var(--success) 10%, var(--card));
