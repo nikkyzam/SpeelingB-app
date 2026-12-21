@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useProgress } from '../contexts/ProgressContext'
 import { wordBank, type Word } from '../services/wordBank'
 import { WORD_LISTS_EVENT } from '../services/wordLists'
-import { NOVELS, NOVEL_PROGRESS_EVENT, chaptersRead, getNovelProgress, totalChapters } from '../services/novels'
+import { NOVELS, NOVEL_PROGRESS_EVENT, chaptersRead, getNovelProgress, seriesBooks, totalChapters } from '../services/novels'
 import {
   BEE_PLAN_EVENT,
   countByDay,
@@ -35,9 +35,9 @@ export interface BeePlanState {
   stats: { daysGone: number; fullDays: number; workedDays: number }
 }
 
-/** The next chapter to read: after the last one opened, else the first not read, book by book. */
-export const nextUnreadChapter = (progress = getNovelProgress()): { bookId: string; n: number } | null => {
-  for (const b of NOVELS) {
+/** The next chapter to read in a series (or any book): the first not read, book by book. */
+export const nextUnreadChapter = (progress = getNovelProgress(), series?: string): { bookId: string; n: number } | null => {
+  for (const b of series ? seriesBooks(series) : NOVELS) {
     const read = new Set(progress[b.id]?.read ?? [])
     for (let n = 1; n <= b.chapters; n++) if (!read.has(n)) return { bookId: b.id, n }
   }
@@ -68,8 +68,8 @@ export function useBeePlan(): BeePlanState | null {
       learned.map((w) => w.id),
       learningFlow.getWordLearnedDates()
     )
-    const novels = chaptersRead()
-    const chaptersTotal = totalChapters()
+    const novels = chaptersRead(getNovelProgress(), plan.series)
+    const chaptersTotal = totalChapters(plan.series)
     const day = planDay(plan, {
       // A list still downloading has nothing left to judge; the learn task waits for it.
       wordsLeft: listReady ? scope.length - learned.length : 0,
@@ -87,7 +87,7 @@ export function useBeePlan(): BeePlanState | null {
       wordsLeft: scope.length - learned.length,
       chaptersDone: novels.total,
       chaptersTotal,
-      nextChapter: nextUnreadChapter(),
+      nextChapter: nextUnreadChapter(getNovelProgress(), plan.series),
       day,
       calendar,
       stats: planStats(calendar, on),

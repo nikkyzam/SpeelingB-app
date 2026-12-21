@@ -4,7 +4,7 @@ import { useProgress } from '../../contexts/ProgressContext'
 import Button from '../../components/common/Button'
 import { wordBank } from '../../services/wordBank'
 import { PRIVATE_LISTS } from '../../services/wordLists'
-import { chaptersRead, totalChapters } from '../../services/novels'
+import { SERIES, chaptersRead, getNovelProgress, seriesInfo, totalChapters } from '../../services/novels'
 import {
   DEFAULT_BEE_DATE,
   HEAVY_WORDS_A_DAY,
@@ -56,7 +56,9 @@ const PlanSetup: React.FC<{ onDone: () => void; onCancel?: () => void }> = ({ on
   )
   const [startLevel, setStartLevel] = useState<1 | 2 | 3>(() => learningFlow.getListStartLevel(list || null))
   const [beeDate, setBeeDate] = useState(existing?.beeDate ?? DEFAULT_BEE_DATE)
-  const [books, setBooks] = useState(existing?.books ?? true)
+  // Which story series to read along: the plan's, else Lydia Hart; '' for none.
+  const [series, setSeries] = useState<string>(existing ? (existing.books ? existing.series : '') : 'lydia-hart')
+  const books = series !== ''
   const on = today()
   const tomorrow = addDays(on, 1)
   const dateOk = /^\d{4}-\d{2}-\d{2}$/.test(beeDate) && beeDate > on
@@ -66,7 +68,7 @@ const PlanSetup: React.FC<{ onDone: () => void; onCancel?: () => void }> = ({ on
     const learned = new Set(learningFlow.getWordsLearnedTotal())
     const scope = wordBank.getLearningList([], list, startLevel)
     const wordsLeft = scope.filter((w) => !learned.has(w.id)).length
-    const chaptersLeft = Math.max(0, totalChapters() - chaptersRead().total)
+    const chaptersLeft = books ? Math.max(0, totalChapters(series) - chaptersRead(getNovelProgress(), series).total) : 0
     const polish = polishDays({ createdOn: on, beeDate })
     const learnDays = Math.max(1, daysBetween(on, beeDate) - polish)
     return {
@@ -78,7 +80,7 @@ const PlanSetup: React.FC<{ onDone: () => void; onCancel?: () => void }> = ({ on
       words: Math.ceil(wordsLeft / learnDays),
       chapters: books ? Math.ceil(chaptersLeft / learnDays) : 0,
     }
-  }, [list, startLevel, beeDate, books, dateOk, learningFlow, on])
+  }, [list, startLevel, beeDate, books, series, dateOk, learningFlow, on])
 
   const pickList = (id: string) => {
     setList(id)
@@ -90,7 +92,7 @@ const PlanSetup: React.FC<{ onDone: () => void; onCancel?: () => void }> = ({ on
     // The plan teaches its own list, from the level it starts at.
     if (learningFlow.getWordList() !== list) learningFlow.setWordList(list)
     if (learningFlow.getListStartLevel(list) !== startLevel) learningFlow.setListStartLevel(list, startLevel)
-    startBeePlan({ beeDate, list, books, wordsLeft: preview.wordsLeft, chaptersLeft: preview.chaptersLeft })
+    startBeePlan({ beeDate, list, books, series: books ? series : undefined, wordsLeft: preview.wordsLeft, chaptersLeft: preview.chaptersLeft })
     onDone()
   }
 
@@ -135,10 +137,19 @@ const PlanSetup: React.FC<{ onDone: () => void; onCancel?: () => void }> = ({ on
         </div>
       </fieldset>
 
-      <label className="bp-check">
-        <input type="checkbox" checked={books} onChange={(e) => setBooks(e.target.checked)} />
-        <span>📚 Read both Lydia Hart books too</span>
-      </label>
+      <fieldset className="bp-field">
+        <legend>📚 Read along with</legend>
+        <div className="bp-choices">
+          {SERIES.map((sr) => (
+            <button key={sr.id} type="button" className="bp-choice" aria-pressed={series === sr.id} onClick={() => setSeries(sr.id)}>
+              {sr.icon} {sr.title}
+            </button>
+          ))}
+          <button type="button" className="bp-choice" aria-pressed={series === ''} onClick={() => setSeries('')}>
+            No books
+          </button>
+        </div>
+      </fieldset>
 
       {preview && (
         <div className="bp-preview" aria-live="polite">
@@ -176,9 +187,9 @@ const PlanSetup: React.FC<{ onDone: () => void; onCancel?: () => void }> = ({ on
 
 // ----- the plan, day by day -----
 
-const TASK_TEXT: Record<PlanTask['id'], { icon: string; label: (t: PlanTask) => string; go: string }> = {
+const TASK_TEXT: Record<PlanTask['id'], { icon: string; label: (t: PlanTask, series: string) => string; go: string }> = {
   learn: { icon: '📖', label: (t) => `Learn ${plural(t.goal, 'new word')}`, go: 'Learn' },
-  read: { icon: '📚', label: (t) => `Read ${plural(t.goal, 'chapter')} of Lydia Hart`, go: 'Read' },
+  read: { icon: '📚', label: (t, series) => `Read ${plural(t.goal, 'chapter')} of ${seriesInfo(series)?.title ?? 'your books'}`, go: 'Read' },
   review: { icon: '🔁', label: () => 'Review your words', go: 'Review' },
   rehearse: { icon: '🎤', label: (t) => (t.goal > 1 ? `Rehearse on the bee stage ${t.goal} times` : 'Rehearse on the bee stage'), go: 'Rehearse' },
 }
@@ -278,7 +289,7 @@ const PlanDashboard: React.FC<{ state: BeePlanState; onEdit: () => void }> = ({ 
                 <li key={t.id} className={`bp-task ${met ? 'is-done' : ''}`}>
                   <span className="bp-task-icon" aria-hidden>{met ? '✅' : text.icon}</span>
                   <span className="bp-task-text">
-                    {text.label(t)}
+                    {text.label(t, plan.series)}
                     {t.goal > 1 && (
                       <span className="bp-bar" aria-hidden>
                         <span style={{ width: `${Math.min(100, (t.done / t.goal) * 100)}%` }} />

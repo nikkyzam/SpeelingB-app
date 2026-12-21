@@ -1,249 +1,192 @@
-import React, { useEffect, useMemo, useState } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
+import React, { useEffect, useState } from 'react'
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useUser } from '../../contexts/UserContext'
-import { useAudio } from '../../contexts/AudioContext'
 import Button from '../../components/common/Button'
-import type { Word } from '../../services/wordBank'
-import { WORD_LISTS_EVENT } from '../../services/wordLists'
 import {
-  NOVELS,
-  NOVEL_PROGRESS_EVENT,
-  findNovelWord,
+  SERIES,
+  chaptersRead,
   getNovelProgress,
-  loadChapter,
   loadNovel,
-  markChapterRead,
   novelInfo,
-  parseChapterText,
-  setLastChapter,
-  type NovelChapter,
+  readerBadge,
+  seriesBooks,
+  seriesInfo,
+  type NovelInfo,
   type NovelMeta,
+  type SeriesId,
 } from '../../services/novels'
+import BookCover from './BookCover'
+import BookReader from './BookReader'
+import { useProgress, type Load } from './shared'
 import './Novels.css'
 
-type Load<T> = { state: 'loading' } | { state: 'ready'; data: T } | { state: 'missing' } | { state: 'error' }
+/** The series a child last opened, so the shelf comes back to it. Kept for the visit only. */
+let lastSeries: SeriesId | null = null
 
-const useProgress = () => {
-  const [progress, setProgress] = useState(getNovelProgress)
-  useEffect(() => {
-    const update = () => setProgress(getNovelProgress())
-    window.addEventListener(NOVEL_PROGRESS_EVENT, update)
-    return () => window.removeEventListener(NOVEL_PROGRESS_EVENT, update)
-  }, [])
-  return progress
+/** The series to show first: the one asked for, the last opened, else the one with the most reading. */
+const firstSeries = (asked: string | null, progress: ReturnType<typeof getNovelProgress>): SeriesId => {
+  if (asked && seriesInfo(asked)) return asked as SeriesId
+  if (lastSeries) return lastSeries
+  let best: SeriesId = SERIES[0].id
+  let most = 0
+  for (const sr of SERIES) {
+    const n = seriesBooks(sr.id).reduce((sum, b) => sum + (progress[b.id]?.read.length ?? 0) + (progress[b.id]?.last ? 1 : 0), 0)
+    if (n > most) [best, most] = [sr.id, n]
+  }
+  return best
 }
 
-/** `/novels`: the bookshelf. Each book lists its chapters; a tick marks the ones read. */
-const Bookshelf: React.FC = () => {
-  const navigate = useNavigate()
-  const progress = useProgress()
-  const [books, setBooks] = useState<Record<string, Load<NovelMeta>>>({})
-
+/** The contents of a set of books, fetched as they're shown. */
+const useBooks = (books: readonly NovelInfo[]) => {
+  const [loaded, setLoaded] = useState<Record<string, Load<NovelMeta>>>({})
+  const ids = books.map((b) => b.id).join(',')
   useEffect(() => {
     let live = true
-    for (const b of NOVELS) {
-      loadNovel(b.id)
-        .then((meta) => live && setBooks((all) => ({ ...all, [b.id]: meta ? { state: 'ready', data: meta } : { state: 'missing' } })))
-        .catch(() => live && setBooks((all) => ({ ...all, [b.id]: { state: 'error' } })))
+    for (const id of ids.split(',').filter(Boolean)) {
+      loadNovel(id)
+        .then((meta) => live && setLoaded((all) => ({ ...all, [id]: meta ? { state: 'ready', data: meta } : { state: 'missing' } })))
+        .catch(() => live && setLoaded((all) => ({ ...all, [id]: { state: 'error' } })))
     }
     return () => {
       live = false
     }
-  }, [])
+  }, [ids])
+  return loaded
+}
+
+/** `/novels`: the bookshelf, one series at a time, books standing on a wooden shelf. */
+const Bookshelf: React.FC = () => {
+  const navigate = useNavigate()
+  const [params, setParams] = useSearchParams()
+  const progress = useProgress()
+  const [series, setSeries] = useState<SeriesId>(() => firstSeries(params.get('series'), getNovelProgress()))
+  const info = seriesInfo(series) ?? SERIES[0]
+  const shelf = seriesBooks(series)
+  const books = useBooks(shelf)
+  const read = chaptersRead(progress).total
+  const { badge, next } = readerBadge(read)
+
+  const pick = (id: SeriesId) => {
+    lastSeries = id
+    setSeries(id)
+    setParams({ series: id }, { replace: true })
+  }
 
   return (
-    <div className="novels-page">
-      <h1>📚 Lydia Hart Books</h1>
-      <p className="nv-lead">
-        Two stories about Lydia, a sixth grader on her way to the National Spelling Bee. Every word from the 2027 champions
-        list is in them — tap a <strong className="nv-sample">bold word</strong> to hear it and see what it means.
-      </p>
-      {NOVELS.map((b) => {
-        const load = books[b.id] ?? { state: 'loading' }
-        const mine = progress[b.id]
-        const read = new Set(mine?.read ?? [])
-        return (
-          <section key={b.id} className="nv-book">
-            <div className="nv-book-head">
-              <span className="nv-book-icon" aria-hidden>{b.icon}</span>
-              <div>
-                <h2>{b.title}</h2>
-                <p className="nv-sub">{b.subtitle}</p>
-              </div>
-            </div>
-            {load.state === 'loading' && <p className="nv-note">Opening the book…</p>}
-            {load.state === 'missing' && <p className="nv-note">This book isn’t on the shelf yet.</p>}
-            {load.state === 'error' && <p className="nv-note">Couldn’t open this book. Check the internet and try again.</p>}
-            {load.state === 'ready' && (
-              <>
-                <div className="nv-progress">
-                  {read.size} of {load.data.chapters.length} chapters read
-                  {mine?.last && (
-                    <Button size="small" onClick={() => navigate(`/novels/${b.id}/${mine.last}`)}>
-                      Keep reading · Chapter {mine.last}
-                    </Button>
-                  )}
-                </div>
-                <ol className="nv-chapters">
-                  {load.data.chapters.map((c) => (
-                    <li key={c.n}>
-                      <button
-                        type="button"
-                        className={`nv-chapter ${read.has(c.n) ? 'is-read' : ''}`}
-                        onClick={() => navigate(`/novels/${b.id}/${c.n}`)}
-                      >
-                        <span className="nv-chapter-n">{read.has(c.n) ? '✓' : c.n}</span>
-                        <span className="nv-chapter-title">{c.title}</span>
-                        <span className="nv-chapter-words">{c.words} words</span>
-                      </button>
-                    </li>
-                  ))}
-                </ol>
-              </>
-            )}
-          </section>
-        )
-      })}
+    <div className={`novels-page nv-library ${info.young ? 'is-young' : ''}`}>
+      <h1>📚 Story Books</h1>
+      <div className="nv-badge-row" aria-label="Your reading badge">
+        {badge ? (
+          <span className="nv-badge">
+            <span aria-hidden>{badge.icon}</span> {badge.name}
+          </span>
+        ) : (
+          <span className="nv-badge is-none">Read a chapter to earn your first badge</span>
+        )}
+        <span className="nv-badge-count">
+          {read} {read === 1 ? 'chapter' : 'chapters'} read
+          {next ? ` · ${next.at - read} more for ${next.icon} ${next.name}` : ''}
+        </span>
+      </div>
+      <div className="nv-series" role="group" aria-label="Choose a series">
+        {SERIES.map((sr) => (
+          <button key={sr.id} type="button" className="nv-series-tab" aria-pressed={sr.id === series} onClick={() => pick(sr.id)}>
+            <span aria-hidden>{sr.icon}</span> {sr.title}
+          </button>
+        ))}
+      </div>
+      <p className="nv-lead">{info.blurb}</p>
+
+      <div className="nv-shelf">
+        {shelf.map((b) => {
+          const load = books[b.id] ?? { state: 'loading' }
+          const mine = progress[b.id]
+          const total = load.state === 'ready' ? load.data.chapters.length : b.chapters
+          const done = mine?.read.length ?? 0
+          return (
+            <button key={b.id} type="button" className="nv-shelf-book" onClick={() => navigate(`/novels/${b.id}`)}>
+              <BookCover book={b} cover={load.state === 'ready' ? load.data.cover : undefined} />
+              <span className="nv-shelf-title">{b.title}</span>
+              <span className="nv-shelf-meta">
+                {load.state === 'missing'
+                  ? 'Coming soon'
+                  : load.state === 'error'
+                    ? 'Couldn’t open'
+                    : done >= total && done > 0
+                      ? '🎉 Finished!'
+                      : done
+                        ? `${done} of ${total} chapters`
+                        : `${total} chapters`}
+              </span>
+              {done > 0 && (
+                <span className="nv-shelf-bar" aria-hidden>
+                  <span style={{ width: `${Math.min(100, (done / total) * 100)}%` }} />
+                </span>
+              )}
+            </button>
+          )
+        })}
+      </div>
     </div>
   )
 }
 
-/** `/novels/:bookId/:chapter`: one chapter. Bold words open a card with the word's meaning. */
-const ChapterReader: React.FC<{ bookId: string; n: number }> = ({ bookId, n }) => {
+/** `/novels/:bookId`: the book's cover and its contents. */
+const BookContents: React.FC<{ book: NovelInfo }> = ({ book }) => {
   const navigate = useNavigate()
-  const { speak } = useAudio()
-  const book = novelInfo(bookId)
-  const [meta, setMeta] = useState<NovelMeta | null>(null)
-  const [chapter, setChapter] = useState<Load<NovelChapter>>({ state: 'loading' })
-  const [picked, setPicked] = useState<{ text: string; word?: Word } | null>(null)
-  const [big, setBig] = useState(false)
-  // The list may still be downloading when a chapter opens; look words up again when it lands.
-  const [, setListTick] = useState(0)
-
-  useEffect(() => {
-    const bump = () => setListTick((t) => t + 1)
-    window.addEventListener(WORD_LISTS_EVENT, bump)
-    return () => window.removeEventListener(WORD_LISTS_EVENT, bump)
-  }, [])
-
-  useEffect(() => {
-    let live = true
-    setChapter({ state: 'loading' })
-    setPicked(null)
-    document.scrollingElement?.scrollTo?.(0, 0)
-    loadNovel(bookId).then((m) => live && setMeta(m)).catch(() => undefined)
-    loadChapter(bookId, n)
-      .then((c) => {
-        if (!live) return
-        setChapter(c ? { state: 'ready', data: c } : { state: 'missing' })
-        if (c) setLastChapter(bookId, n)
-      })
-      .catch(() => live && setChapter({ state: 'error' }))
-    return () => {
-      live = false
-    }
-  }, [bookId, n])
-
-  const paragraphs = useMemo(() => (chapter.state === 'ready' ? parseChapterText(chapter.data.text) : []), [chapter])
-  const count = meta?.chapters.length ?? 0
-  const go = (to: number) => navigate(`/novels/${bookId}/${to}`)
-
-  const tap = (text: string) => {
-    const word = findNovelWord(text, book?.list)
-    setPicked({ text, word })
-    speak(word?.word ?? text)
-  }
-
-  const finish = () => {
-    markChapterRead(bookId, n)
-    if (n < count) go(n + 1)
-    else navigate('/novels')
-  }
-
-  if (!book) {
-    return (
-      <div className="novels-page">
-        <p className="nv-note">We couldn’t find that book.</p>
-        <Button onClick={() => navigate('/novels')}>📚 All books</Button>
-      </div>
-    )
-  }
+  const progress = useProgress()
+  const books = useBooks([book])
+  const load = books[book.id] ?? { state: 'loading' }
+  const mine = progress[book.id]
+  const read = new Set(mine?.read ?? [])
+  const resume = mine?.place?.n ?? mine?.last
 
   return (
-    <div className={`novels-page nv-reader ${big ? 'is-big' : ''}`}>
-      <div className="nv-topbar">
-        <button type="button" className="nv-back" onClick={() => navigate('/novels')}>
-          ← Books
-        </button>
-        <span className="nv-where">
-          {book.icon} Chapter {n}
-          {count ? ` of ${count}` : ''}
-        </span>
-        <button type="button" className="nv-size" aria-pressed={big} onClick={() => setBig((b) => !b)}>
-          {big ? 'A−' : 'A+'}
-        </button>
-      </div>
-
-      {chapter.state === 'loading' && <p className="nv-note">Turning the page…</p>}
-      {chapter.state === 'missing' && <p className="nv-note">This chapter isn’t here yet.</p>}
-      {chapter.state === 'error' && <p className="nv-note">Couldn’t open this chapter. Check the internet and try again.</p>}
-      {chapter.state === 'ready' && (
-        <article className="nv-text">
-          <h1>{chapter.data.title}</h1>
-          {paragraphs.map((pieces, i) => (
-            <p key={i}>
-              {pieces.map((piece, j) =>
-                piece.word ? (
-                  <button key={j} type="button" className="nv-word" onClick={() => tap(piece.text)}>
-                    {piece.text}
-                  </button>
-                ) : (
-                  <React.Fragment key={j}>{piece.text}</React.Fragment>
-                )
-              )}
-            </p>
-          ))}
-          <div className="nv-end">
-            {n > 1 && (
-              <Button variant="secondary" onClick={() => go(n - 1)}>
-                ← Chapter {n - 1}
+    <div className={`novels-page nv-contents ${seriesInfo(book.series)?.young ? 'is-young' : ''}`}>
+      <button type="button" className="nv-back" onClick={() => navigate(`/novels?series=${book.series}`)}>
+        ← Bookshelf
+      </button>
+      <div className="nv-contents-head">
+        <BookCover book={book} cover={load.state === 'ready' ? load.data.cover : undefined} large />
+        <div>
+          <h1>{book.title}</h1>
+          <p className="nv-sub">
+            {seriesInfo(book.series)?.title} · {book.subtitle}
+          </p>
+          {load.state === 'ready' && (
+            <>
+              <p className="nv-progress">
+                {read.size} of {load.data.chapters.length} chapters read
+              </p>
+              <Button onClick={() => navigate(`/novels/${book.id}/${resume ?? 1}`)} icon="📖">
+                {resume ? `Keep reading · Chapter ${resume}` : 'Start reading'}
               </Button>
-            )}
-            <Button onClick={finish}>{n < count ? `Next: Chapter ${n + 1} →` : '🎉 The end — back to the books'}</Button>
-          </div>
-          <div className="nv-challenge">
-            <p>Ready for a quick game on this chapter’s bold words?</p>
-            <Button
-              variant="secondary"
-              icon="🔎"
-              onClick={() => {
-                markChapterRead(bookId, n)
-                navigate(`/novels/${bookId}/${n}/challenge`)
-              }}
-            >
-              Chapter Challenge
-            </Button>
-          </div>
-        </article>
-      )}
-
-      {picked && (
-        <div className="nv-card" role="dialog" aria-label={`The word ${picked.word?.word ?? picked.text}`}>
-          <button type="button" className="nv-card-close" aria-label="Close" onClick={() => setPicked(null)}>
-            ×
-          </button>
-          <div className="nv-card-word">
-            {picked.word?.word ?? picked.text}
-            <button type="button" className="nv-card-say" aria-label="Hear it again" onClick={() => speak(picked.word?.word ?? picked.text)}>
-              🔊
-            </button>
-          </div>
-          {picked.word ? (
-            <p className="nv-card-meaning">{picked.word.meaning}</p>
-          ) : (
-            <p className="nv-card-meaning">This word’s meaning comes with the 2027 Champions list — it loads after you sign in.</p>
+            </>
           )}
         </div>
+      </div>
+      {load.state === 'loading' && <p className="nv-note">Opening the book…</p>}
+      {load.state === 'missing' && <p className="nv-note">This book isn’t on the shelf yet.</p>}
+      {load.state === 'error' && <p className="nv-note">Couldn’t open this book. Check the internet and try again.</p>}
+      {load.state === 'ready' && (
+        <section className="nv-toc" aria-label="Contents">
+          <h2>Contents</h2>
+          <ol className="nv-chapters">
+            {load.data.chapters.map((c) => (
+              <li key={c.n}>
+                <button
+                  type="button"
+                  className={`nv-chapter ${read.has(c.n) ? 'is-read' : ''}`}
+                  onClick={() => navigate(`/novels/${book.id}/${c.n}`)}
+                >
+                  <span className="nv-chapter-n">{read.has(c.n) ? '✓' : c.n}</span>
+                  <span className="nv-chapter-title">{c.title.replace(/^Chapter \d+:\s*/, '')}</span>
+                  <span className="nv-chapter-words">{c.words} bee words</span>
+                </button>
+              </li>
+            ))}
+          </ol>
+        </section>
       )}
     </div>
   )
@@ -257,14 +200,24 @@ const NovelsPage: React.FC = () => {
   if (!user || user.isGuest) {
     return (
       <div className="novels-page">
-        <h1>📚 Lydia Hart Books</h1>
-        <p className="nv-note">Sign in to read the Lydia Hart books.</p>
+        <h1>📚 Story Books</h1>
+        <p className="nv-note">Sign in to read the story books.</p>
         <Button onClick={() => navigate('/')}>Go home</Button>
       </div>
     )
   }
+  const book = bookId ? novelInfo(bookId) : undefined
+  if (bookId && !book) {
+    return (
+      <div className="novels-page">
+        <p className="nv-note">We couldn’t find that book.</p>
+        <Button onClick={() => navigate('/novels')}>📚 All books</Button>
+      </div>
+    )
+  }
   const n = Number(chapter)
-  if (bookId && Number.isInteger(n) && n > 0) return <ChapterReader bookId={bookId} n={n} />
+  if (book && chapter !== undefined && Number.isInteger(n) && n > 0) return <BookReader key={`${book.id}-${n}`} book={book} n={n} />
+  if (book) return <BookContents book={book} />
   return <Bookshelf />
 }
 

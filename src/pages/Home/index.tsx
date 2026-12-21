@@ -72,7 +72,7 @@ const Home: React.FC = () => {
     { icon: '🎓', label: 'Big Spelling Test', sub: 'Spell every word you know', path: '/big-test?type=spelling', tone: 'primary' },
     { icon: '💬', label: 'Big Vocabulary Test', sub: 'What does each word mean?', path: '/big-test?type=vocabulary', tone: 'secondary' },
     { icon: '🗓️', label: 'My Bee Plan', sub: 'Get ready for a real bee', path: '/bee-plan', tone: 'accent' },
-    { icon: '📚', label: 'Lydia Hart Books', sub: 'A story full of bee words', path: '/novels', tone: 'accent' },
+    { icon: '📚', label: 'Story Books', sub: 'Lydia, Micah and Penny', path: '/novels', tone: 'accent' },
     {
       icon: '🎮',
       label: 'Play Games',

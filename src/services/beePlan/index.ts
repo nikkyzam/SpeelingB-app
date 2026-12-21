@@ -1,6 +1,6 @@
 /**
  * A child's plan for a real spelling bee on a set date: learn every word on
- * their study list, read the Lydia Hart books, review, and rehearse on stage,
+ * their study list, read a series of story books, review, and rehearse on stage,
  * a little every day, with the last few days kept for polishing.
  *
  * The plan is kept honest without the child having to tick anything:
@@ -37,6 +37,8 @@ export interface BeePlan {
   beeDate: Day
   list: string
   books: boolean
+  /** The story series read along (see services/novels SERIES). */
+  series: string
   createdOn: Day
   /** Words and chapters left when the plan was made: the even pace is measured from these. */
   startWordsLeft: number
@@ -81,6 +83,8 @@ export function getBeePlan(): BeePlan | null {
       beeDate: saved.beeDate,
       list: saved.list,
       books: saved.books !== false,
+      // Plans made before there was a choice read the Lydia Hart books.
+      series: typeof saved.series === 'string' && saved.series ? saved.series : 'lydia-hart',
       createdOn: saved.createdOn,
       startWordsLeft: Math.max(0, Number(saved.startWordsLeft) || 0),
       startChaptersLeft: Math.max(0, Number(saved.startChaptersLeft) || 0),
@@ -106,6 +110,7 @@ export interface NewPlan {
   beeDate: Day
   list: string
   books: boolean
+  series?: string
   wordsLeft: number
   chaptersLeft: number
 }
@@ -117,6 +122,7 @@ export function startBeePlan(p: NewPlan, on: Day = today()): BeePlan {
     beeDate: p.beeDate,
     list: p.list,
     books: p.books,
+    series: p.series ?? 'lydia-hart',
     createdOn: on,
     startWordsLeft: p.wordsLeft,
     startChaptersLeft: p.books ? p.chaptersLeft : 0,

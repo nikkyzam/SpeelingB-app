@@ -95,6 +95,22 @@ describe('making a bee plan', () => {
   })
 })
 
+describe('reading along', () => {
+  it('can read the Penny Plum picture books instead, or no books at all', () => {
+    renderAt('/bee-plan')
+    fireEvent.click(screen.getByRole('button', { name: /Penny Plum/ }))
+    fireEvent.click(screen.getByRole('button', { name: /Start my plan/ }))
+    expect(getBeePlan()).toMatchObject({ books: true, series: 'penny-plum', startChaptersLeft: 40 })
+    expect(screen.getByText('Read 2 chapters of Penny Plum')).toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('button', { name: /Change my plan/ }))
+    fireEvent.click(screen.getByRole('button', { name: 'No books' }))
+    fireEvent.click(screen.getByRole('button', { name: /Save my plan/ }))
+    expect(getBeePlan()).toMatchObject({ books: false, startChaptersLeft: 0 })
+    expect(screen.queryByText(/Read \d+ chapter/)).toBeNull()
+  })
+})
+
 describe('following the plan', () => {
   const planned = () => {
     flow.list = CHAMPIONS_2027

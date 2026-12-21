@@ -1,38 +1,186 @@
-/* The Lydia Hart books: bookshelf and chapter reader */
+/* The story books: a wooden bookshelf, a book's contents, and a reader whose pages turn. */
 .novels-page {
-  max-width: 760px;
+  --paper: #fdf8ec;
+  --paper-edge: #efe4c8;
+  --ink: #2d2418;
+  --ink-soft: #7a6a52;
+  --book-serif: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', 'Times New Roman', serif;
+  max-width: 1180px;
   margin: 0 auto;
   padding: 16px 16px 120px;
   color: var(--text);
   font-family: var(--font-primary);
 }
 .novels-page h1 { text-align: center; margin: 8px 0 6px; }
-.nv-lead { text-align: center; color: var(--text-soft); margin: 0 auto 18px; max-width: 560px; line-height: 1.5; }
-.nv-sample { color: var(--primary-2); }
+.nv-lead { text-align: center; color: var(--text-soft); margin: 0 auto 18px; max-width: 600px; line-height: 1.5; }
 .nv-note { text-align: center; color: var(--text-soft); font-weight: 700; margin: 18px 0; }
+.nv-sub { margin: 2px 0 0; color: var(--text-soft); font-weight: 700; font-size: 0.95rem; }
+.nv-progress { font-weight: 800; margin: 10px 0; }
 
-/* bookshelf */
-.nv-book {
+.nv-back,
+.nv-tool {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 6px 12px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-round);
   background: var(--card);
-  border: 3px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 16px;
-  margin-bottom: 18px;
-}
-.nv-book-head { display: flex; align-items: center; gap: 12px; }
-.nv-book-head h2 { margin: 0; font-size: 1.25rem; }
-.nv-book-icon { font-size: 2.2rem; }
-.nv-sub { margin: 2px 0 0; color: var(--text-soft); font-weight: 700; font-size: 0.9rem; }
-.nv-progress {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin: 12px 0 8px;
+  color: var(--text);
+  font-family: inherit;
   font-weight: 800;
+  cursor: pointer;
 }
-.nv-chapters { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.nv-tool[aria-pressed='true'] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+
+/* ---------- reading badge ---------- */
+.nv-badge-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 12px; margin: 0 0 12px; }
+.nv-badge {
+  padding: 6px 14px;
+  border-radius: var(--radius-round);
+  background: linear-gradient(180deg, #ffe08a, #ffc23d);
+  color: #4a3200;
+  font-weight: 900;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.12);
+}
+.nv-badge.is-none { background: var(--card-soft); color: var(--text-soft); box-shadow: none; }
+.nv-badge-count { color: var(--text-soft); font-weight: 800; font-size: 0.9rem; }
+
+/* ---------- series tabs ---------- */
+.nv-series { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 4px 0 12px; }
+.nv-series-tab {
+  font: inherit;
+  font-weight: 800;
+  padding: 8px 14px;
+  min-height: 44px;
+  border-radius: var(--radius-round);
+  border: 2px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  cursor: pointer;
+}
+.nv-series-tab[aria-pressed='true'] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+
+/* ---------- a book standing up ---------- */
+.nv-bookcover {
+  --cloth-a: #f4b740;
+  --cloth-b: #c9781a;
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 3px 10px 10px 3px;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--cloth-a), var(--cloth-b));
+  box-shadow:
+    inset -2px 0 0 rgba(255, 255, 255, 0.25),
+    4px 0 0 -1px var(--paper-edge),
+    6px 1px 0 -2px #e2d5b3,
+    8px 3px 14px rgba(0, 0, 0, 0.28);
+}
+.nv-bookcover.series-micah-reed { --cloth-a: #2f4f86; --cloth-b: #14213d; }
+.nv-bookcover.series-penny-plum { --cloth-a: #f6a6d0; --cloth-b: #9b5de5; }
+.nv-bookcover.is-large { width: min(220px, 42vw); flex: none; }
+.nv-bookcover-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.nv-bookcover-spine {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 9%;
+  z-index: 2;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.35), rgba(255, 255, 255, 0.15) 60%, rgba(0, 0, 0, 0.18));
+}
+.nv-bookcover-shine {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 40%, rgba(255, 255, 255, 0.22) 48%, transparent 58%);
+}
+.nv-bookcover-cloth {
+  position: absolute;
+  inset: 0 0 0 9%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10% 8%;
+  text-align: center;
+  color: #fff;
+  font-family: var(--book-serif);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-left: none;
+  margin: 6% 6% 6% 0;
+  border-radius: 0 6px 6px 0;
+}
+.nv-bookcover-series { font-size: 0.7em; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.9; }
+.nv-bookcover-icon { font-size: 2.2em; }
+.nv-bookcover-title { font-size: 0.95em; font-weight: 700; line-height: 1.2; }
+.nv-bookcover-sub { font-size: 0.7em; opacity: 0.85; }
+.nv-bookcover.is-large .nv-bookcover-cloth { font-size: 1.15rem; }
+
+/* ---------- the wooden shelf ---------- */
+.nv-shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 30px 22px;
+  padding: 22px 22px 26px;
+  border-radius: 16px;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 calc(100% - 18px), transparent 0),
+    linear-gradient(180deg, #8b5a2b, #6e4421);
+  box-shadow: inset 0 0 0 6px #5a3618, inset 0 10px 18px rgba(0, 0, 0, 0.35), 0 8px 18px rgba(0, 0, 0, 0.18);
+}
+.is-young .nv-shelf { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+.nv-shelf-book {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  padding: 0 0 14px;
+  border: none;
+  background: none;
+  font: inherit;
+  color: #fff7e6;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 220ms ease;
+}
+/* the plank each book stands on */
+.nv-shelf-book::after {
+  content: '';
+  position: absolute;
+  left: -14px;
+  right: -14px;
+  bottom: 0;
+  height: 10px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #c48a4a, #8b5a2b);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.35);
+}
+.nv-shelf-book:hover,
+.nv-shelf-book:focus-visible { transform: translateY(-6px) rotate(-1deg); outline: none; }
+.nv-shelf-book:focus-visible .nv-bookcover { outline: 3px solid #ffe08a; outline-offset: 3px; }
+.nv-shelf-title { font-weight: 900; font-size: 0.95rem; line-height: 1.2; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5); }
+.nv-shelf-meta { font-weight: 800; font-size: 0.8rem; opacity: 0.9; }
+.nv-shelf-bar { display: block; height: 6px; margin: 0 10px; border-radius: 3px; background: rgba(0, 0, 0, 0.35); overflow: hidden; }
+.nv-shelf-bar span { display: block; height: 100%; background: linear-gradient(90deg, #ffe08a, #7bd88f); }
+
+/* ---------- a book's contents ---------- */
+.nv-contents { max-width: 820px; }
+.nv-contents-head { display: flex; flex-wrap: wrap; gap: 22px; align-items: center; justify-content: center; margin: 14px 0 22px; }
+.nv-contents-head h1 { text-align: left; font-family: var(--book-serif); }
+.nv-contents-head > div:last-child { flex: 1 1 260px; }
+.nv-toc {
+  padding: 20px;
+  border-radius: 6px 14px 14px 6px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: inset 14px 0 18px -14px rgba(0, 0, 0, 0.25), 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+.nv-toc h2 { margin: 0 0 12px; text-align: center; font-family: var(--book-serif); letter-spacing: 0.15em; text-transform: uppercase; font-size: 1rem; color: var(--ink-soft); }
+.nv-chapters { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .nv-chapter {
   width: 100%;
   display: flex;
@@ -40,72 +188,173 @@
   gap: 10px;
   padding: 10px 12px;
   min-height: 48px;
-  border: 2px solid var(--border);
-  border-radius: 14px;
-  background: var(--card-soft);
-  color: var(--text);
-  font-family: inherit;
-  font-size: 1rem;
+  border: none;
+  border-bottom: 1px dashed var(--paper-edge);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--book-serif);
+  font-size: 1.05rem;
   text-align: left;
   cursor: pointer;
-  transition: transform var(--transition-normal), border-color var(--transition-normal);
+  transition: background 160ms ease;
 }
-.nv-chapter:hover { transform: translateY(-1px); border-color: var(--primary); }
+.nv-chapter:hover { background: rgba(244, 183, 64, 0.16); }
 .nv-chapter:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
-.nv-chapter.is-read { border-color: var(--success); background: color-mix(in srgb, var(--success) 10%, var(--card)); }
 .nv-chapter-n {
   flex: none;
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   display: grid;
   place-items: center;
   background: var(--primary);
   color: #fff;
+  font-family: var(--font-primary);
   font-weight: 900;
   font-size: 0.9rem;
 }
 .nv-chapter.is-read .nv-chapter-n { background: var(--success); }
-.nv-chapter-title { flex: 1; font-weight: 800; }
-.nv-chapter-words { color: var(--text-soft); font-size: 0.8rem; font-weight: 700; white-space: nowrap; }
+.nv-chapter-title { flex: 1; }
+.nv-chapter-words { color: var(--ink-soft); font-family: var(--font-primary); font-size: 0.8rem; font-weight: 700; white-space: nowrap; }
 
-/* reader */
-.nv-topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 8px 4px;
-  background: var(--bg-solid);
-  border-bottom: 2px solid var(--border);
-}
-.nv-back,
-.nv-size {
-  min-height: 44px;
-  min-width: 44px;
+/* ---------- the reader ---------- */
+.nv-reader { max-width: 1180px; padding-top: 8px; }
+.nv-topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 0 8px; }
+.nv-where { font-weight: 900; white-space: nowrap; }
+.nv-back { white-space: nowrap; }
+.nv-tools { display: flex; align-items: center; gap: 6px; }
+.nv-jar {
+  position: relative;
   padding: 6px 12px;
-  border: 2px solid var(--border);
-  border-radius: 999px;
-  background: var(--card);
-  color: var(--text);
-  font-family: inherit;
-  font-weight: 800;
-  cursor: pointer;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--radius-round);
+  background: linear-gradient(180deg, #ffe9a8, #ffd166);
+  color: #5a3d00;
+  font-weight: 900;
+  white-space: nowrap;
 }
-.nv-where { font-weight: 900; }
-.nv-text {
-  background: var(--card);
-  border-radius: var(--radius-lg);
-  padding: 20px 20px 24px;
-  margin-top: 12px;
-  font-family: Georgia, 'Times New Roman', serif;
+.nv-jar-pop {
+  position: absolute;
+  right: 6px;
+  top: -6px;
+  color: #c97a00;
+  font-weight: 900;
+  animation: nv-float 900ms ease-out forwards;
+  pointer-events: none;
+}
+.nv-progressbar { height: 6px; border-radius: 3px; background: var(--card-soft); overflow: hidden; margin: 0 0 12px; }
+.nv-progressbar span { display: block; height: 100%; background: linear-gradient(90deg, var(--primary), var(--primary-2)); transition: width 300ms ease; }
+
+/* the open book */
+.nv-book {
+  position: relative;
+  display: grid;
+  margin: 0 auto;
+  perspective: 2200px;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.nv-book.is-single { max-width: 640px; grid-template-columns: 1fr; }
+.nv-book.is-spread {
+  grid-template-columns: 1fr 1fr;
+  padding: 10px;
+  border-radius: 16px;
+  /* the hard cover behind the pages */
+  background: linear-gradient(135deg, #7a4a24, #4e2d14);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.3);
+}
+.series-micah-reed .nv-book.is-spread { background: linear-gradient(135deg, #2f4f86, #14213d); }
+.series-penny-plum .nv-book.is-spread { background: linear-gradient(135deg, #c77dff, #7b2cbf); }
+.nv-half { position: relative; min-width: 0; display: flex; }
+.nv-gutter {
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 50%;
+  width: 60px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.16) 45%, rgba(0, 0, 0, 0.28) 50%, rgba(0, 0, 0, 0.16) 55%, transparent);
+  z-index: 4;
+}
+
+/* a sheet of paper */
+.nv-paper {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: min(76vh, 720px);
+  padding: 34px 34px 46px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.6), transparent 60%),
+    linear-gradient(180deg, var(--paper), #f8f0dc);
+  color: var(--ink);
+  font-family: var(--book-serif);
   font-size: 1.12rem;
-  line-height: 1.75;
+  line-height: 1.7;
+  overflow-wrap: break-word;
 }
-.nv-reader.is-big .nv-text { font-size: 1.4rem; }
-.nv-text h1 { font-family: var(--font-primary); font-size: 1.5rem; margin: 0 0 14px; }
-.nv-text p { margin: 0 0 1em; }
-.nv-text .nv-word {
+.nv-paper.is-only {
+  border-radius: 4px 14px 14px 4px;
+  box-shadow:
+    inset 16px 0 20px -16px rgba(0, 0, 0, 0.3),
+    3px 3px 0 -1px var(--paper-edge),
+    6px 6px 0 -2px #e6d9b8,
+    10px 12px 24px rgba(0, 0, 0, 0.18);
+}
+.nv-paper.is-left { border-radius: 8px 0 0 8px; box-shadow: inset -18px 0 22px -18px rgba(0, 0, 0, 0.3); }
+.nv-paper.is-right { border-radius: 0 8px 8px 0; box-shadow: inset 18px 0 22px -18px rgba(0, 0, 0, 0.3); }
+.nv-paper.is-blank { background: linear-gradient(180deg, var(--paper), #f3e8cc); }
+.nv-reader.is-big .nv-paper { font-size: 1.42rem; line-height: 1.75; }
+.nv-reader.is-young .nv-paper { line-height: 1.85; }
+
+.nv-running {
+  margin: -14px 0 14px;
+  text-align: center;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nv-folio { position: absolute; bottom: 16px; left: 0; right: 0; text-align: center; font-size: 0.9rem; color: var(--ink-soft); }
+
+.nv-chapter-head { text-align: center; margin-bottom: 14px; }
+.nv-chapter-label { display: block; font-size: 0.8rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--ink-soft); }
+.nv-chapter-head h1 { margin: 4px 0 10px; font-family: var(--book-serif); font-size: 1.7em; line-height: 1.2; color: var(--ink); }
+.nv-flourish { display: block; font-size: 1.8rem; color: #b08a3e; }
+.nv-picture {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  margin: 6px 0 4px;
+  border-radius: 6px;
+  border: 6px solid #fff;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+  background: #fff;
+}
+
+.nv-text p { margin: 0; text-indent: 1.4em; }
+.nv-text p + p { margin-top: 0.35em; }
+.nv-text p.nv-dropcap,
+.nv-text p.nv-cont { text-indent: 0; }
+.nv-text p.nv-cont { margin-top: 0; }
+.nv-text p.nv-dropcap::first-letter {
+  float: left;
+  font-size: 3.4em;
+  line-height: 0.85;
+  padding: 0.06em 0.08em 0 0;
+  color: var(--primary-2);
+  font-weight: 700;
+}
+.nv-word {
   display: inline;
   min-height: 0;
   min-width: 0;
@@ -116,15 +365,128 @@
   border: none;
   border-bottom: 2px dotted var(--primary-2);
   border-radius: 4px;
-  background: color-mix(in srgb, var(--primary) 14%, transparent);
+  background: rgba(255, 193, 61, 0.22);
   color: inherit;
   font: inherit;
   font-weight: 800;
+  text-indent: 0;
   cursor: pointer;
 }
-.nv-text .nv-word:hover,
-.nv-text .nv-word:focus-visible { background: color-mix(in srgb, var(--primary) 32%, transparent); outline: none; }
-.nv-end { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-top: 20px; font-family: var(--font-primary); }
+.nv-word.is-found { background: rgba(123, 216, 143, 0.28); border-bottom-color: #3aa65b; }
+.nv-word:hover,
+.nv-word:focus-visible { background: rgba(255, 193, 61, 0.45); outline: none; }
+
+/* the turning leaf */
+.nv-leaf { position: absolute; display: flex; z-index: 5; transform-style: preserve-3d; backface-visibility: hidden; pointer-events: none; }
+.nv-leaf .nv-paper { box-shadow: 0 0 24px rgba(0, 0, 0, 0.18); }
+.nv-book.is-single .nv-leaf { inset: 0; transform-origin: left center; }
+.nv-book.is-spread .nv-leaf.is-left { top: 10px; bottom: 10px; left: 10px; width: calc(50% - 10px); transform-origin: right center; }
+.nv-book.is-spread .nv-leaf.is-right { top: 10px; bottom: 10px; right: 10px; width: calc(50% - 10px); transform-origin: left center; }
+.nv-leaf-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(0, 0, 0, 0.0), rgba(0, 0, 0, 0.0)); }
+.anim-fold-left { animation: nv-fold-left 260ms ease-in forwards; }
+.anim-unfold-left { animation: nv-unfold-left 260ms ease-out forwards; }
+.anim-fold-right { animation: nv-fold-right 260ms ease-in forwards; }
+.anim-unfold-right { animation: nv-unfold-right 260ms ease-out forwards; }
+.anim-lift { animation: nv-lift 470ms cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards; }
+.anim-lay { animation: nv-lay 470ms cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards; }
+.anim-fold-left .nv-leaf-shade,
+.anim-fold-right .nv-leaf-shade,
+.anim-lift .nv-leaf-shade { animation: nv-darken 260ms ease-in forwards; }
+.anim-unfold-left .nv-leaf-shade,
+.anim-unfold-right .nv-leaf-shade,
+.anim-lay .nv-leaf-shade { animation: nv-lighten 260ms ease-out forwards; }
+
+@keyframes nv-fold-left { from { transform: rotateY(0deg); } to { transform: rotateY(-90deg); } }
+@keyframes nv-unfold-left { from { transform: rotateY(90deg); } to { transform: rotateY(0deg); } }
+@keyframes nv-fold-right { from { transform: rotateY(0deg); } to { transform: rotateY(90deg); } }
+@keyframes nv-unfold-right { from { transform: rotateY(-90deg); } to { transform: rotateY(0deg); } }
+@keyframes nv-lift {
+  0% { transform: rotateY(0deg); opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: rotateY(-100deg); opacity: 0; }
+}
+@keyframes nv-lay {
+  0% { transform: rotateY(-100deg); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: rotateY(0deg); opacity: 1; }
+}
+@keyframes nv-darken { from { background: rgba(0, 0, 0, 0); } to { background: rgba(0, 0, 0, 0.22); } }
+@keyframes nv-lighten { from { background: rgba(0, 0, 0, 0.22); } to { background: rgba(0, 0, 0, 0); } }
+
+/* page turner */
+.nv-pager {
+  position: sticky;
+  bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: fit-content;
+  margin: 14px auto 0;
+  padding: 6px 10px;
+  border-radius: var(--radius-round);
+  background: color-mix(in srgb, var(--card) 88%, transparent);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+  backdrop-filter: blur(6px);
+}
+.nv-turn {
+  width: 56px;
+  height: 56px;
+  border: none;
+  border-radius: 50%;
+  background: linear-gradient(180deg, var(--primary), var(--primary-2));
+  color: var(--on-primary);
+  font-size: 2rem;
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.16);
+}
+.nv-turn:disabled { opacity: 0.35; cursor: default; }
+.nv-turn.is-next:not(:disabled) { animation: nv-nudge 2.4s ease-in-out 3s infinite; }
+.nv-pageno { min-width: 150px; text-align: center; font-weight: 800; color: var(--text-soft); }
+
+/* the end of a chapter */
+.nv-endpage { align-items: center; text-align: center; justify-content: center; gap: 6px; overflow: hidden; }
+.nv-end-mark { margin: 0; color: var(--ink-soft); letter-spacing: 0.08em; }
+.nv-endpage h2 { margin: 4px 0; font-family: var(--font-primary); font-size: 1.6rem; color: var(--ink); }
+.nv-end-stars { margin: 0; font-family: var(--font-primary); font-weight: 900; font-size: 1.2rem; color: #c97a00; animation: nv-bounce 700ms ease-out; }
+.nv-end-hint,
+.nv-end-jar { margin: 4px 0; max-width: 34ch; font-size: 0.95em; }
+.nv-end-actions { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 10px; font-family: var(--font-primary); }
+.nv-teaser {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: rgba(255, 209, 102, 0.25);
+  border: 2px dashed #e0b04a;
+}
+.nv-teaser-label { font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); }
+.nv-teaser-title { font-family: var(--book-serif); font-weight: 700; font-size: 1.1rem; color: var(--ink); margin-bottom: 6px; }
+.nv-burst { position: absolute; inset: 0; pointer-events: none; }
+.nv-burst span {
+  position: absolute;
+  left: 50%;
+  top: 28%;
+  font-size: 1.6rem;
+  opacity: 0;
+  animation: nv-burst 1.4s ease-out forwards;
+  animation-delay: calc(var(--k) * 60ms);
+  --angle: calc(var(--k) * 45deg);
+}
+
+@keyframes nv-burst {
+  0% { opacity: 0; transform: translate(-50%, -50%) rotate(var(--angle)) translateY(0) scale(0.4); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-140px) scale(1.1); }
+}
+@keyframes nv-bounce { 0% { transform: scale(0.6); } 60% { transform: scale(1.15); } 100% { transform: scale(1); } }
+@keyframes nv-float { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-26px); } }
+@keyframes nv-nudge { 0%, 85%, 100% { transform: translateX(0); } 90% { transform: translateX(5px); } 95% { transform: translateX(-2px); } }
 
 /* tapped word card */
 .nv-card {
@@ -142,16 +504,9 @@
   animation: nv-pop 180ms ease-out;
 }
 .nv-card-word { display: flex; align-items: center; gap: 8px; font-size: 1.5rem; font-weight: 900; padding-right: 36px; }
-.nv-card-say {
-  min-width: 44px;
-  min-height: 44px;
-  border: none;
-  border-radius: 50%;
-  background: var(--card-soft);
-  font-size: 1.2rem;
-  cursor: pointer;
-}
+.nv-card-say { min-width: 44px; min-height: 44px; border: none; border-radius: 50%; background: var(--card-soft); font-size: 1.2rem; cursor: pointer; }
 .nv-card-meaning { margin: 6px 0 0; line-height: 1.5; font-size: 1.05rem; }
+.nv-card-jar { margin: 8px 0 0; font-size: 0.85rem; font-weight: 800; color: #9a6a00; }
 .nv-card-close {
   position: absolute;
   top: 6px;
@@ -164,26 +519,40 @@
   color: var(--text-soft);
   cursor: pointer;
 }
-
 @keyframes nv-pop {
   from { opacity: 0; transform: translate(-50%, 12px); }
   to { opacity: 1; transform: translate(-50%, 0); }
 }
 
+@media (max-width: 520px) {
+  .novels-page { padding-left: 10px; padding-right: 10px; }
+  .nv-paper { padding: 26px 20px 42px; min-height: min(62vh, 600px); }
+  .nv-where-of { display: none; }
+  .nv-tools { gap: 4px; }
+  .nv-jar { padding: 6px 9px; }
+  .nv-shelf,
+  .is-young .nv-shelf { grid-template-columns: repeat(2, 1fr); padding: 16px 16px 20px; gap: 24px 16px; }
+  .nv-pageno { min-width: 110px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .nv-chapter { transition: none; }
-  .nv-chapter:hover { transform: none; }
-  .nv-card { animation: none; }
+  .nv-shelf-book,
+  .nv-chapter,
+  .nv-progressbar span { transition: none; }
+  .nv-shelf-book:hover,
+  .nv-shelf-book:focus-visible { transform: none; }
+  .nv-card,
+  .nv-jar-pop,
+  .nv-end-stars,
+  .nv-turn.is-next:not(:disabled),
+  .nv-burst span,
+  .nv-leaf,
+  .nv-leaf-shade { animation: none !important; }
+  .nv-burst { display: none; }
 }
 
-.nv-challenge {
-  margin-top: 1.25rem;
-  padding: 1rem;
-  border-radius: var(--radius-lg);
-  background: var(--card-soft);
-  text-align: center;
-}
-
-.nv-challenge p {
-  margin: 0 0 0.6rem;
-}
+/* wide screens: two pages side by side, sized to fit the screen */
+.nv-book.is-spread .nv-paper { min-height: clamp(420px, calc(100vh - 330px), 720px); font-size: 1.04rem; padding: 30px 32px 44px; }
+.nv-reader.is-big .nv-book.is-spread .nv-paper { font-size: 1.26rem; }
+.nv-book.is-spread .nv-picture { width: auto; max-width: 100%; max-height: 28vh; margin: 6px auto 4px; }
+.nv-book.is-spread .nv-chapter-head h1 { font-size: 1.45em; margin-bottom: 8px; }

@@ -155,6 +155,7 @@ function App() {
                     <Route path="/review" element={<Review />} />
                     <Route path="/big-test" element={<BigTestPage />} />
                     <Route path="/novels" element={<NovelsPage />} />
+                    <Route path="/novels/:bookId" element={<NovelsPage />} />
                     <Route path="/novels/:bookId/:chapter" element={<NovelsPage />} />
                     <Route path="/novels/:bookId/:chapter/challenge" element={<ChapterChallenge />} />
                     <Route path="/bee-plan" element={<BeePlanPage />} />

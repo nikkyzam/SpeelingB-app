@@ -9,7 +9,10 @@
  *   wordLists/novel-<bookId>--<n>   { n, title, text }
  *
  * Input: private/novels/<bookId>/ch-01.md, ch-02.md, … Each starts with
- * "# Chapter N: Title"; list words are in **bold**. Every bold run must be a
+ * "# Chapter N: Title"; list words are in **bold**. Picture books also have
+ * ch-01.svg, … (one picture per chapter) and cover.svg; they ride along in
+ * the chapter (`picture`) and contents (`cover`) documents. An SVG must be
+ * self-contained and inert (no scripts, images, links or event handlers). Every bold run must be a
  * word on the list (checked against private/word-lists/parts/<list>-*.json),
  * so a tap in the reader always finds a meaning.
  *
@@ -52,6 +55,17 @@ if (!listWords.size) {
 }
 
 const problems = []
+/** A picture, if there is one, checked to be a plain drawing: the app shows it as an image. */
+const readSvg = (name) => {
+  const path = join(bookDir, name)
+  if (!existsSync(path)) return undefined
+  const svg = readFileSync(path, 'utf8').trim()
+  if (!svg.startsWith('<svg') || !svg.endsWith('</svg>')) problems.push(`${name}: not a single <svg> element`)
+  if (/<script|<image|<foreignObject|\son\w+=|href=["'](?!#)|@import|url\((?!#)/i.test(svg)) problems.push(`${name}: scripts, images, handlers or outside links`)
+  if (svg.length > 60000) problems.push(`${name}: ${svg.length} bytes is too big`)
+  return svg
+}
+const cover = readSvg('cover.svg')
 const chapters = files.map((f, i) => {
   const text = readFileSync(join(bookDir, f), 'utf8').trim()
   const n = i + 1
@@ -59,14 +73,15 @@ const chapters = files.map((f, i) => {
   if (!title) problems.push(`${f}: first line must be "# Chapter ${n}: Title"`)
   const bold = [...text.matchAll(/\*\*(.+?)\*\*/g)].map((m) => m[1])
   for (const b of bold) if (!listWords.has(fold(b))) problems.push(`${f}: **${b}** is not on the ${listId} list`)
-  return { n, title: title ?? `Chapter ${n}`, text, words: new Set(bold.map(fold)).size }
+  const picture = readSvg(f.replace(/\.md$/, '.svg'))
+  return { n, title: title ?? `Chapter ${n}`, text, words: new Set(bold.map(fold)).size, ...(picture ? { picture } : {}) }
 })
 if (problems.length) {
   console.error(`${problems.length} problem(s):\n` + problems.slice(0, 40).join('\n'))
   process.exit(1)
 }
 const total = chapters.reduce((s, c) => s + c.words, 0)
-console.log(`${bookId}: ${chapters.length} chapters, ${total} list words in bold.`)
+console.log(`${bookId}: ${chapters.length} chapters, ${total} list words in bold, ${chapters.filter((c) => c.picture).length} pictures${cover ? ', a cover' : ''}.`)
 for (const c of chapters) {
   const bytes = Buffer.byteLength(JSON.stringify(c))
   if (bytes > 900_000) problems.push(`chapter ${c.n} is too big for one document (${bytes} bytes)`)
@@ -89,12 +104,15 @@ const ref = col.doc(`novel-${bookId}`)
 const prev = await ref.get()
 const version = (prev.exists ? prev.data().version ?? 0 : 0) + 1
 // Chapters first, so the contents never point at a chapter that isn't there.
-for (const c of chapters) await col.doc(`novel-${bookId}--${c.n}`).set({ n: c.n, title: c.title, text: c.text, version })
+for (const c of chapters) {
+  await col.doc(`novel-${bookId}--${c.n}`).set({ n: c.n, title: c.title, text: c.text, version, ...(c.picture ? { picture: c.picture } : {}) })
+}
 await ref.set({
   title: bookId,
   list: listId,
   version,
   chapters: chapters.map(({ n, title, words }) => ({ n, title, words })),
+  ...(cover ? { cover } : {}),
   updatedAt: FieldValue.serverTimestamp(),
 })
 console.log(`Uploaded wordLists/novel-${bookId}, version ${version}.`)

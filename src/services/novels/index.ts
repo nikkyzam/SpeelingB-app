@@ -1,6 +1,10 @@
 /**
- * The Lydia Hart novels: two chapter books written for this app that use
- * every word of the 2027 champions study list, each word once in **bold**.
+ * The story books: series written for this app that use the words of the
+ * 2027 champions study list, each word once in **bold**.
+ * - Lydia Hart (2 novels, a 6th-grade girl) and Micah Reed (2 spy novels, a
+ *   12-year-old boy) each use every word on the list.
+ * - Penny Plum (8 short picture books, a 3rd-grade girl) uses every One Bee
+ *   word and some easier Two Bee words, with a drawing for every chapter.
  *
  * The list is copyrighted, and a story that bolds every word on it would
  * publish the list, so the chapters live with the private word lists in
@@ -26,12 +30,56 @@ export interface NovelInfo {
   list: string
   /** How many chapters it has (the bee plan spreads them over the days before the bee). */
   chapters: number
+  series: SeriesId
 }
 
-export const NOVELS: readonly NovelInfo[] = [
-  { id: 'lydia-hart-1', title: 'Lydia Hart and the Hive of Words', subtitle: 'Book 1 · From the class bee to the state bee', icon: '🐝', list: CHAMPIONS_2027, chapters: 20 },
-  { id: 'lydia-hart-2', title: 'Lydia Hart and the Champion’s Stage', subtitle: 'Book 2 · All the way to Washington', icon: '🏆', list: CHAMPIONS_2027, chapters: 20 },
+export type SeriesId = 'lydia-hart' | 'micah-reed' | 'penny-plum'
+
+export interface SeriesInfo {
+  id: SeriesId
+  title: string
+  blurb: string
+  icon: string
+  /** For younger readers: bigger text, and the pictures and covers lead. */
+  young?: boolean
+}
+
+export const SERIES: readonly SeriesInfo[] = [
+  { id: 'lydia-hart', title: 'Lydia Hart', icon: '🐝', blurb: 'A sixth grader on her way to the National Spelling Bee. Every word on the champions list is in them.' },
+  { id: 'micah-reed', title: 'Micah Reed, Word Spy', icon: '🕵️', blurb: 'A twelve-year-old code-breaker on the trail of a stolen secret. Every word on the champions list is in them.' },
+  { id: 'penny-plum', title: 'Penny Plum', icon: '🐐', blurb: 'Funny picture books about a third grader, her runaway goat and her Word Jar. Every One Bee word and some Two Bee words.', young: true },
 ]
+
+export const seriesInfo = (id: string) => SERIES.find((s) => s.id === id)
+
+const PENNY: [string, string][] = [
+  ['Penny Plum Starts Third Grade', '🎒'],
+  ['Penny Plum and the County Fair', '🎡'],
+  ['Penny Plum’s Snowy Holidays', '⛄'],
+  ['Penny Plum Spells It Out', '🏅'],
+  ['Penny Plum’s Spring Surprise', '🌷'],
+  ['Penny Plum and the Treasure Trunk', '🧳'],
+  ['Penny Plum Goes to Washington', '🏛️'],
+  ['Penny Plum, Champion Speller', '🏆'],
+]
+
+export const NOVELS: readonly NovelInfo[] = [
+  { id: 'lydia-hart-1', title: 'Lydia Hart and the Hive of Words', subtitle: 'Book 1 · From the class bee to the state bee', icon: '🐝', list: CHAMPIONS_2027, chapters: 20, series: 'lydia-hart' },
+  { id: 'lydia-hart-2', title: 'Lydia Hart and the Champion’s Stage', subtitle: 'Book 2 · All the way to Washington', icon: '🏆', list: CHAMPIONS_2027, chapters: 20, series: 'lydia-hart' },
+  { id: 'micah-reed-1', title: 'Micah Reed and the Lexicon Code', subtitle: 'Book 1 · A secret hidden in words', icon: '🕵️', list: CHAMPIONS_2027, chapters: 20, series: 'micah-reed' },
+  { id: 'micah-reed-2', title: 'Micah Reed and the Capital Cipher', subtitle: 'Book 2 · The last code, in Washington', icon: '🗝️', list: CHAMPIONS_2027, chapters: 20, series: 'micah-reed' },
+  ...PENNY.map(([title, icon], i): NovelInfo => ({
+    id: `penny-plum-${i + 1}`,
+    title,
+    subtitle: `Book ${i + 1} of ${PENNY.length}`,
+    icon,
+    list: CHAMPIONS_2027,
+    chapters: 5,
+    series: 'penny-plum',
+  })),
+]
+
+export const seriesBooks = (series: string) => NOVELS.filter((b) => b.series === series)
 
 export const novelInfo = (id: string) => NOVELS.find((b) => b.id === id)
 
@@ -46,6 +94,8 @@ export interface NovelMeta {
   title: string
   version: number
   chapters: NovelChapterInfo[]
+  /** The cover drawing (SVG), for picture books. */
+  cover?: string
 }
 
 export interface NovelChapter {
@@ -53,7 +103,15 @@ export interface NovelChapter {
   title: string
   /** Paragraphs separated by blank lines; list words in **bold**. */
   text: string
+  /** The chapter's drawing (SVG), for picture books. */
+  picture?: string
 }
+
+/**
+ * A drawing as an image source. Shown through <img>, an SVG can't run
+ * anything or fetch anything, whatever it contains.
+ */
+export const svgSource = (svg: string) => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`
 
 export const novelDocId = (id: string) => `novel-${id}`
 export const novelChapterDocId = (id: string, n: number) => `novel-${id}--${n}`
@@ -119,8 +177,23 @@ export function findNovelWord(text: string, list: string = CHAMPIONS_2027): Word
 export const NOVEL_PROGRESS_KEY = 'novel_progress'
 export const NOVEL_PROGRESS_EVENT = 'novelProgressUpdated'
 
-/** Per book: chapters read, the one to go back to, and the day each was finished (local YYYY-MM-DD). */
-export type NovelProgress = Record<string, { read: number[]; last?: number; readOn?: Record<string, string>; challenged?: number[] }>
+/**
+ * Per book: chapters read, the one to go back to, and the day each was
+ * finished (local YYYY-MM-DD); the bookmark (chapter and paragraph), the
+ * bold words found (tapped), and the chapters whose reading stars were paid.
+ */
+export type NovelProgress = Record<
+  string,
+  {
+    read: number[]
+    last?: number
+    readOn?: Record<string, string>
+    challenged?: number[]
+    place?: { n: number; para: number }
+    found?: string[]
+    starred?: number[]
+  }
+>
 
 export function getNovelProgress(): NovelProgress {
   try {
@@ -157,11 +230,149 @@ export function markChapterRead(id: string, n: number): void {
   saveProgress({ ...progress, [id]: { ...book, read: [...book.read, n].sort((a, b) => a - b), readOn } })
 }
 
-/** Chapters read across every book, and how many were finished on each day. */
-export function chaptersRead(progress: NovelProgress = getNovelProgress()): { total: number; byDay: Record<string, number> } {
+/** Where the child stopped reading: the chapter and the paragraph at the top of the page. */
+export function setPlace(id: string, n: number, para: number): void {
+  const progress = getNovelProgress()
+  const book = progress[id] ?? { read: [] }
+  if (book.place?.n === n && book.place.para === para && book.last === n) return
+  saveProgress({ ...progress, [id]: { ...book, last: n, place: { n, para } } })
+}
+
+/** The child tapped a bold word. True the first time in this book (it goes in their word jar). */
+export function markWordFound(id: string, word: string): boolean {
+  const progress = getNovelProgress()
+  const book = progress[id] ?? { read: [] }
+  const key = fold(word)
+  if (book.found?.includes(key)) return false
+  saveProgress({ ...progress, [id]: { ...book, found: [...(book.found ?? []), key] } })
+  return true
+}
+
+/** How many of these bold words the child has found in the book. */
+export const wordsFound = (progress: NovelProgress, id: string, words: string[]): number => {
+  const found = new Set(progress[id]?.found ?? [])
+  return new Set(words.map(fold).filter((w) => found.has(w))).size
+}
+
+/** Stars for finishing a chapter are paid once. True if they are due now. */
+export function claimChapterStars(id: string, n: number): boolean {
+  const progress = getNovelProgress()
+  const book = progress[id] ?? { read: [] }
+  if (book.starred?.includes(n)) return false
+  saveProgress({ ...progress, [id]: { ...book, starred: [...(book.starred ?? []), n] } })
+  return true
+}
+
+/** Reading badges, by chapters read across every book. */
+export const READER_BADGES: readonly { at: number; icon: string; name: string }[] = [
+  { at: 1, icon: '🐛', name: 'Bookworm' },
+  { at: 5, icon: '📖', name: 'Page Turner' },
+  { at: 10, icon: '🧭', name: 'Story Explorer' },
+  { at: 25, icon: '🦉', name: 'Wise Reader' },
+  { at: 50, icon: '🚀', name: 'Reading Rocket' },
+  { at: 100, icon: '👑', name: 'Book Champion' },
+]
+
+export function readerBadge(chapters: number): { badge?: (typeof READER_BADGES)[number]; next?: (typeof READER_BADGES)[number] } {
+  const badge = [...READER_BADGES].reverse().find((b) => chapters >= b.at)
+  const next = READER_BADGES.find((b) => chapters < b.at)
+  return { badge, next }
+}
+
+// ----- pages -----
+
+/** One page of a chapter: paragraphs (or parts of one), and the paragraph it starts in. */
+export interface NovelPage {
+  paras: NovelPiece[][]
+  /** The paragraph at the top of the page (a bookmark points here). */
+  start: number
+  /** The page carries the chapter title (and picture, if any). */
+  first: boolean
+  /** Positions in `paras` that carry on a paragraph from the page before (no indent). */
+  cont?: number[]
+}
+
+const wordsIn = (pieces: NovelPiece[]) => pieces.reduce((n, p) => n + p.text.split(/\s+/).filter(Boolean).length, 0)
+
+/** A long paragraph cut at sentence ends into parts of about `size` words (a tappable word is never cut). */
+function cutParagraph(pieces: NovelPiece[], size: number): NovelPiece[][] {
+  const parts: NovelPiece[][] = []
+  let part: NovelPiece[] = []
+  let words = 0
+  const push = (piece: NovelPiece) => {
+    part.push(piece)
+    words += wordsIn([piece])
+  }
+  for (const piece of pieces) {
+    if (piece.word) {
+      push(piece)
+      continue
+    }
+    // Split plain text after sentence ends, so a part can close there.
+    for (const bit of piece.text.split(/(?<=[.!?][”"’)]?\s)/)) {
+      push({ text: bit })
+      if (words >= size && /[.!?][”"’)]?\s$/.test(bit)) {
+        parts.push(part)
+        part = []
+        words = 0
+      }
+    }
+  }
+  if (part.length) parts.push(part)
+  return parts
+    .map((ps) => ps.filter((p) => p.text))
+    .map((ps) => (ps.length ? [{ ...ps[0], text: ps[0].text.replace(/^\s+/, '') }, ...ps.slice(1)] : ps))
+    .filter((ps) => ps.length)
+}
+
+/**
+ * The chapter laid out as book pages of about `perPage` words. The first page
+ * holds the title (and the picture, if there is one), so it takes fewer words.
+ */
+export function paginate(paragraphs: NovelPiece[][], perPage: number, hasPicture = false): NovelPage[] {
+  const pages: NovelPage[] = []
+  const firstBudget = Math.round(perPage * (hasPicture ? 0.3 : 0.65))
+  let page: NovelPage = { paras: [], start: 0, first: true }
+  let words = 0
+  const budget = () => (page.first ? firstBudget : perPage)
+  const close = (start: number) => {
+    pages.push(page)
+    page = { paras: [], start, first: false }
+    words = 0
+  }
+  paragraphs.forEach((para, i) => {
+    const size = wordsIn(para)
+    // A long paragraph is cut at sentence ends; under the title and picture, sooner.
+    const room = page.first ? firstBudget : perPage * 0.7
+    const parts = size > room ? cutParagraph(para, Math.round(page.first ? firstBudget * 0.8 : perPage * 0.45)) : [para]
+    parts.forEach((part, k) => {
+      const n = wordsIn(part)
+      // Over budget: start a new page, unless this page has nothing on it yet.
+      const fresh = words > 0 && words + n > budget() * 1.1
+      if (fresh) close(i)
+      if (page.paras.length === 0) page.start = i
+      if (k > 0 && !fresh && page.paras.length) {
+        // Same page as the part before: it's still one paragraph.
+        page.paras[page.paras.length - 1] = [...page.paras[page.paras.length - 1], { text: ' ' }, ...part]
+      } else {
+        if (k > 0) page.cont = [...(page.cont ?? []), page.paras.length]
+        page.paras.push(part)
+      }
+      words += n
+    })
+  })
+  if (page.paras.length || pages.length === 0) pages.push(page)
+  return pages
+}
+
+/** Chapters read across a series' books (every book when none is given), and how many were finished on each day. */
+export function chaptersRead(
+  progress: NovelProgress = getNovelProgress(),
+  series?: string
+): { total: number; byDay: Record<string, number> } {
   let total = 0
   const byDay: Record<string, number> = {}
-  for (const b of NOVELS) {
+  for (const b of series ? seriesBooks(series) : NOVELS) {
     const book = progress[b.id]
     if (!book) continue
     total += book.read.length
@@ -203,5 +414,6 @@ export function chapterWords(text: string, find: (bold: string) => Word | undefi
   return out
 }
 
-/** Every chapter in every book. */
-export const totalChapters = (): number => NOVELS.reduce((sum, b) => sum + b.chapters, 0)
+/** Every chapter in a series' books (or in every book). */
+export const totalChapters = (series?: string): number =>
+  (series ? seriesBooks(series) : NOVELS).reduce((sum, b) => sum + b.chapters, 0)

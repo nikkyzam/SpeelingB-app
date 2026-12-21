@@ -6,7 +6,9 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom'
 vi.mock('@/config/firebase', () => ({ db: {}, auth: {} }))
 const fs = vi.hoisted(() => ({ docs: {} as Record<string, unknown>, getDoc: vi.fn() }))
 vi.mock('firebase/firestore', () => ({ doc: (_db: unknown, ...path: string[]) => path.join('/'), getDoc: fs.getDoc }))
-const audio = vi.hoisted(() => ({ speak: vi.fn() }))
+const audio = vi.hoisted(() => ({ speak: vi.fn(async () => undefined), stopSpeaking: vi.fn() }))
+const stars = vi.hoisted(() => ({ addStars: vi.fn() }))
+vi.mock('@/stores/rewards/useRewardStore', () => ({ useRewardStore: () => stars }))
 vi.mock('@/contexts/AudioContext', () => ({ useAudio: () => audio }))
 const who = vi.hoisted(() => ({ user: { id: 'kid', name: 'Kid', isGuest: false } as { isGuest: boolean } | null }))
 vi.mock('@/contexts/UserContext', () => ({ useUser: () => who }))
@@ -21,7 +23,12 @@ import {
   markChapterRead,
   NOVEL_PROGRESS_KEY,
   parseChapterText,
+  paginate,
+  readerBadge,
+  chaptersRead,
+  totalChapters,
 } from '@/services/novels'
+import { nextUnreadChapter } from '@/hooks/useBeePlan'
 import { USER_KEYS } from '@/services/persistence/userKeys'
 
 // Made-up words only: the real list never appears in this public repo.
@@ -42,6 +49,7 @@ const renderAt = (path: string) =>
     <MemoryRouter initialEntries={[path]}>
       <Routes>
         <Route path="/novels" element={<NovelsPage />} />
+        <Route path="/novels/:bookId" element={<NovelsPage />} />
         <Route path="/novels/:bookId/:chapter" element={<NovelsPage />} />
       </Routes>
     </MemoryRouter>
@@ -77,33 +85,90 @@ describe('reading a chapter', () => {
 
   it('shows the chapter and opens a word card with its meaning', async () => {
     renderAt('/novels/lydia-hart-1/1')
-    expect(await screen.findByRole('heading', { name: 'Chapter 1: Hello' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Hello' })).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'flumbrous' }))
     expect(screen.getByRole('dialog')).toHaveTextContent('Sleepy in a cozy way.')
     expect(audio.speak).toHaveBeenCalledWith('flumbrous')
   })
 
-  it('remembers the chapter, and marks it read when the child finishes it', async () => {
+  it('turns to The End, marks the chapter read and pays its stars once', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true, toFake: ['Date'] })
     renderAt('/novels/lydia-hart-1/1')
-    await screen.findByRole('heading', { name: 'Chapter 1: Hello' })
-    await waitFor(() => expect(getNovelProgress()['lydia-hart-1']?.last).toBe(1))
-    fireEvent.click(await screen.findByRole('button', { name: /Next: Chapter 2/ }))
+    await screen.findByRole('heading', { name: 'Hello' })
+    await waitFor(() => expect(getNovelProgress()['lydia-hart-1']?.place).toEqual({ n: 1, para: 0 }))
+    vi.setSystemTime(Date.now() + 60_000)
+    fireEvent.click(screen.getByRole('button', { name: 'Next page' }))
+    expect(await screen.findByText(/You finished Chapter 1/)).toBeInTheDocument()
+    // The page turns (about half a second), then the chapter counts.
+    await waitFor(() => expect(getNovelProgress()['lydia-hart-1'].read).toEqual([1]))
+    expect(screen.getByText('The End')).toBeInTheDocument()
+    expect(stars.addStars).toHaveBeenCalledWith(3)
+    expect(screen.getByText(/Chapter 2: Again/)).toBeInTheDocument()
+    vi.useRealTimers()
+  })
+
+  it('pays no stars for flipping straight to the end, but still counts the chapter', async () => {
+    stars.addStars.mockClear()
+    renderAt('/novels/lydia-hart-1/1')
+    await screen.findByRole('heading', { name: 'Hello' })
+    fireEvent.click(screen.getByRole('button', { name: 'Next page' }))
+    expect(await screen.findByText(/Read every page to earn/)).toBeInTheDocument()
+    expect(stars.addStars).not.toHaveBeenCalled()
     expect(getNovelProgress()['lydia-hart-1'].read).toEqual([1])
+  })
+
+  it('puts tapped words in the word jar', async () => {
+    renderAt('/novels/lydia-hart-1/1')
+    await screen.findByRole('heading', { name: 'Hello' })
+    expect(screen.getByLabelText('0 of 2 bee words found')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'flumbrous' }))
+    expect(screen.getByLabelText('1 of 2 bee words found')).toBeInTheDocument()
+    expect(getNovelProgress()['lydia-hart-1'].found).toEqual(['flumbrous'])
+  })
+})
+
+describe('laying out pages', () => {
+  const para = (words: number) => [{ text: Array.from({ length: words }, (_, i) => `w${i}.`).join(' ') }]
+
+  it('fills pages to about the size asked, the first page lighter for the title', () => {
+    const pages = paginate(Array.from({ length: 10 }, () => para(40)), 100)
+    expect(pages[0].first).toBe(true)
+    expect(pages[0].paras).toHaveLength(1)
+    expect(pages.slice(1).every((p) => !p.first && p.paras.length <= 3)).toBe(true)
+    expect(pages.flatMap((p) => p.paras)).toHaveLength(10)
+  })
+
+  it('cuts a long paragraph at sentence ends and never cuts a bold word', () => {
+    const long = [{ text: para(120)[0].text + ' ' }, { text: 'flumbrous', word: true }, { text: ' then more.' }]
+    const pages = paginate([long], 100)
+    expect(pages.length).toBeGreaterThan(1)
+    const pieces = pages.flatMap((p) => p.paras.flat())
+    expect(pieces.filter((x) => x.word)).toEqual([{ text: 'flumbrous', word: true }])
+    expect(pages.every((p) => p.start === 0)).toBe(true)
+  })
+
+  it('gives reading badges as chapters add up', () => {
+    expect(readerBadge(0)).toMatchObject({ badge: undefined, next: { name: 'Bookworm' } })
+    expect(readerBadge(6)).toMatchObject({ badge: { name: 'Page Turner' }, next: { at: 10 } })
   })
 })
 
 describe('the bookshelf', () => {
-  it('lists the chapters and ticks the ones read', async () => {
+  it('shows the books on the shelf, and a book’s contents with the chapters read ticked', async () => {
     markChapterRead('lydia-hart-1', 1)
-    renderAt('/novels')
-    const first = await screen.findByRole('button', { name: /Chapter 1: Hello/ })
+    renderAt('/novels?series=lydia-hart')
+    fireEvent.click(await screen.findByRole('button', { name: /Lydia Hart and the Hive of Words/ }))
+    const first = await screen.findByRole('button', { name: /Hello/ })
     expect(first).toHaveClass('is-read')
-    expect(screen.getByRole('button', { name: /Chapter 2: Again/ })).not.toHaveClass('is-read')
+    expect(screen.getByRole('button', { name: /Again/ })).not.toHaveClass('is-read')
     expect(screen.getByText(/1 of 2 chapters read/)).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Start reading/ })).toBeInTheDocument()
   })
 
   it('says when a book has not been put on the shelf', async () => {
-    renderAt('/novels')
+    renderAt('/novels?series=lydia-hart')
+    expect(await screen.findAllByText('Coming soon')).toHaveLength(1)
+    renderAt('/novels/lydia-hart-2')
     expect(await screen.findByText(/isn’t on the shelf yet/)).toBeInTheDocument()
   })
 
@@ -116,5 +181,42 @@ describe('the bookshelf', () => {
 
   it('keeps reading progress per child (cleared on a shared device)', () => {
     expect(USER_KEYS).toContain(NOVEL_PROGRESS_KEY)
+  })
+})
+
+// Last in the file: picking a series is remembered for the rest of the visit.
+describe('the three series', () => {
+  const drawing = (title: string) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><title>${title}</title><circle cx="5" cy="5" r="4"/></svg>`
+
+  it('shows a picture book series with its covers, and switches series', async () => {
+    fs.docs['wordLists/novel-penny-plum-1'] = { ...meta, cover: drawing('Penny on the cover') }
+    renderAt('/novels?series=penny-plum')
+    expect(screen.getByRole('button', { name: 'Penny Plum' })).toHaveAttribute('aria-pressed', 'true')
+    const shelf = await screen.findByRole('button', { name: /Penny Plum Starts Third Grade/ })
+    await waitFor(() => expect(shelf.querySelector('img')).toHaveAttribute('src', expect.stringMatching(/^data:image\/svg\+xml/)))
+    expect(document.querySelectorAll('.nv-shelf-book')).toHaveLength(8)
+    fireEvent.click(screen.getByRole('button', { name: /Micah Reed, Word Spy/ }))
+    expect(screen.getByRole('button', { name: /Micah Reed and the Lexicon Code/ })).toBeInTheDocument()
+    expect(document.querySelectorAll('.nv-shelf-book')).toHaveLength(2)
+  })
+
+  it('shows a chapter’s drawing as an image, never as live markup, in big text for young readers', async () => {
+    fs.docs['wordLists/novel-penny-plum-1'] = meta
+    fs.docs['wordLists/novel-penny-plum-1--1'] = { ...chapterOne, picture: drawing('Pickles eats a hat') }
+    const { container } = renderAt('/novels/penny-plum-1/1')
+    const picture = await screen.findByAltText('Pickles eats a hat')
+    expect(picture.tagName).toBe('IMG')
+    expect(container.querySelector('svg circle')).toBeNull()
+    expect(container.querySelector('.nv-reader')).toHaveClass('is-big')
+  })
+
+  it('counts reading series by series', () => {
+    markChapterRead('penny-plum-2', 3)
+    markChapterRead('micah-reed-1', 1)
+    expect(chaptersRead(getNovelProgress(), 'penny-plum').total).toBe(1)
+    expect(chaptersRead(getNovelProgress()).total).toBe(2)
+    expect(totalChapters('penny-plum')).toBe(40)
+    expect(totalChapters('micah-reed')).toBe(40)
+    expect(nextUnreadChapter(getNovelProgress(), 'micah-reed')).toEqual({ bookId: 'micah-reed-1', n: 2 })
   })
 })

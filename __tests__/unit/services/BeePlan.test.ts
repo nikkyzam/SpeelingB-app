@@ -24,6 +24,7 @@ const plan = (over: Partial<BeePlan> = {}): BeePlan => ({
   beeDate: '2027-01-12',
   list: 'test-list',
   books: true,
+  series: 'lydia-hart',
   createdOn: '2026-12-20',
   startWordsLeft: 200,
   startChaptersLeft: 40,
