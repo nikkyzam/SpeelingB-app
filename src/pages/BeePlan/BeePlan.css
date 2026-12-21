@@ -1,0 +1,569 @@
+.bee-plan-page {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: var(--spacing-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.bp-topbar {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+}
+
+.bp-topbar h1 {
+  margin: 0;
+  flex: 1;
+  font-family: var(--font-primary);
+  font-size: 1.6rem;
+  color: var(--primary-2);
+}
+
+.bp-lead,
+.bp-note,
+.bp-sub {
+  color: var(--text-soft);
+  margin: 0;
+}
+
+.bp-card {
+  background: var(--card);
+  border: 2px solid color-mix(in srgb, var(--border) 55%, transparent);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg) var(--spacing-md);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.bp-card h2 {
+  margin: 0;
+  font-family: var(--font-primary);
+  font-size: 1.25rem;
+}
+
+.bp-actions {
+  display: flex;
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.bp-warn {
+  margin: 0;
+  padding: var(--spacing-sm);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--warning) 18%, transparent);
+}
+
+.bp-cheer {
+  margin: 0;
+  font-weight: 700;
+  color: var(--success);
+  text-align: center;
+}
+
+/* --- Setup --- */
+.bp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font-weight: 600;
+}
+
+.bp-field legend {
+  margin-bottom: 0.4rem;
+}
+
+.bp-field input[type='date'] {
+  font: inherit;
+  font-size: 1.1rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  max-width: 16rem;
+}
+
+.bp-choices {
+  display: flex;
+  gap: var(--spacing-xs);
+  flex-wrap: wrap;
+}
+
+.bp-choice {
+  font: inherit;
+  padding: 0.55rem 0.9rem;
+  border-radius: var(--radius-round);
+  border: 2px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.bp-choice[aria-pressed='true'] {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+
+.bp-check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+
+.bp-check input {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+.bp-preview {
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-md);
+  background: var(--card-soft);
+}
+
+.bp-preview p {
+  margin: 0.25rem 0;
+}
+
+/* --- Countdown --- */
+.bp-hero {
+  align-items: center;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--gold) 35%, transparent), transparent 70%),
+    var(--card);
+}
+
+.bp-count {
+  font-family: var(--font-primary);
+  font-size: 4rem;
+  line-height: 1;
+  color: var(--gold-deep);
+}
+
+.bp-phase {
+  margin: 0;
+  font-weight: 600;
+}
+
+.bp-verse {
+  margin: 0;
+  font-style: italic;
+}
+
+.bp-verse cite {
+  display: block;
+  font-style: normal;
+  font-weight: 700;
+  margin-top: 0.25rem;
+}
+
+/* --- Today --- */
+.bp-today-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* A honey jar that fills as the day's tasks are done. */
+.bp-jar {
+  position: relative;
+  width: 3.2rem;
+  height: 3.6rem;
+  border: 3px solid var(--gold-deep);
+  border-radius: 0.6rem 0.6rem 1rem 1rem;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  background: var(--card);
+}
+
+.bp-jar::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 20%;
+  right: 20%;
+  height: 8px;
+  background: var(--gold-deep);
+  border-radius: 3px;
+}
+
+.bp-jar-honey {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(var(--gold-sheen, var(--gold)), var(--gold));
+  transition: height var(--transition-slow);
+}
+
+.bp-jar span {
+  position: relative;
+}
+
+.bp-tasks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.bp-task {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm);
+  border-radius: var(--radius-md);
+  background: var(--card-soft);
+}
+
+.bp-task.is-done {
+  background: color-mix(in srgb, var(--success) 14%, transparent);
+}
+
+.bp-task-icon {
+  font-size: 1.5rem;
+}
+
+.bp-task-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-weight: 600;
+}
+
+.bp-task-count {
+  font-weight: 400;
+  font-size: 0.9rem;
+  color: var(--text-soft);
+}
+
+.bp-bar {
+  height: 8px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--border) 60%, transparent);
+  overflow: hidden;
+}
+
+.bp-bar span {
+  display: block;
+  height: 100%;
+  background: var(--gold);
+  transition: width var(--transition-normal);
+}
+
+/* --- How it's going --- */
+.bp-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: var(--spacing-sm);
+  text-align: center;
+}
+
+.bp-stats div {
+  display: flex;
+  flex-direction: column;
+  padding: var(--spacing-sm);
+  border-radius: var(--radius-md);
+  background: var(--card-soft);
+}
+
+.bp-stats strong {
+  font-family: var(--font-primary);
+  font-size: 1.6rem;
+}
+
+.bp-stats span {
+  font-size: 0.85rem;
+  color: var(--text-soft);
+}
+
+.bp-pace {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* The honeycomb: a hexagon a day, filled with honey when the day is done. */
+.bp-comb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  justify-content: center;
+  padding: var(--spacing-sm) 0;
+}
+
+.bp-cell {
+  width: 2.6rem;
+  height: 2.9rem;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  background: color-mix(in srgb, var(--border) 45%, transparent);
+  color: var(--text-soft);
+}
+
+.bp-cell.is-full {
+  background: linear-gradient(var(--gold-sheen, var(--gold)), var(--gold));
+  color: var(--text);
+}
+
+.bp-cell.is-some {
+  background: linear-gradient(to top, var(--gold) 50%, color-mix(in srgb, var(--border) 45%, transparent) 50%);
+  color: var(--text);
+}
+
+.bp-cell.is-missed {
+  background: color-mix(in srgb, var(--border) 25%, transparent);
+  opacity: 0.6;
+}
+
+.bp-cell.is-today {
+  background: var(--primary);
+  color: var(--on-primary);
+  animation: bp-pulse 1.8s ease-in-out infinite;
+}
+
+.bp-cell.is-future {
+  background: color-mix(in srgb, var(--border) 30%, transparent);
+}
+
+.bp-cell.is-bee {
+  background: var(--gold-deep);
+  font-size: 1.2rem;
+}
+
+@keyframes bp-pulse {
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+.bp-legend {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-soft);
+  text-align: center;
+}
+
+.bp-key {
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.9rem;
+  margin: 0 0.2rem 0 0.6rem;
+  vertical-align: middle;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+
+.bp-key.is-full {
+  background: var(--gold);
+}
+
+.bp-key.is-some {
+  background: linear-gradient(to top, var(--gold) 50%, var(--border) 50%);
+}
+
+.bp-key.is-missed {
+  background: var(--border);
+  opacity: 0.6;
+}
+
+/* --- Games --- */
+.bp-games {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: var(--spacing-sm);
+}
+
+.bp-game {
+  font: inherit;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border);
+  background: var(--card-soft);
+  color: var(--text);
+  cursor: pointer;
+  transition: transform var(--transition-fast);
+}
+
+.bp-game:hover {
+  transform: translateY(-2px);
+}
+
+.bp-game-icon {
+  font-size: 1.8rem;
+}
+
+.bp-game span:last-child {
+  font-size: 0.9rem;
+  color: var(--text-soft);
+}
+
+.bp-tips {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+/* --- The stage (rehearsal and chapter challenge) --- */
+.bp-stage,
+.bp-stage-lobby {
+  align-items: center;
+  text-align: center;
+}
+
+.bp-stage-lobby p {
+  margin: 0;
+}
+
+.bp-mic {
+  font-size: 3.5rem;
+}
+
+.bp-stage-tag {
+  font-weight: 700;
+  color: var(--text-soft);
+}
+
+.bp-bells {
+  font-size: 1.4rem;
+}
+
+/* A rung bell stays, pale: you can see what's left, nothing flashes red. */
+.bp-bell-gone {
+  opacity: 0.35;
+  filter: grayscale(1);
+}
+
+/* The stage clock: a ring that empties. When it's out it only says "time to spell". */
+.bp-clock {
+  --clock: 360deg;
+  width: 4.2rem;
+  height: 4.2rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: conic-gradient(var(--primary) var(--clock), color-mix(in srgb, var(--border) 50%, transparent) 0);
+  transition: background var(--transition-normal);
+}
+
+.bp-clock span {
+  width: 3.3rem;
+  height: 3.3rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--card);
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+
+.bp-clock.is-up {
+  background: var(--warning);
+}
+
+.bp-asks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+  justify-content: center;
+}
+
+.bp-clue {
+  margin: 0;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-md);
+  background: var(--card-soft);
+  max-width: 34rem;
+}
+
+.bp-input {
+  font-size: 1.5rem;
+  text-align: center;
+  max-width: 22rem;
+  width: 100%;
+}
+
+.bp-input.right {
+  border-color: var(--success);
+}
+
+.bp-input.wrong {
+  border-color: var(--warning);
+}
+
+.bp-verdict {
+  position: relative;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.bp-verdict.right {
+  color: var(--success);
+}
+
+.bp-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-sm);
+  width: 100%;
+  max-width: 30rem;
+}
+
+.bp-option {
+  font: inherit;
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding: var(--spacing-md) var(--spacing-sm);
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.bp-option.is-right {
+  border-color: var(--success);
+  background: color-mix(in srgb, var(--success) 18%, transparent);
+}
+
+.bp-option.is-wrong {
+  border-color: var(--warning);
+  opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bp-cell.is-today {
+    animation: none;
+  }
+  .bp-game,
+  .bp-jar-honey,
+  .bp-bar span,
+  .bp-clock {
+    transition: none;
+  }
+}

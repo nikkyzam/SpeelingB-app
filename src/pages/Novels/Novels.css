@@ -175,3 +175,15 @@
   .nv-chapter:hover { transform: none; }
   .nv-card { animation: none; }
 }
+
+.nv-challenge {
+  margin-top: 1.25rem;
+  padding: 1rem;
+  border-radius: var(--radius-lg);
+  background: var(--card-soft);
+  text-align: center;
+}
+
+.nv-challenge p {
+  margin: 0 0 0.6rem;
+}

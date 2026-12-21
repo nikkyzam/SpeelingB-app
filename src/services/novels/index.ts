@@ -15,6 +15,7 @@ import { doc, getDoc } from 'firebase/firestore'
 import { db } from '../../config/firebase'
 import { wordBank, type Word } from '../wordBank'
 import { CHAMPIONS_2027 } from '../wordLists'
+import { localDay } from '../progress/ReviewSchedule'
 
 export interface NovelInfo {
   id: string
@@ -23,11 +24,13 @@ export interface NovelInfo {
   icon: string
   /** The private list whose words the book uses (and explains when tapped). */
   list: string
+  /** How many chapters it has (the bee plan spreads them over the days before the bee). */
+  chapters: number
 }
 
 export const NOVELS: readonly NovelInfo[] = [
-  { id: 'lydia-hart-1', title: 'Lydia Hart and the Hive of Words', subtitle: 'Book 1 · From the class bee to the state bee', icon: '🐝', list: CHAMPIONS_2027 },
-  { id: 'lydia-hart-2', title: 'Lydia Hart and the Champion’s Stage', subtitle: 'Book 2 · All the way to Washington', icon: '🏆', list: CHAMPIONS_2027 },
+  { id: 'lydia-hart-1', title: 'Lydia Hart and the Hive of Words', subtitle: 'Book 1 · From the class bee to the state bee', icon: '🐝', list: CHAMPIONS_2027, chapters: 20 },
+  { id: 'lydia-hart-2', title: 'Lydia Hart and the Champion’s Stage', subtitle: 'Book 2 · All the way to Washington', icon: '🏆', list: CHAMPIONS_2027, chapters: 20 },
 ]
 
 export const novelInfo = (id: string) => NOVELS.find((b) => b.id === id)
@@ -116,7 +119,8 @@ export function findNovelWord(text: string, list: string = CHAMPIONS_2027): Word
 export const NOVEL_PROGRESS_KEY = 'novel_progress'
 export const NOVEL_PROGRESS_EVENT = 'novelProgressUpdated'
 
-export type NovelProgress = Record<string, { read: number[]; last?: number }>
+/** Per book: chapters read, the one to go back to, and the day each was finished (local YYYY-MM-DD). */
+export type NovelProgress = Record<string, { read: number[]; last?: number; readOn?: Record<string, string>; challenged?: number[] }>
 
 export function getNovelProgress(): NovelProgress {
   try {
@@ -149,5 +153,55 @@ export function markChapterRead(id: string, n: number): void {
   const progress = getNovelProgress()
   const book = progress[id] ?? { read: [] }
   if (book.read.includes(n)) return
-  saveProgress({ ...progress, [id]: { ...book, read: [...book.read, n].sort((a, b) => a - b) } })
+  const readOn = { ...(book.readOn ?? {}), [n]: localDay(new Date()) }
+  saveProgress({ ...progress, [id]: { ...book, read: [...book.read, n].sort((a, b) => a - b), readOn } })
 }
+
+/** Chapters read across every book, and how many were finished on each day. */
+export function chaptersRead(progress: NovelProgress = getNovelProgress()): { total: number; byDay: Record<string, number> } {
+  let total = 0
+  const byDay: Record<string, number> = {}
+  for (const b of NOVELS) {
+    const book = progress[b.id]
+    if (!book) continue
+    total += book.read.length
+    for (const n of book.read) {
+      const d = book.readOn?.[n]
+      if (d) byDay[d] = (byDay[d] ?? 0) + 1
+    }
+  }
+  return { total, byDay }
+}
+
+/** A chapter challenge was finished. True the first time for that chapter (its stars are paid once). */
+export function markChallenged(id: string, n: number): boolean {
+  const progress = getNovelProgress()
+  const book = progress[id] ?? { read: [] }
+  if (book.challenged?.includes(n)) return false
+  saveProgress({ ...progress, [id]: { ...book, challenged: [...(book.challenged ?? []), n].sort((a, b) => a - b) } })
+  return true
+}
+
+/**
+ * The chapter's list words, once each, with the chapter's own sentence for
+ * each (the word blanked out, the bold marks gone).
+ */
+export function chapterWords(text: string, find: (bold: string) => Word | undefined): { word: Word; sentence: string }[] {
+  const seen = new Set<string>()
+  const out: { word: Word; sentence: string }[] = []
+  const body = text.replace(/^\s*#[^\n]*\n/, '').replace(/\s*\n\s*/g, ' ')
+  const sentences = body.match(/[^.!?]+[.!?]+["”’)]*/g) ?? [body]
+  for (const s of sentences) {
+    for (const m of s.matchAll(/\*\*(.+?)\*\*/g)) {
+      const word = find(m[1])
+      if (!word || seen.has(word.id)) continue
+      seen.add(word.id)
+      const blanked = s.replace(m[0], '_____').replace(/\*\*(.+?)\*\*/g, '$1').trim()
+      out.push({ word, sentence: blanked })
+    }
+  }
+  return out
+}
+
+/** Every chapter in every book. */
+export const totalChapters = (): number => NOVELS.reduce((sum, b) => sum + b.chapters, 0)

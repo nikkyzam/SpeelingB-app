@@ -1,5 +1,6 @@
 import { useUserStore } from '../../stores/userStore'
 import ReviewSchedule from './ReviewSchedule'
+import { noteReviewDone } from '../beePlan'
 
 /** Local calendar day, YYYY-MM-DD — a week turns over at the child's midnight. */
 const localDay = (d: Date): string =>
@@ -416,6 +417,11 @@ export class LearningFlowController {
     return this.progress.dailyQuizPassedDate === new Date().toDateString()
   }
 
+  /** The local day (YYYY-MM-DD) each word was first learned, where known. */
+  getWordLearnedDates(): Record<string, string> {
+    return { ...(this.progress.wordLearnedDates || {}) }
+  }
+
   /**
    * This week's words: everything first learned in the last seven days.
    *
@@ -630,6 +636,7 @@ export class LearningFlowController {
    *  until the interval passes. */
   markReviewDone(): void {
     this.progress.lastReviewDate = new Date().toISOString()
+    noteReviewDone()
     this.saveProgress()
   }
 

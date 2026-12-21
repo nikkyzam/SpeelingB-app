@@ -36,6 +36,7 @@ export const USER_KEYS = [
   'quiz_resume',
   'big_test_history',
   'novel_progress',
+  'bee_plan',
   'family_rewards',
 
   // stars and rewards

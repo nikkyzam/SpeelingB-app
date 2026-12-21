@@ -1,0 +1,45 @@
+/* The bee plan's countdown on the spelling home. */
+.bee-plan-card {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  width: 100%;
+  font: inherit;
+  text-align: left;
+  padding: var(--spacing-md);
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--gold-deep);
+  background:
+    radial-gradient(circle at 0% 50%, color-mix(in srgb, var(--gold) 35%, transparent), transparent 60%),
+    var(--card);
+  color: var(--text);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+
+.bee-plan-card-count {
+  font-family: var(--font-primary);
+  color: var(--gold-deep);
+  line-height: 1;
+  font-size: 2.4rem;
+  min-width: 3rem;
+  text-align: center;
+}
+
+.bee-plan-card-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.bee-plan-card-text strong {
+  font-family: var(--font-primary);
+  font-size: 1.1rem;
+}
+
+.bee-plan-card-text span {
+  color: var(--text-soft);
+  font-size: 0.9rem;
+}
+

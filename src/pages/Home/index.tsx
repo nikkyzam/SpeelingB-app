@@ -12,6 +12,7 @@ import Button from '../../components/common/Button'
 import ExplorerLevel from '../../components/progress/ExplorerLevel'
 import BuddyCard from '../../components/buddy/BuddyCard'
 import NextUp from '../../components/progress/NextUp'
+import BeePlanCard from '../../components/progress/BeePlanCard'
 import WordProgress from '../../components/progress/WordProgress'
 import WordOfTheDay from '../../components/learning/WordOfTheDay'
 import SeasonalBanner from '../../components/seasonal/SeasonalBanner'
@@ -70,6 +71,7 @@ const Home: React.FC = () => {
     // here, not find it one screen into a "Big Test" button.
     { icon: '🎓', label: 'Big Spelling Test', sub: 'Spell every word you know', path: '/big-test?type=spelling', tone: 'primary' },
     { icon: '💬', label: 'Big Vocabulary Test', sub: 'What does each word mean?', path: '/big-test?type=vocabulary', tone: 'secondary' },
+    { icon: '🗓️', label: 'My Bee Plan', sub: 'Get ready for a real bee', path: '/bee-plan', tone: 'accent' },
     { icon: '📚', label: 'Lydia Hart Books', sub: 'A story full of bee words', path: '/novels', tone: 'accent' },
     {
       icon: '🎮',
@@ -120,6 +122,9 @@ const Home: React.FC = () => {
 
       {/* Limited-time seasonal words, only while the event runs */}
       <SeasonalBanner />
+
+      {/* A child preparing for a real bee sees the countdown and today's plan first. */}
+      <BeePlanCard />
 
       {/* One clear thing to do, before any of the other choices */}
       <NextUp />

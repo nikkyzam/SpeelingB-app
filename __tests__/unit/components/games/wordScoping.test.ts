@@ -34,8 +34,8 @@ const playPages = fs
   .filter((p) => fs.existsSync(p.file))
   // Pages that legitimately present the whole bank: the hub is where words are
   // chosen in the first place, and Review/DailyQuiz work off the same list.
-  // BigTest covers the child's chosen study list whole; it has its own check below.
-  .filter((p) => !['LearningHub', 'Review', 'DailyQuiz', 'GameCenter', 'BigTest'].includes(p.name))
+  // BigTest covers the child's chosen study list whole; it and BeePlan have their own checks below.
+  .filter((p) => !['LearningHub', 'Review', 'DailyQuiz', 'GameCenter', 'BigTest', 'BeePlan'].includes(p.name))
 
 /**
  * The learn/quiz components are where the day's words are actually taught, and
@@ -104,6 +104,17 @@ describe('games only use the words a child is learning', () => {
     const src = fs.readFileSync(path.join(PAGES_DIR, 'BigTest/index.tsx'), 'utf-8')
     const uses = [...new Set(src.match(/wordBank\.(\w+)/g) || [])]
     expect(uses.sort()).toEqual(['wordBank.getWordById', 'wordBank.getWordsForList', 'wordBank.hasList'])
+  })
+
+  it('the bee plan counts its list to plan the days, and its games use no bank at all', () => {
+    // Setting the plan up counts the words left on the chosen list; that is planning, not play.
+    const setup = fs.readFileSync(path.join(PAGES_DIR, 'BeePlan/index.tsx'), 'utf-8')
+    expect([...new Set(setup.match(/wordBank\.(\w+)/g) || [])].sort()).toEqual(['wordBank.getLearningList', 'wordBank.hasList'])
+    // The rehearsal plays the plan's learned words (useBeePlan); the challenge plays the chapter's own words.
+    for (const game of ['Rehearsal.tsx', 'ChapterChallenge.tsx']) {
+      const src = fs.readFileSync(path.join(PAGES_DIR, 'BeePlan', game), 'utf-8')
+      expect(src.match(/wordBank\.\w+/g), game).toBeNull()
+    }
   })
 
   it('WordChef uses the bank only to check spelling, never to pick words', () => {

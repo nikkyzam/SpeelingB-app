@@ -211,6 +211,19 @@ const ChapterReader: React.FC<{ bookId: string; n: number }> = ({ bookId, n }) =
             )}
             <Button onClick={finish}>{n < count ? `Next: Chapter ${n + 1} →` : '🎉 The end — back to the books'}</Button>
           </div>
+          <div className="nv-challenge">
+            <p>Ready for a quick game on this chapter’s bold words?</p>
+            <Button
+              variant="secondary"
+              icon="🔎"
+              onClick={() => {
+                markChapterRead(bookId, n)
+                navigate(`/novels/${bookId}/${n}/challenge`)
+              }}
+            >
+              Chapter Challenge
+            </Button>
+          </div>
         </article>
       )}
 

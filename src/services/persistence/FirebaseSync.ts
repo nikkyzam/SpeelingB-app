@@ -94,6 +94,8 @@ const CHANGE_EVENTS = [
   'streakUpdated',
   'subjectProgressUpdated',
   'bigTestUpdated',
+  'novelProgressUpdated',
+  'beePlanUpdated',
 ];
 if (typeof window !== 'undefined') {
   for (const name of CHANGE_EVENTS) {
