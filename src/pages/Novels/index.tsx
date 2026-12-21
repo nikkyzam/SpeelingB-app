@@ -114,9 +114,9 @@ const Bookshelf: React.FC = () => {
                     ? 'Couldn’t open'
                     : done >= total && done > 0
                       ? '🎉 Finished!'
-                      : done
-                        ? `${done} of ${total} chapters`
-                        : `${total} chapters`}
+                      : done || mine?.last
+                        ? '📖 Keep reading'
+                        : '✨ New story'}
               </span>
               {done > 0 && (
                 <span className="nv-shelf-bar" aria-hidden>
@@ -139,7 +139,11 @@ const BookContents: React.FC<{ book: NovelInfo }> = ({ book }) => {
   const load = books[book.id] ?? { state: 'loading' }
   const mine = progress[book.id]
   const read = new Set(mine?.read ?? [])
-  const resume = mine?.place?.n ?? mine?.last
+  const total = load.state === 'ready' ? load.data.chapters.length : book.chapters
+  const finished = read.size >= total
+  // Where to pick up: the bookmark, else the first chapter not read yet.
+  const firstUnread = Array.from({ length: total }, (_, i) => i + 1).find((c) => !read.has(c))
+  const resume = finished ? undefined : (mine?.place?.n ?? mine?.last ?? (read.size ? firstUnread : undefined))
 
   return (
     <div className={`novels-page nv-contents ${seriesInfo(book.series)?.young ? 'is-young' : ''}`}>
@@ -156,10 +160,14 @@ const BookContents: React.FC<{ book: NovelInfo }> = ({ book }) => {
           {load.state === 'ready' && (
             <>
               <p className="nv-progress">
-                {read.size} of {load.data.chapters.length} chapters read
+                {finished
+                  ? '🎉 You finished this book!'
+                  : resume
+                    ? `📖 Chapter ${resume} is waiting for you.`
+                    : '✨ A new story is waiting for you.'}
               </p>
               <Button onClick={() => navigate(`/novels/${book.id}/${resume ?? 1}`)} icon="📖">
-                {resume ? `Keep reading · Chapter ${resume}` : 'Start reading'}
+                {finished ? 'Read it again' : resume ? 'Keep reading' : 'Start reading'}
               </Button>
             </>
           )}
@@ -168,25 +176,23 @@ const BookContents: React.FC<{ book: NovelInfo }> = ({ book }) => {
       {load.state === 'loading' && <p className="nv-note">Opening the book…</p>}
       {load.state === 'missing' && <p className="nv-note">This book isn’t on the shelf yet.</p>}
       {load.state === 'error' && <p className="nv-note">Couldn’t open this book. Check the internet and try again.</p>}
-      {load.state === 'ready' && (
-        <section className="nv-toc" aria-label="Contents">
-          <h2>Contents</h2>
+      {/* Only the chapters already read, tucked away, so a long book never looks like a long list of work. */}
+      {load.state === 'ready' && read.size > 0 && (
+        <details className="nv-again">
+          <summary>Read a chapter again</summary>
           <ol className="nv-chapters">
-            {load.data.chapters.map((c) => (
-              <li key={c.n}>
-                <button
-                  type="button"
-                  className={`nv-chapter ${read.has(c.n) ? 'is-read' : ''}`}
-                  onClick={() => navigate(`/novels/${book.id}/${c.n}`)}
-                >
-                  <span className="nv-chapter-n">{read.has(c.n) ? '✓' : c.n}</span>
-                  <span className="nv-chapter-title">{c.title.replace(/^Chapter \d+:\s*/, '')}</span>
-                  <span className="nv-chapter-words">{c.words} bee words</span>
-                </button>
-              </li>
-            ))}
+            {load.data.chapters
+              .filter((c) => read.has(c.n))
+              .map((c) => (
+                <li key={c.n}>
+                  <button type="button" className="nv-chapter is-read" onClick={() => navigate(`/novels/${book.id}/${c.n}`)}>
+                    <span className="nv-chapter-n">✓</span>
+                    <span className="nv-chapter-title">{c.title.replace(/^Chapter \d+:\s*/, '')}</span>
+                  </button>
+                </li>
+              ))}
           </ol>
-        </section>
+        </details>
       )}
     </div>
   )

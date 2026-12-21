@@ -87,6 +87,7 @@ const BookReader: React.FC<{ book: NovelInfo; n: number }> = ({ book, n }) => {
   const opened = useRef(Date.now())
   const timers = useRef<number[]>([])
   const touch = useRef<{ x: number; y: number } | null>(null)
+  const swiped = useRef(false)
 
   useEffect(() => {
     const bump = () => setListTick((t) => t + 1)
@@ -131,8 +132,9 @@ const BookReader: React.FC<{ book: NovelInfo; n: number }> = ({ book, n }) => {
     }
     const want = topPara.current
     let i = 0
+    // The first page of that paragraph: a long paragraph runs on over pages that share its start.
     pages.forEach((p, k) => {
-      if (p.start <= want) i = k
+      if (p.start <= want && (k === 0 || pages[k - 1].start < p.start)) i = k
     })
     setAt(align(i))
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -339,10 +341,7 @@ const BookReader: React.FC<{ book: NovelInfo; n: number }> = ({ book, n }) => {
         <button type="button" className="nv-back" onClick={() => navigate(`/novels/${book.id}`)}>
           ← Book
         </button>
-        <span className="nv-where">
-          Chapter {n}
-          {count ? <span className="nv-where-of"> of {count}</span> : null}
-        </span>
+        <span className="nv-where">Chapter {n}</span>
         <span className="nv-tools">
           <span className="nv-jar" aria-label={`${found} of ${jarTotal} bee words found`} title="Bee words you found">
             🍯 {found}/{jarTotal}
@@ -380,7 +379,27 @@ const BookReader: React.FC<{ book: NovelInfo; n: number }> = ({ book, n }) => {
               if (!start) return
               const dx = e.clientX - start.x
               const dy = e.clientY - start.y
-              if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) flip(dx < 0 ? 1 : -1)
+              if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+                swiped.current = true
+                flip(dx < 0 ? 1 : -1)
+              }
+            }}
+            onClick={(e) => {
+              // A swipe already turned the page; a tap on a word or button does its own thing.
+              if (swiped.current) {
+                swiped.current = false
+                return
+              }
+              if ((e.target as HTMLElement).closest('button, a, input')) return
+              // The first tap after a word card just closes it.
+              if (picked) {
+                setPicked(null)
+                return
+              }
+              // Tap the right of the page to go on, the left to go back (on two pages, the left page goes back).
+              const box = e.currentTarget.getBoundingClientRect()
+              const x = box.width ? (e.clientX - box.left) / box.width : 1
+              flip(x < (per === 2 ? 0.5 : 0.3) ? -1 : 1)
             }}
           >
             {per === 2 ? (
@@ -404,11 +423,7 @@ const BookReader: React.FC<{ book: NovelInfo; n: number }> = ({ book, n }) => {
               ‹
             </button>
             <span className="nv-pageno">
-              {at + 1 >= pageCount
-                ? 'The End'
-                : per === 2 && at + 2 <= pageCount
-                  ? `Pages ${at + 1}–${Math.min(at + 2, pageCount)} of ${pageCount}`
-                  : `Page ${at + 1} of ${pageCount}`}
+              {at + per > endPage ? 'The End' : per === 2 ? `Pages ${at + 1}–${at + 2}` : `Page ${at + 1}`}
             </span>
             <button type="button" className="nv-turn is-next" onClick={() => flip(1)} disabled={at + per > endPage} aria-label="Next page">
               ›

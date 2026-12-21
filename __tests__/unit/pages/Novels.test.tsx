@@ -117,6 +117,29 @@ describe('reading a chapter', () => {
     expect(getNovelProgress()['lydia-hart-1'].read).toEqual([1])
   })
 
+  it('turns the page with a tap on the page, but a tap on a word opens the word', async () => {
+    renderAt('/novels/lydia-hart-1/1')
+    await screen.findByRole('heading', { name: 'Hello' })
+    expect(screen.queryByText(/of \d+/, { selector: '.nv-where, .nv-pageno' })).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'flumbrous' }))
+    expect(screen.getByRole('dialog')).toBeInTheDocument()
+    expect(screen.queryByText(/You finished Chapter 1/)).not.toBeInTheDocument()
+    // The next tap on the page just closes the word card…
+    fireEvent.click(screen.getByText(/after lunch/))
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    // …and the one after turns the page.
+    fireEvent.click(screen.getByText(/after lunch/))
+    expect(await screen.findByText(/You finished Chapter 1/)).toBeInTheDocument()
+  })
+
+  it('opens on the title page even when the first paragraph runs over several pages', async () => {
+    const long = Array.from({ length: 120 }, (_, i) => `Word${i} went on.`).join(' ')
+    fs.docs['wordLists/novel-lydia-hart-1--1'] = { ...chapterOne, text: `${long}\n\nThe end.` }
+    renderAt('/novels/lydia-hart-1/1')
+    expect(await screen.findByRole('heading', { name: 'Hello' })).toBeInTheDocument()
+    expect(screen.getByText('Page 1')).toBeInTheDocument()
+  })
+
   it('puts tapped words in the word jar', async () => {
     renderAt('/novels/lydia-hart-1/1')
     await screen.findByRole('heading', { name: 'Hello' })
@@ -154,15 +177,23 @@ describe('laying out pages', () => {
 })
 
 describe('the bookshelf', () => {
-  it('shows the books on the shelf, and a book’s contents with the chapters read ticked', async () => {
-    markChapterRead('lydia-hart-1', 1)
+  it('opens a book to one read button, with no long list of chapters', async () => {
     renderAt('/novels?series=lydia-hart')
     fireEvent.click(await screen.findByRole('button', { name: /Lydia Hart and the Hive of Words/ }))
-    const first = await screen.findByRole('button', { name: /Hello/ })
-    expect(first).toHaveClass('is-read')
-    expect(screen.getByRole('button', { name: /Again/ })).not.toHaveClass('is-read')
-    expect(screen.getByText(/1 of 2 chapters read/)).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: /Start reading/ })).toBeInTheDocument()
+    expect(await screen.findByRole('button', { name: /Start reading/ })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /Hello/ })).not.toBeInTheDocument()
+    expect(screen.queryByText(/of 2 chapters/)).not.toBeInTheDocument()
+    expect(screen.queryByText(/Read a chapter again/)).not.toBeInTheDocument()
+  })
+
+  it('picks up at the next chapter, and tucks away only the chapters already read', async () => {
+    markChapterRead('lydia-hart-1', 1)
+    renderAt('/novels/lydia-hart-1')
+    expect(await screen.findByRole('button', { name: /Keep reading/ })).toBeInTheDocument()
+    expect(screen.getByText(/Chapter 2 is waiting/)).toBeInTheDocument()
+    expect(screen.getByText(/Read a chapter again/)).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Hello/ })).toHaveClass('is-read')
+    expect(screen.queryByRole('button', { name: /Again/ })).not.toBeInTheDocument()
   })
 
   it('says when a book has not been put on the shelf', async () => {
