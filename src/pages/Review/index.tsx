@@ -10,6 +10,7 @@ import SpellMode, { SpellResult } from '../../components/learning/SpellMode'
 import Celebration, { CelebrationData } from '../../components/common/Celebration'
 import './Review.css'
 
+/** Most older words in one review. Today's words come on top, every one of them. */
 const HOW_MANY = 8
 /**
  * Stars for finishing a review. SpellMode already pays a star for every word
@@ -49,8 +50,12 @@ const Review: React.FC = () => {
       if (stubborn.length > 0) return { words: stubborn, source: 'tricky' }
     }
 
-    // Words the scheduler says are ripe: hardest and longest-waiting first.
-    const due = resolve(ReviewSchedule.getDueWordIds(HOW_MANY))
+    // Every word learned today, then the words the scheduler says are ripe
+    // (hardest and longest-waiting first). A word got right today isn't due
+    // until later, so the scheduler alone left most of today's words out.
+    const due = resolve([
+      ...new Set([...learningFlow.getWordsLearnedToday(), ...ReviewSchedule.getDueWordIds(HOW_MANY)]),
+    ])
     if (due.length > 0) return { words: due, source: 'due' }
 
     // Nothing scheduled yet (a brand new learner, or everything is fresh) —
@@ -59,8 +64,8 @@ const Review: React.FC = () => {
   }, [learningFlow, tricky, missedKey])
 
   /**
-   * Only the scheduled review — the due words, or the sample when nothing is
-   * due — is the review half of the games gate. A `missed` session (one or two
+   * Only the scheduled review — today's words and the due ones, or the sample
+   * when there are neither — is the review half of the games gate. A `missed` session (one or two
    * words just missed in a quiz or a practice test) or a tricky-words drill is
    * extra practice: marking the review done for it let one just-missed word
    * clear today's review while the due words waited. Whatever such a session
