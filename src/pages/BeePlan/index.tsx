@@ -325,8 +325,9 @@ const PlanDashboard: React.FC<{ state: BeePlanState; onEdit: () => void }> = ({ 
             </div>
             {plan.books && (
               <div>
+                {/* Counts up only: a total like "of 40" makes the books feel like a mountain. */}
                 <strong>{state.chaptersDone}</strong>
-                <span>of {state.chaptersTotal} chapters read</span>
+                <span>{state.chaptersDone === 1 ? 'chapter' : 'chapters'} read so far</span>
               </div>
             )}
             {stats.daysGone > 0 && (

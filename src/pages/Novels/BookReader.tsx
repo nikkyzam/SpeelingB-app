@@ -58,7 +58,7 @@ const useWide = () => {
   return wide
 }
 
-const plain = (pieces: NovelPiece[][]) => pieces.map((p) => p.map((x) => x.text).join('')).join('\n\n')
+const plain = (pieces: NovelPiece[][]) => pieces.filter((p) => !p[0]?.rule).map((p) => p.map((x) => x.text).join('')).join('\n\n')
 const chapterName = (title: string) => title.replace(/^Chapter \d+:\s*/, '')
 
 /** `/novels/:bookId/:chapter`: the chapter as a book whose pages turn. Bold words open a card with the word's meaning. */
@@ -288,6 +288,9 @@ const BookReader: React.FC<{ book: NovelInfo; n: number }> = ({ book, n }) => {
       )
     }
     const page = pages[i]
+    // A slanted opening line ("Friday, 5:00 a.m.") is a time stamp: the big first letter goes on the story after it.
+    const stamped = page.first && page.paras.length > 1 && page.paras[0].every((p) => p.italic)
+    const opening = stamped ? 1 : 0
     return (
       <div className={`nv-paper is-${side}`}>
         <div className="nv-running" aria-hidden>
@@ -308,7 +311,7 @@ const BookReader: React.FC<{ book: NovelInfo; n: number }> = ({ book, n }) => {
         )}
         <div className="nv-text">
           {page.paras.map((pieces, k) => (
-            <p key={k} className={page.first && k === 0 ? 'nv-dropcap' : page.cont?.includes(k) ? 'nv-cont' : ''}>
+            <p key={k} className={pieces[0]?.rule ? 'nv-break' : stamped && k === 0 ? 'nv-stamp' : page.first && k === opening ? 'nv-dropcap' : page.cont?.includes(k) ? 'nv-cont' : ''}>
               {pieces.map((piece, j) =>
                 piece.word ? (
                   <button
@@ -319,6 +322,8 @@ const BookReader: React.FC<{ book: NovelInfo; n: number }> = ({ book, n }) => {
                   >
                     {piece.text}
                   </button>
+                ) : piece.italic ? (
+                  <em key={j}>{piece.text}</em>
                 ) : (
                   <React.Fragment key={j}>{piece.text}</React.Fragment>
                 )

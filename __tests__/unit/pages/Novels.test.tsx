@@ -77,6 +77,22 @@ describe('reading a chapter', () => {
     expect(paras[0]).toEqual([{ text: 'Lydia felt ' }, { text: 'flumbrous', word: true }, { text: ' after lunch.' }])
   })
 
+  it('slants *text* and turns --- into a scene break, so no stray marks show', () => {
+    expect(parseChapterText('# T\n\nHe thought, *a **quindle** now?* Yes.\n\n---\n\nLater.')).toEqual([
+      [{ text: 'He thought, ' }, { text: 'a ', italic: true }, { text: 'quindle', word: true, italic: true }, { text: ' now?', italic: true }, { text: ' Yes.' }],
+      [{ text: '❦', rule: true }],
+      [{ text: 'Later.' }],
+    ])
+  })
+
+  it('gives the big first letter to the story, not to a time stamp above it', async () => {
+    fs.docs['wordLists/novel-lydia-hart-1--1'] = { ...chapterOne, text: '# T\n\n*Friday, 5:00 a.m.*\n\nLydia ran.\n\nShe hid.' }
+    renderAt('/novels/lydia-hart-1/1')
+    expect((await screen.findByText('Friday, 5:00 a.m.')).closest('p')).toHaveClass('nv-stamp')
+    expect(screen.getByText('Lydia ran.')).toHaveClass('nv-dropcap')
+    expect(screen.getByText('She hid.')).not.toHaveClass('nv-dropcap')
+  })
+
   it('finds a bold word on the list whatever its capitals', () => {
     expect(findNovelWord('Flumbrous')?.meaning).toBe('Sleepy in a cozy way.')
     expect(findNovelWord('quindle')?.word).toBe('Quindle')
@@ -226,8 +242,8 @@ describe('the three series', () => {
     const shelf = await screen.findByRole('button', { name: /Penny Plum Starts Third Grade/ })
     await waitFor(() => expect(shelf.querySelector('img')).toHaveAttribute('src', expect.stringMatching(/^data:image\/svg\+xml/)))
     expect(document.querySelectorAll('.nv-shelf-book')).toHaveLength(8)
-    fireEvent.click(screen.getByRole('button', { name: /Micah Reed, Word Spy/ }))
-    expect(screen.getByRole('button', { name: /Micah Reed and the Lexicon Code/ })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /Jude Mercer, Spy/ }))
+    expect(screen.getByRole('button', { name: /Jude Mercer: The Babel Switch/ })).toBeInTheDocument()
     expect(document.querySelectorAll('.nv-shelf-book')).toHaveLength(2)
   })
 
@@ -243,11 +259,11 @@ describe('the three series', () => {
 
   it('counts reading series by series', () => {
     markChapterRead('penny-plum-2', 3)
-    markChapterRead('micah-reed-1', 1)
+    markChapterRead('jude-mercer-1', 1)
     expect(chaptersRead(getNovelProgress(), 'penny-plum').total).toBe(1)
     expect(chaptersRead(getNovelProgress()).total).toBe(2)
     expect(totalChapters('penny-plum')).toBe(40)
-    expect(totalChapters('micah-reed')).toBe(40)
-    expect(nextUnreadChapter(getNovelProgress(), 'micah-reed')).toEqual({ bookId: 'micah-reed-1', n: 2 })
+    expect(totalChapters('jude-mercer')).toBe(40)
+    expect(nextUnreadChapter(getNovelProgress(), 'jude-mercer')).toEqual({ bookId: 'jude-mercer-1', n: 2 })
   })
 })

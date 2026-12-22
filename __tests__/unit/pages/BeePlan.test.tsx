@@ -125,6 +125,9 @@ describe('following the plan', () => {
     const learn = screen.getByText(/new words/).closest('li')!
     expect(learn).toHaveClass('is-done')
     expect(screen.getByText(/of 30 words learned/).previousSibling).toHaveTextContent('4')
+    // Chapters only count up: no "of 40" to make the books look long.
+    expect(screen.getByText('chapters read so far').previousSibling).toHaveTextContent('0')
+    expect(screen.queryByText(/chapters read$/)).not.toBeInTheDocument()
     // The honeycomb: the first day had some work, the next none, today is today, the bee at the end.
     const cells = screen.getAllByRole('listitem').filter((li) => li.classList.contains('bp-cell'))
     expect(cells.map((c) => c.className.replace('bp-cell is-', ''))[0]).toBe('some')

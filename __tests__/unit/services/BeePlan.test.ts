@@ -161,6 +161,11 @@ describe('the plan’s log', () => {
     expect(getBeePlan()).toMatchObject({ beeDate: '2027-01-12', createdOn: '2026-12-20', startWordsLeft: 200 })
   })
 
+  it('moves a plan reading the old spy books over to Jude Mercer', () => {
+    localStorage.setItem(BEE_PLAN_KEY, JSON.stringify({ beeDate: '2027-01-12', createdOn: '2026-12-20', list: 'champions-2027', series: 'micah-reed' }))
+    expect(getBeePlan()?.series).toBe('jude-mercer')
+  })
+
   it('freezes the day’s targets once, and notes reviews and rehearsals', () => {
     startBeePlan({ beeDate: '2027-01-12', list: 'test-list', books: true, wordsLeft: 200, chaptersLeft: 40 }, '2026-12-20')
     freezeTargets(10, 2, '2026-12-20')

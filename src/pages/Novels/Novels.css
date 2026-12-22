@@ -77,7 +77,7 @@
     6px 1px 0 -2px #e2d5b3,
     8px 3px 14px rgba(0, 0, 0, 0.28);
 }
-.nv-bookcover.series-micah-reed { --cloth-a: #2f4f86; --cloth-b: #14213d; }
+.nv-bookcover.series-jude-mercer { --cloth-a: #3a2f4a; --cloth-b: #14121c; }
 .nv-bookcover.series-penny-plum { --cloth-a: #f6a6d0; --cloth-b: #9b5de5; }
 .nv-bookcover.is-large { width: min(220px, 42vw); flex: none; }
 .nv-bookcover-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -267,7 +267,7 @@
   background: linear-gradient(135deg, #7a4a24, #4e2d14);
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.3);
 }
-.series-micah-reed .nv-book.is-spread { background: linear-gradient(135deg, #2f4f86, #14213d); }
+.series-jude-mercer .nv-book.is-spread { background: linear-gradient(135deg, #3a2f4a, #14121c); }
 .series-penny-plum .nv-book.is-spread { background: linear-gradient(135deg, #c77dff, #7b2cbf); }
 .nv-half { position: relative; min-width: 0; display: flex; }
 .nv-gutter {
@@ -346,6 +346,7 @@
 .nv-text p.nv-dropcap,
 .nv-text p.nv-cont { text-indent: 0; }
 .nv-text p.nv-cont { margin-top: 0; }
+.nv-text p.nv-stamp { text-indent: 0; margin-bottom: 0.7em; }
 .nv-text p.nv-dropcap::first-letter {
   float: left;
   font-size: 3.4em;
@@ -591,3 +592,6 @@
   border-radius: 12px;
   background: var(--paper);
 }
+
+/* the little ornament between two scenes */
+.nv-text p.nv-break { text-indent: 0; text-align: center; margin: 0.8em 0; opacity: 0.55; }

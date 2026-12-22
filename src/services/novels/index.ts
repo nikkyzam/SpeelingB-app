@@ -1,7 +1,7 @@
 /**
  * The story books: series written for this app that use the words of the
  * 2027 champions study list, each word once in **bold**.
- * - Lydia Hart (2 novels, a 6th-grade girl) and Micah Reed (2 spy novels, a
+ * - Lydia Hart (2 novels, a 6th-grade girl) and Jude Mercer (2 spy novels, a
  *   12-year-old boy) each use every word on the list.
  * - Penny Plum (8 short picture books, a 3rd-grade girl) uses every One Bee
  *   word and some easier Two Bee words, with a drawing for every chapter.
@@ -33,7 +33,7 @@ export interface NovelInfo {
   series: SeriesId
 }
 
-export type SeriesId = 'lydia-hart' | 'micah-reed' | 'penny-plum'
+export type SeriesId = 'lydia-hart' | 'jude-mercer' | 'penny-plum'
 
 export interface SeriesInfo {
   id: SeriesId
@@ -46,7 +46,7 @@ export interface SeriesInfo {
 
 export const SERIES: readonly SeriesInfo[] = [
   { id: 'lydia-hart', title: 'Lydia Hart', icon: '🐝', blurb: 'A sixth grader on her way to the National Spelling Bee. Every word on the champions list is in them.' },
-  { id: 'micah-reed', title: 'Micah Reed, Word Spy', icon: '🕵️', blurb: 'A twelve-year-old code-breaker on the trail of a stolen secret. Every word on the champions list is in them.' },
+  { id: 'jude-mercer', title: 'Jude Mercer, Spy', icon: '🕶️', blurb: 'His sister has vanished, a billionaire is changing every word on earth, and the clock is ticking. Every word on the champions list is in them.' },
   { id: 'penny-plum', title: 'Penny Plum', icon: '🐐', blurb: 'Funny picture books about a third grader, her runaway goat and her Word Jar. Every One Bee word and some Two Bee words.', young: true },
 ]
 
@@ -66,8 +66,8 @@ const PENNY: [string, string][] = [
 export const NOVELS: readonly NovelInfo[] = [
   { id: 'lydia-hart-1', title: 'Lydia Hart and the Hive of Words', subtitle: 'Book 1 · From the class bee to the state bee', icon: '🐝', list: CHAMPIONS_2027, chapters: 20, series: 'lydia-hart' },
   { id: 'lydia-hart-2', title: 'Lydia Hart and the Champion’s Stage', subtitle: 'Book 2 · All the way to Washington', icon: '🏆', list: CHAMPIONS_2027, chapters: 20, series: 'lydia-hart' },
-  { id: 'micah-reed-1', title: 'Micah Reed and the Lexicon Code', subtitle: 'Book 1 · A secret hidden in words', icon: '🕵️', list: CHAMPIONS_2027, chapters: 20, series: 'micah-reed' },
-  { id: 'micah-reed-2', title: 'Micah Reed and the Capital Cipher', subtitle: 'Book 2 · The last code, in Washington', icon: '🗝️', list: CHAMPIONS_2027, chapters: 20, series: 'micah-reed' },
+  { id: 'jude-mercer-1', title: 'Jude Mercer: The Babel Switch', subtitle: 'Book 1 · 54 hours to save every word', icon: '⏱️', list: CHAMPIONS_2027, chapters: 20, series: 'jude-mercer' },
+  { id: 'jude-mercer-2', title: 'Jude Mercer: The Perfect Lie', subtitle: 'Book 2 · Trust no voice', icon: '🎙️', list: CHAMPIONS_2027, chapters: 20, series: 'jude-mercer' },
   ...PENNY.map(([title, icon], i): NovelInfo => ({
     id: `penny-plum-${i + 1}`,
     title,
@@ -147,6 +147,10 @@ export const clearNovelCache = () => {
 export interface NovelPiece {
   text: string
   word?: boolean
+  /** Slanted text: a thought, a title, a message. */
+  italic?: boolean
+  /** A break between scenes (the paragraph is only an ornament). */
+  rule?: boolean
 }
 
 /** The chapter as paragraphs of plain text and tappable words. The `# Chapter` line is the title, shown apart. */
@@ -156,12 +160,18 @@ export function parseChapterText(text: string): NovelPiece[][] {
     .split(/\n\s*\n/)
     .map((p) => p.replace(/\s*\n\s*/g, ' ').trim())
     .filter(Boolean)
-    .map((p) =>
-      p
-        .split(/\*\*(.+?)\*\*/)
-        .map((t, i) => (i % 2 ? { text: t, word: true } : { text: t }))
-        .filter((piece) => piece.text)
-    )
+    .map((p) => {
+      if (/^(-{3,}|\*( ?\*){2,})$/.test(p)) return [{ text: '❦', rule: true }]
+      // *slanted* text (thoughts, messages) may run across a bold word.
+      let italic = false
+      return p.split(/\*\*(.+?)\*\*/).flatMap((t, i): NovelPiece[] => {
+        if (i % 2) return [italic ? { text: t, word: true, italic } : { text: t, word: true }]
+        return t.split('*').flatMap((bit, k): NovelPiece[] => {
+          if (k) italic = !italic
+          return bit ? [italic ? { text: bit, italic } : { text: bit }] : []
+        })
+      })
+    })
 }
 
 const fold = (s: string) => s.toLowerCase().replace(/[’‘]/g, "'").trim()
@@ -310,7 +320,7 @@ function cutParagraph(pieces: NovelPiece[], size: number): NovelPiece[][] {
     }
     // Split plain text after sentence ends, so a part can close there.
     for (const bit of piece.text.split(/(?<=[.!?][”"’)]?\s)/)) {
-      push({ text: bit })
+      push({ ...piece, text: bit })
       if (words >= size && /[.!?][”"’)]?\s$/.test(bit)) {
         parts.push(part)
         part = []
@@ -407,7 +417,7 @@ export function chapterWords(text: string, find: (bold: string) => Word | undefi
       const word = find(m[1])
       if (!word || seen.has(word.id)) continue
       seen.add(word.id)
-      const blanked = s.replace(m[0], '_____').replace(/\*\*(.+?)\*\*/g, '$1').trim()
+      const blanked = s.replace(m[0], '_____').replace(/\*/g, '').trim()
       out.push({ word, sentence: blanked })
     }
   }

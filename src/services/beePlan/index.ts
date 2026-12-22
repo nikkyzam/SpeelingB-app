@@ -84,7 +84,8 @@ export function getBeePlan(): BeePlan | null {
       list: saved.list,
       books: saved.books !== false,
       // Plans made before there was a choice read the Lydia Hart books.
-      series: typeof saved.series === 'string' && saved.series ? saved.series : 'lydia-hart',
+      // Plans saved before the spy books were rewritten named the old series.
+      series: saved.series === 'micah-reed' ? 'jude-mercer' : typeof saved.series === 'string' && saved.series ? saved.series : 'lydia-hart',
       createdOn: saved.createdOn,
       startWordsLeft: Math.max(0, Number(saved.startWordsLeft) || 0),
       startChaptersLeft: Math.max(0, Number(saved.startChaptersLeft) || 0),
