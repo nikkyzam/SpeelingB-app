@@ -4,7 +4,7 @@
  * - Lydia Hart (2 novels, a 6th-grade girl) and Jude Mercer (2 spy novels, a
  *   12-year-old boy) each use every word on the list.
  * - Penny Plum (8 short picture books, a 3rd-grade girl) uses every One Bee
- *   word and some easier Two Bee words, with a drawing for every chapter.
+ *   word and some easier Two Bee words, with drawings all through each chapter.
  *
  * The list is copyrighted, and a story that bolds every word on it would
  * publish the list, so the chapters live with the private word lists in
@@ -105,6 +105,8 @@ export interface NovelChapter {
   text: string
   /** The chapter's drawing (SVG), for picture books. */
   picture?: string
+  /** More drawings inside the chapter, in reading order: `at` is the paragraph each one belongs to. */
+  pictures?: { at: number; svg: string }[]
 }
 
 /**
@@ -300,6 +302,8 @@ export interface NovelPage {
   first: boolean
   /** Positions in `paras` that carry on a paragraph from the page before (no indent). */
   cont?: number[]
+  /** The drawing at the top of this page: its place in the chapter's `pictures`. */
+  picture?: number
 }
 
 const wordsIn = (pieces: NovelPiece[]) => pieces.reduce((n, p) => n + p.text.split(/\s+/).filter(Boolean).length, 0)
@@ -338,23 +342,36 @@ function cutParagraph(pieces: NovelPiece[], size: number): NovelPiece[][] {
 /**
  * The chapter laid out as book pages of about `perPage` words. The first page
  * holds the title (and the picture, if there is one), so it takes fewer words.
+ * The drawings inside the chapter (`picturesAt`: the paragraph each belongs to)
+ * each go at the top of the page their paragraph is on.
  */
-export function paginate(paragraphs: NovelPiece[][], perPage: number, hasPicture = false): NovelPage[] {
+export function paginate(paragraphs: NovelPiece[][], perPage: number, hasPicture = false, picturesAt: number[] = []): NovelPage[] {
   const pages: NovelPage[] = []
   const firstBudget = Math.round(perPage * (hasPicture ? 0.3 : 0.65))
   let page: NovelPage = { paras: [], start: 0, first: true }
   let words = 0
-  const budget = () => (page.first ? firstBudget : perPage)
+  const waiting: number[] = []
+  const budget = () => (page.first ? firstBudget : page.picture !== undefined ? perPage * 0.45 : perPage)
   const close = (start: number) => {
     pages.push(page)
     page = { paras: [], start, first: false }
+    if (waiting.length) page.picture = waiting.shift()
     words = 0
   }
   paragraphs.forEach((para, i) => {
+    picturesAt.forEach((at, k) => at === i && waiting.push(k))
+    // Keep the drawing with its paragraph: on this page if there's room under it, else on a new one.
+    let under = false
+    if (waiting.length) {
+      under = words > 0 && !page.first && page.picture === undefined && words < perPage * 0.25
+      if (under) page.picture = waiting.shift()
+      else if (words) close(i)
+    }
     const size = wordsIn(para)
-    // A long paragraph is cut at sentence ends; under the title and picture, sooner.
-    const room = page.first ? firstBudget : perPage * 0.7
-    const parts = size > room ? cutParagraph(para, Math.round(page.first ? firstBudget * 0.8 : perPage * 0.45)) : [para]
+    // A long paragraph is cut at sentence ends; under the title and picture, sooner,
+    // and in small parts when only a little room is left under a drawing.
+    const room = page.first ? firstBudget : perPage * (under ? 0.2 : 0.7)
+    const parts = size > room ? cutParagraph(para, Math.round(page.first ? firstBudget * 0.8 : perPage * (under ? 0.12 : 0.45))) : [para]
     parts.forEach((part, k) => {
       const n = wordsIn(part)
       // Over budget: start a new page, unless this page has nothing on it yet.
@@ -372,6 +389,8 @@ export function paginate(paragraphs: NovelPiece[][], perPage: number, hasPicture
     })
   })
   if (page.paras.length || pages.length === 0) pages.push(page)
+  // Drawings from the very end of the chapter get a page of their own.
+  for (const picture of waiting) pages.push({ paras: [], start: Math.max(0, paragraphs.length - 1), first: false, picture })
   return pages
 }
 

@@ -113,7 +113,7 @@ const BookReader: React.FC<{ book: NovelInfo; n: number }> = ({ book, n }) => {
   const data = chapter.state === 'ready' ? chapter.data : null
   const paragraphs = useMemo(() => (data ? parseChapterText(data.text) : []), [data])
   const perPage = WORDS_A_PAGE[wide ? 'spread' : 'single'][big ? 'big' : 'normal']
-  const pages: NovelPage[] = useMemo(() => paginate(paragraphs, perPage, !!data?.picture), [paragraphs, perPage, data])
+  const pages: NovelPage[] = useMemo(() => paginate(paragraphs, perPage, !!data?.picture, data?.pictures?.map((p) => p.at)), [paragraphs, perPage, data])
   // The text pages, then "The End" of the chapter.
   const endPage = pages.length
   const pageCount = pages.length + 1
@@ -288,6 +288,7 @@ const BookReader: React.FC<{ book: NovelInfo; n: number }> = ({ book, n }) => {
       )
     }
     const page = pages[i]
+    const drawing = page.picture === undefined ? undefined : data.pictures?.[page.picture]?.svg
     // A slanted opening line ("Friday, 5:00 a.m.") is a time stamp: the big first letter goes on the story after it.
     const stamped = page.first && page.paras.length > 1 && page.paras[0].every((p) => p.italic)
     const opening = stamped ? 1 : 0
@@ -309,6 +310,7 @@ const BookReader: React.FC<{ book: NovelInfo; n: number }> = ({ book, n }) => {
             )}
           </header>
         )}
+        {drawing && <img className="nv-picture is-inside" src={svgSource(drawing)} alt={pictureTitle(drawing) ?? `A picture for ${data.title}`} />}
         <div className="nv-text">
           {page.paras.map((pieces, k) => (
             <p key={k} className={pieces[0]?.rule ? 'nv-break' : stamped && k === 0 ? 'nv-stamp' : page.first && k === opening ? 'nv-dropcap' : page.cont?.includes(k) ? 'nv-cont' : ''}>

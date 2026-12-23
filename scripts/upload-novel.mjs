@@ -11,7 +11,10 @@
  * Input: private/novels/<bookId>/ch-01.md, ch-02.md, … Each starts with
  * "# Chapter N: Title"; list words are in **bold**. Picture books also have
  * ch-01.svg, … (one picture per chapter) and cover.svg; they ride along in
- * the chapter (`picture`) and contents (`cover`) documents. An SVG must be
+ * the chapter (`picture`) and contents (`cover`) documents. More pictures
+ * inside a chapter are listed in pictures.json, in reading order:
+ *   { "1": [{ "file": "ch-01-2.svg", "before": "opening words of a paragraph" }] }
+ * and go in the chapter as `pictures: [{ at: <paragraph>, svg }]`. An SVG must be
  * self-contained and inert (no scripts, images, links or event handlers). Every bold run must be a
  * word on the list (checked against private/word-lists/parts/<list>-*.json),
  * so a tap in the reader always finds a meaning.
@@ -66,6 +69,22 @@ const readSvg = (name) => {
   return svg
 }
 const cover = readSvg('cover.svg')
+const picturesPath = join(bookDir, 'pictures.json')
+const inside = existsSync(picturesPath) ? JSON.parse(readFileSync(picturesPath, 'utf8')) : {}
+const bare = (s) => s.replace(/\*/g, '').replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim()
+/** The pictures inside a chapter, each with the paragraph it belongs to (counted as parseChapterText in src/services/novels does). */
+const picturesFor = (n, text) => {
+  const paras = text.replace(/^\s*#[^\n]*\n/, '').split(/\n\s*\n/).filter((p) => p.trim()).map(bare)
+  const found = (inside[n] ?? []).map(({ file, before }) => {
+    const hits = paras.flatMap((p, k) => (p.startsWith(bare(before)) ? [k] : []))
+    if (hits.length !== 1) problems.push(`${file}: "${before}" opens ${hits.length} paragraphs of chapter ${n}, not one`)
+    const svg = readSvg(file)
+    if (!svg) problems.push(`${file}: missing`)
+    return { at: hits[0] ?? 0, svg }
+  })
+  if (found.some((p, k) => k && p.at < found[k - 1].at)) problems.push(`chapter ${n}: list its pictures in reading order`)
+  return found
+}
 const chapters = files.map((f, i) => {
   const text = readFileSync(join(bookDir, f), 'utf8').trim()
   const n = i + 1
@@ -74,14 +93,15 @@ const chapters = files.map((f, i) => {
   const bold = [...text.matchAll(/\*\*(.+?)\*\*/g)].map((m) => m[1])
   for (const b of bold) if (!listWords.has(fold(b))) problems.push(`${f}: **${b}** is not on the ${listId} list`)
   const picture = readSvg(f.replace(/\.md$/, '.svg'))
-  return { n, title: title ?? `Chapter ${n}`, text, words: new Set(bold.map(fold)).size, ...(picture ? { picture } : {}) }
+  const pictures = picturesFor(n, text)
+  return { n, title: title ?? `Chapter ${n}`, text, words: new Set(bold.map(fold)).size, ...(picture ? { picture } : {}), ...(pictures.length ? { pictures } : {}) }
 })
 if (problems.length) {
   console.error(`${problems.length} problem(s):\n` + problems.slice(0, 40).join('\n'))
   process.exit(1)
 }
 const total = chapters.reduce((s, c) => s + c.words, 0)
-console.log(`${bookId}: ${chapters.length} chapters, ${total} list words in bold, ${chapters.filter((c) => c.picture).length} pictures${cover ? ', a cover' : ''}.`)
+console.log(`${bookId}: ${chapters.length} chapters, ${total} list words in bold, ${chapters.reduce((s, c) => s + (c.picture ? 1 : 0) + (c.pictures?.length ?? 0), 0)} pictures${cover ? ', a cover' : ''}.`)
 for (const c of chapters) {
   const bytes = Buffer.byteLength(JSON.stringify(c))
   if (bytes > 900_000) problems.push(`chapter ${c.n} is too big for one document (${bytes} bytes)`)
@@ -105,7 +125,7 @@ const prev = await ref.get()
 const version = (prev.exists ? prev.data().version ?? 0 : 0) + 1
 // Chapters first, so the contents never point at a chapter that isn't there.
 for (const c of chapters) {
-  await col.doc(`novel-${bookId}--${c.n}`).set({ n: c.n, title: c.title, text: c.text, version, ...(c.picture ? { picture: c.picture } : {}) })
+  await col.doc(`novel-${bookId}--${c.n}`).set({ n: c.n, title: c.title, text: c.text, version, ...(c.picture ? { picture: c.picture } : {}), ...(c.pictures ? { pictures: c.pictures } : {}) })
 }
 await ref.set({
   title: bookId,

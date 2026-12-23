@@ -186,6 +186,30 @@ describe('laying out pages', () => {
     expect(pages.every((p) => p.start === 0)).toBe(true)
   })
 
+  it('puts each drawing on the page of its paragraph, with fewer words under it, and loses no text', () => {
+    const paras = Array.from({ length: 12 }, () => para(40))
+    const pages = paginate(paras, 100, true, [3, 7])
+    const drawn = pages.filter((p) => p.picture !== undefined)
+    expect(drawn.map((p) => p.picture)).toEqual([0, 1])
+    // Each on the page where its own paragraph starts.
+    expect(drawn.map((p) => p.start)).toEqual([3, 7])
+    expect(drawn.every((p) => !p.first && p.paras.length === 1)).toBe(true)
+    const words = (all: { text: string }[][]) => all.map((p) => p.map((x) => x.text).join('')).join(' ').split(/\s+/)
+    expect(words(pages.flatMap((p) => p.paras))).toEqual(words(paras))
+  })
+
+  it('puts a drawing above the few words already on the page rather than leave a page nearly empty', () => {
+    // The title page, then a page with one short line on it when the drawing comes due.
+    const pages = paginate([para(65), para(10), para(20), para(10)], 100, false, [2])
+    expect(pages.map((p) => [p.start, p.paras.length, p.picture])).toEqual([[0, 1, undefined], [1, 3, 0]])
+  })
+
+  it('never drops a drawing, even from the last paragraph or two from the same one', () => {
+    const pages = paginate([para(20), para(20), para(20)], 200, false, [2, 2])
+    expect(pages.flatMap((p) => (p.picture === undefined ? [] : [p.picture]))).toEqual([0, 1])
+    expect(paginate([para(20)], 200, false, [])).toHaveLength(1)
+  })
+
   it('gives reading badges as chapters add up', () => {
     expect(readerBadge(0)).toMatchObject({ badge: undefined, next: { name: 'Bookworm' } })
     expect(readerBadge(6)).toMatchObject({ badge: { name: 'Page Turner' }, next: { at: 10 } })
@@ -255,6 +279,23 @@ describe('the three series', () => {
     expect(picture.tagName).toBe('IMG')
     expect(container.querySelector('svg circle')).toBeNull()
     expect(container.querySelector('.nv-reader')).toHaveClass('is-big')
+  })
+
+  it('shows the drawings inside a chapter as its pages turn', { timeout: 20_000 }, async () => {
+    fs.docs['wordLists/novel-penny-plum-1'] = meta
+    const text = '# Chapter 1: Hello\n\n' + Array.from({ length: 8 }, (_, i) => `Paragraph ${i} ${'goes on '.repeat(20)}.`).join('\n\n')
+    fs.docs['wordLists/novel-penny-plum-1--1'] = { ...chapterOne, text, pictures: [{ at: 1, svg: drawing('Pickles in a tree') }, { at: 5, svg: drawing('Penny laughs') }] }
+    renderAt('/novels/penny-plum-1/1')
+    const seen: string[] = []
+    await screen.findByText(/Paragraph 0/)
+    for (let i = 0; i < 15; i++) {
+      document.querySelectorAll<HTMLImageElement>('img.nv-picture').forEach((img) => seen.push(img.alt))
+      const next = screen.getByRole('button', { name: 'Next page' })
+      if (next.hasAttribute('disabled')) break
+      fireEvent.click(next)
+      await waitFor(() => expect(document.querySelector('.nv-leaf')).toBeNull())
+    }
+    expect(seen).toEqual(['Pickles in a tree', 'Penny laughs'])
   })
 
   it('counts reading series by series', () => {
