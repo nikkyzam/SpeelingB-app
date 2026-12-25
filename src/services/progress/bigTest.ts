@@ -46,7 +46,7 @@ export interface BigTestRecord extends BigTestScore {
   at: string
   /** Which test it was. Results saved before the split have none: they were mixed. */
   mode?: BigTestMode
-  /** Which level, from bigTestLevelKey, when the test was one Bee level. */
+  /** Which level or set, from bigTestLevelKey or bigTestSetKey, when the test was only that. */
   group?: string
 }
 
@@ -93,10 +93,64 @@ export function bigTestLevelGroups(words: readonly Word[]): BigTestLevelGroup[] 
 /** Saved with a result, so each level keeps its own best. `scope` tells a list from all words learned. */
 export const bigTestLevelKey = (scope: string, level: BigTestLevel) => `${scope}:level-${level}`
 
+/** Learned words are also offered in sets this size. */
+export const BIG_TEST_SET_SIZE = 150
+
+/** One set of learned words: the first 150 learned, the next 150, and so on. */
+export interface BigTestSet {
+  /** 1 for the first set. */
+  n: number
+  /** Where its words fall among those learned, counting from 1. */
+  from: number
+  to: number
+  words: Word[]
+}
+
+/**
+ * Learned words in sets of 150, in the order they were learned, so a full set
+ * keeps its words as the child learns more. One, two or three words over join
+ * the last set: too few to test on their own.
+ */
+export function bigTestSets(learned: readonly Word[], size: number = BIG_TEST_SET_SIZE): BigTestSet[] {
+  const sets: BigTestSet[] = []
+  for (let i = 0; i < learned.length; i += size) {
+    const words = learned.slice(i, i + size)
+    const last = sets[sets.length - 1]
+    if (words.length >= BIG_TEST_MIN_WORDS) sets.push({ n: sets.length + 1, from: i + 1, to: i + words.length, words })
+    else if (last) sets[sets.length - 1] = { ...last, to: i + words.length, words: [...last.words, ...words] }
+  }
+  return sets
+}
+
+/** Saved with a result, so each set keeps its own best. */
+export const bigTestSetKey = (scope: string, n: number) => `${scope}:set-${n}`
+
+/** Saved with a result on every learned word of a list. */
+export const bigTestLearnedKey = (scope: string) => `${scope}:learned`
+
+/** A set's best score. The newest set grows, so results on all of its words so far come before shorter ones. */
+export function bestSetResult(history: readonly BigTestRecord[], key: string, size: number) {
+  const mine = history.filter((r) => r.group === key)
+  const whole = mine.filter((r) => r.total >= size)
+  return { best: bestBigTest(whole.length ? whole : mine), done: whole.length > 0 }
+}
+
+/**
+ * The set to test next: one never tested, else the one tested longest ago (on
+ * its own or with all of them), so taking one a day comes round to every word.
+ */
+export function nextSet(sets: readonly BigTestSet[], scope: string, history: readonly BigTestRecord[]): BigTestSet | null {
+  const lastAt = (s: BigTestSet) =>
+    history
+      .filter((r) => r.group === bigTestSetKey(scope, s.n) || r.group === bigTestLearnedKey(scope))
+      .reduce((latest, r) => (r.at > latest ? r.at : latest), '')
+  return sets.reduce<BigTestSet | null>((pick, s) => (pick && lastAt(pick) <= lastAt(s) ? pick : s), null)
+}
+
 export const BIG_TEST_KEY = 'big_test_history'
 export const BIG_TEST_EVENT = 'bigTestUpdated'
-/** Only the most recent results are kept: enough for every level of every test. */
-const HISTORY_LIMIT = 60
+/** Only the most recent results are kept: enough for every level and set of a long list. */
+const HISTORY_LIMIT = 150
 
 const shuffle = <T,>(items: readonly T[], rand: () => number): T[] => {
   const out = [...items]

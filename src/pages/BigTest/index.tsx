@@ -12,7 +12,7 @@ import { PRIVATE_LISTS } from '../../services/wordLists'
  * `/big-test`: the Big Test. A child studying a word list (the 2026 School
  * Bee list) is tested on that whole list; otherwise on every word they have
  * learned so far. They can switch between the two. Never the whole bank.
- * `?type=spelling|vocabulary|mixed` opens one test.
+ * `?type=spelling|vocabulary|mixed` opens one test; `?list=<id>` starts on that list.
  */
 const BigTestPage: React.FC = () => {
   const navigate = useNavigate()
@@ -40,12 +40,14 @@ const BigTestPage: React.FC = () => {
         id: l.id,
         title: l.title,
         icon: l.icon,
+        testName: l.testName,
         words: wordBank.getWordsForList(l.id).filter((w) => w.list !== HIDDEN_LIST && !!w.word),
         startLevel: learningFlow.getListStartLevel(l.id),
       })),
     []
   )
-  const studying = learningFlow.getWordList()
+  // `?list=` names the words (the bee plan's); otherwise the list being studied.
+  const studying = params.get('list') ?? learningFlow.getWordList()
   const initialScope = lists.some((l) => l.id === studying) ? (studying as string) : ALL_LEARNED
 
   return (

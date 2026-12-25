@@ -5,6 +5,9 @@ import {
   bestBigTest,
   bigTestLevelGroups,
   bigTestLevelKey,
+  bigTestSets,
+  bestSetResult,
+  nextSet,
   bigTestMedal,
   buildBigTest,
   getBigTestHistory,
@@ -127,9 +130,9 @@ describe('past results', () => {
     expect(heard).toHaveBeenCalledTimes(2)
   })
 
-  it('keeps only the last 60, enough for every group of every test', () => {
-    for (let i = 0; i < 65; i++) saveBigTestResult(scoreBigTest([{ wordId: 'a', kind: 'spell', correct: true }]))
-    expect(getBigTestHistory()).toHaveLength(60)
+  it('keeps only the last 150, enough for every level and set of a long list', () => {
+    for (let i = 0; i < 155; i++) saveBigTestResult(scoreBigTest([{ wordId: 'a', kind: 'spell', correct: true }]))
+    expect(getBigTestHistory()).toHaveLength(150)
   })
 
   it('reads nothing broken as no history', () => {
@@ -205,5 +208,44 @@ describe('tests by Bee level', () => {
     const key = bigTestLevelKey('school', 3)
     saveBigTestResult(scoreBigTest([{ wordId: 'a', kind: 'spell', correct: true }]), new Date(), 'spelling', key)
     expect(getBigTestHistory()[0]).toMatchObject({ mode: 'spelling', group: 'school:level-3' })
+  })
+})
+
+describe('learned words, 150 at a time', () => {
+  const learned = (n: number) => Array.from({ length: n }, (_, i) => word(i + 1))
+  const shape = (n: number) => bigTestSets(learned(n)).map((s) => [s.n, s.from, s.to, s.words.length])
+
+  it('splits them in the order they were learned, the last set taking what is left', () => {
+    expect(shape(350)).toEqual([[1, 1, 150, 150], [2, 151, 300, 150], [3, 301, 350, 50]])
+    expect(shape(150)).toEqual([[1, 1, 150, 150]])
+  })
+
+  it('keeps a full set the same as more words are learned', () => {
+    expect(bigTestSets(learned(440))[0].words).toEqual(bigTestSets(learned(170))[0].words)
+  })
+
+  it('adds one, two or three words over to the last set, so none is left out', () => {
+    expect(shape(303)).toEqual([[1, 1, 150, 150], [2, 151, 303, 153]])
+    expect(shape(304)).toEqual([[1, 1, 150, 150], [2, 151, 300, 150], [3, 301, 304, 4]])
+    expect(shape(3)).toEqual([])
+  })
+
+  it('counts a set as done only when all of its words so far were tested', () => {
+    const r = (correct: number, total: number) => ({ ...scoreBigTest([]), correct, total, at: '', group: 'k' })
+    expect(bestSetResult([r(40, 40)], 'k', 100)).toEqual({ best: r(40, 40), done: false })
+    expect(bestSetResult([r(90, 100), r(40, 40)], 'k', 100)).toEqual({ best: r(90, 100), done: true })
+    expect(bestSetResult([r(90, 100)], 'other', 100)).toEqual({ best: null, done: false })
+  })
+
+  it('takes the sets in turn: one never tested, then the one tested longest ago', () => {
+    const sets = bigTestSets(learned(400))
+    const r = (group: string, day: number) => ({ ...scoreBigTest([]), correct: 1, total: 1, at: `2026-12-0${day}T09:00:00.000Z`, group })
+    expect(nextSet(sets, 'cup', [])?.n).toBe(1)
+    expect(nextSet(sets, 'cup', [r('cup:set-1', 1)])?.n).toBe(2)
+    const round = [r('cup:set-3', 3), r('cup:set-2', 2), r('cup:set-1', 1)]
+    expect(nextSet(sets, 'cup', round)?.n).toBe(1)
+    expect(nextSet(sets, 'cup', [r('cup:set-1', 4), ...round])?.n).toBe(2)
+    expect(nextSet(sets, 'cup', [r('school:set-1', 1)])?.n).toBe(1)
+    expect(nextSet([], 'cup', [])).toBeNull()
   })
 })

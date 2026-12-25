@@ -83,6 +83,7 @@ describe('making a bee plan', () => {
     expect(screen.getByText('23 days to the bee')).toBeInTheDocument()
     expect(screen.getByText('Learn 2 new words')).toBeInTheDocument()
     expect(screen.getByText('Read 2 chapters of Lydia Hart')).toBeInTheDocument()
+    expect(screen.getByText('Take today’s Championship Test')).toBeInTheDocument()
     expect(screen.getByText('Rehearse on the bee stage')).toBeInTheDocument()
   })
 

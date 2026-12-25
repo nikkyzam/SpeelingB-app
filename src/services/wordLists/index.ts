@@ -24,10 +24,10 @@ export const PRIVATE_LISTS_KEY = 'private_word_lists'
 /** Fired when a list arrives, so open screens can offer it. */
 export const WORD_LISTS_EVENT = 'wordListsUpdated'
 
-/** The lists the app knows how to offer. */
+/** The lists the app knows how to offer. `testName` is the test on its learned words. */
 export const PRIVATE_LISTS = [
-  { id: SCHOOL_2026, title: '2026 School Bee', icon: '🏫' },
-  { id: CHAMPIONS_2027, title: '2027 Champions', icon: '🏆' },
+  { id: SCHOOL_2026, title: '2026 School Bee', icon: '🏫', testName: 'School Bee Test' },
+  { id: CHAMPIONS_2027, title: '2027 Champions', icon: '🏆', testName: 'Championship Test' },
 ] as const
 
 export interface PrivateListEntry {

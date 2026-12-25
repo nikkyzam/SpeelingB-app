@@ -20,6 +20,7 @@ import {
   type CalendarCell,
   type PlanTask,
 } from '../../services/beePlan'
+import { BIG_TEST_SET_SIZE } from '../../services/progress/bigTest'
 import useBeePlan, { type BeePlanState } from '../../hooks/useBeePlan'
 import './BeePlan.css'
 
@@ -187,10 +188,11 @@ const PlanSetup: React.FC<{ onDone: () => void; onCancel?: () => void }> = ({ on
 
 // ----- the plan, day by day -----
 
-const TASK_TEXT: Record<PlanTask['id'], { icon: string; label: (t: PlanTask, series: string) => string; go: string }> = {
+const TASK_TEXT: Record<PlanTask['id'], { icon: string; label: (t: PlanTask, series: string, testName: string) => string; go: string }> = {
   learn: { icon: '📖', label: (t) => `Learn ${plural(t.goal, 'new word')}`, go: 'Learn' },
   read: { icon: '📚', label: (t, series) => `Read ${plural(t.goal, 'chapter')} of ${seriesInfo(series)?.title ?? 'your books'}`, go: 'Read' },
   review: { icon: '🔁', label: () => 'Review your words', go: 'Review' },
+  test: { icon: '🏅', label: (_t, _series, testName) => `Take today’s ${testName}`, go: 'Test' },
   rehearse: { icon: '🎤', label: (t) => (t.goal > 1 ? `Rehearse on the bee stage ${t.goal} times` : 'Rehearse on the bee stage'), go: 'Rehearse' },
 }
 
@@ -225,7 +227,9 @@ const Honeycomb: React.FC<{ cells: CalendarCell[] }> = ({ cells }) => (
 const PlanDashboard: React.FC<{ state: BeePlanState; onEdit: () => void }> = ({ state, onEdit }) => {
   const navigate = useNavigate()
   const { plan, day, stats } = state
-  const listTitle = PRIVATE_LISTS.find((l) => l.id === plan.list)?.title ?? 'study list'
+  const planList = PRIVATE_LISTS.find((l) => l.id === plan.list)
+  const testName = planList?.testName ?? 'Big Test'
+  const listTitle = planList?.title ?? 'study list'
   const done = day.tasks.filter(taskMet).length
   const honey = day.tasks.length ? Math.round((done / day.tasks.length) * 100) : 100
 
@@ -233,6 +237,7 @@ const PlanDashboard: React.FC<{ state: BeePlanState; onEdit: () => void }> = ({ 
     if (id === 'learn') navigate('/learn')
     else if (id === 'read') navigate(state.nextChapter ? `/novels/${state.nextChapter.bookId}/${state.nextChapter.n}` : '/novels')
     else if (id === 'review') navigate('/review')
+    else if (id === 'test') navigate(`/big-test?list=${plan.list}`)
     else navigate('/bee-plan/rehearsal')
   }
 
@@ -289,7 +294,7 @@ const PlanDashboard: React.FC<{ state: BeePlanState; onEdit: () => void }> = ({ 
                 <li key={t.id} className={`bp-task ${met ? 'is-done' : ''}`}>
                   <span className="bp-task-icon" aria-hidden>{met ? '✅' : text.icon}</span>
                   <span className="bp-task-text">
-                    {text.label(t, plan.series)}
+                    {text.label(t, plan.series, testName)}
                     {t.goal > 1 && (
                       <span className="bp-bar" aria-hidden>
                         <span style={{ width: `${Math.min(100, (t.done / t.goal) * 100)}%` }} />
@@ -376,10 +381,10 @@ const PlanDashboard: React.FC<{ state: BeePlanState; onEdit: () => void }> = ({ 
             <strong>Grand Bee</strong>
             <span>Five rounds, two wings, a cup to win</span>
           </button>
-          <button type="button" className="bp-game" onClick={() => navigate('/big-test?type=spelling')}>
+          <button type="button" className="bp-game" onClick={() => go('test')}>
             <span className="bp-game-icon">🎓</span>
-            <strong>Big Test</strong>
-            <span>Every word you’ve learned so far</span>
+            <strong>{testName}</strong>
+            <span>Every word you’ve learned so far, in sets of {BIG_TEST_SET_SIZE}</span>
           </button>
         </div>
       </section>

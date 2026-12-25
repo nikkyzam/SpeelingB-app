@@ -26,6 +26,7 @@ vi.mock('@/services/persistence/FirebaseSync', () => ({
 
 import BigTest from '@/components/learning/BigTest'
 import ReviewSchedule from '@/services/progress/ReviewSchedule'
+import { getBeePlan, startBeePlan, today } from '@/services/beePlan'
 import { getBigTestHistory } from '@/services/progress/bigTest'
 
 const renderTest = (words: Word[] = WORDS) =>
@@ -214,7 +215,7 @@ describe('My Big Test', () => {
       difficulty: 1 as const,
       category: 'test',
     }
-    const LISTS = [{ id: 'pretend', title: 'Pretend Bee', icon: '🏫', words: LIST_WORDS }]
+    const LISTS = [{ id: 'pretend', title: 'Pretend Bee', icon: '🏫', testName: 'Pretend Test', words: LIST_WORDS }]
     const renderList = (initialScope = 'pretend') =>
       render(
         <MemoryRouter>
@@ -317,7 +318,7 @@ describe('My Big Test', () => {
               <AudioProvider>
                 <BigTest
                   words={learned}
-                  lists={[{ id: 'pretend', title: 'Pretend Bee', icon: '🏫', words: ON_LIST, startLevel }]}
+                  lists={[{ id: 'pretend', title: 'Pretend Bee', icon: '🏫', testName: 'Pretend Test', words: ON_LIST, startLevel }]}
                   initialScope="pretend"
                 />
               </AudioProvider>
@@ -377,6 +378,115 @@ describe('My Big Test', () => {
       fireEvent.click(screen.getByRole('button', { name: /Spelling test/ }))
       expect(screen.queryByRole('button', { name: /One Bee/ })).toBeNull()
       expect(screen.getByRole('button', { name: 'All 100' })).toBeInTheDocument()
+    })
+  })
+
+  describe('learned words on a study list, 150 at a time', () => {
+    const make = (list: string, n: number) =>
+      Array.from({ length: n }, (_, i) => ({
+        id: `${list}-${i + 1}`,
+        word: `${list}word${i + 1}`,
+        meaning: `${list} meaning ${i + 1}`,
+        sentence: `Here is ${list}word${i + 1} today.`,
+        difficulty: 1 as const,
+        category: 'test',
+        list,
+      }))
+    const CUP = make('cup', 300)
+    const SCHOOL = make('school', 170)
+    const LISTS = [
+      { id: 'cup', title: 'Pretend Cup', icon: '🏆', testName: 'Cup Test', words: CUP },
+      { id: 'school', title: 'Pretend School', icon: '🏫', testName: 'School Test', words: SCHOOL },
+    ]
+    // Learned mixed up together: a school word between the cup words.
+    const LEARNED = [...CUP.slice(0, 60), ...SCHOOL, ...CUP.slice(60, 180)]
+    const open = (lists = LISTS, learned: Word[] = LEARNED) => {
+      const view = render(
+        <MemoryRouter>
+          <ThemeProvider>
+            <AudioProvider>
+              <BigTest words={learned} lists={lists} initialScope="cup" initialMode="vocabulary" />
+            </AudioProvider>
+          </ThemeProvider>
+        </MemoryRouter>
+      )
+      return view
+    }
+
+    it('counts that list’s learned words toward the whole list', () => {
+      open()
+      expect(document.querySelector('.bt-sets-progress')).toHaveTextContent('180 of 300 Pretend Cup words learned so far')
+      expect(screen.getByRole('heading', { name: /Cup Test/ })).toBeInTheDocument()
+      expect(screen.getByRole('button', { name: /^Set 1/ })).toHaveTextContent('Words 1–150')
+      expect(screen.getByRole('button', { name: /^Set 2/ })).toHaveTextContent('Words 151–180')
+      expect(screen.queryByRole('button', { name: /^Set 3/ })).toBeNull()
+    })
+
+    it('asks only that list’s learned words, never another list’s, and keeps the set’s best', () => {
+      open()
+      fireEvent.click(screen.getByRole('button', { name: /^Set 2/ }))
+      const asked: string[] = []
+      for (let i = 1; i <= 30; i++) {
+        expect(document.querySelector('.wt-count')).toHaveTextContent(`Question ${i} of 30`)
+        const w = document.querySelector('.bt-word')!.textContent!
+        asked.push(w)
+        const right = w.replace('word', ' meaning ')
+        fireEvent.click([...document.querySelectorAll('.bt-choice')].find((b) => b.textContent === right)!)
+        fireEvent.click(screen.getByRole('button', { name: /Next/ }))
+      }
+      expect(asked.sort()).toEqual(CUP.slice(150, 180).map((w) => w.word).sort())
+      expect(screen.getByText('🎉 Vocabulary test · Set 2 done!')).toBeInTheDocument()
+      expect(getBigTestHistory()[0]).toMatchObject({ correct: 30, total: 30, group: 'cup:set-2' })
+      fireEvent.click(screen.getByRole('button', { name: 'Take it again' }))
+      expect(screen.getByRole('button', { name: /^Set 2/ })).toHaveTextContent('Best 30/30')
+      expect(screen.getByRole('button', { name: /^Set 1/ })).not.toHaveTextContent('Best')
+    })
+
+    it('points a child with a bee plan at today’s set, and ticks the day off when it is done', () => {
+      startBeePlan({ beeDate: '2999-01-12', list: 'cup', books: false, wordsLeft: 120, chaptersLeft: 0 })
+      open(LISTS, CUP.slice(0, 4))
+      const set = screen.getByRole('button', { name: /Set 1/ })
+      expect(set).toHaveTextContent('Today’s set')
+      fireEvent.click(set)
+      for (let i = 0; i < 4; i++) {
+        fireEvent.click(screen.getByRole('button', { name: /Stuck/ }))
+        fireEvent.click(screen.getByRole('button', { name: /Next/ }))
+      }
+      expect(getBeePlan()!.days[today()].tests).toBe(1)
+      // The daily quiz on today's words is its own thing: this test never passes it.
+      expect(localStorage.getItem('learningProgress') ?? '').not.toContain('dailyQuizPassedDate')
+      fireEvent.click(screen.getByRole('button', { name: 'Take it again' }))
+      expect(screen.queryByText(/Today’s set/)).toBeNull()
+    })
+
+    it('also tests every word learned so far in one go', () => {
+      open()
+      const all = screen.getByRole('button', { name: /^All so far/ })
+      expect(all).toHaveTextContent('180 words')
+      fireEvent.click(all)
+      expect(document.querySelector('.wt-count')).toHaveTextContent('Question 1 of 180')
+      expect(document.querySelector('.bt-word')).toHaveTextContent(/^cupword/)
+    })
+
+    it('says when the test opens for a child with no words from the list yet', () => {
+      open(LISTS, SCHOOL)
+      expect(screen.getByText(/Learn 4 words from this list/)).toBeInTheDocument()
+      expect(screen.queryByRole('button', { name: /^Set / })).toBeNull()
+    })
+
+    it('has no sets on all my words, which would mix the lists', () => {
+      open()
+      fireEvent.click(screen.getByRole('button', { name: /All my words/ }))
+      expect(screen.queryByRole('button', { name: /^Set / })).toBeNull()
+      fireEvent.click(screen.getByRole('button', { name: /Pretend School/ }))
+      expect(document.querySelector('.bt-sets-progress')).toHaveTextContent('170 of 170')
+      expect(screen.getByRole('button', { name: /^Set 2/ })).toHaveTextContent('Words 151–170')
+    })
+
+    it('has sets of every word learned for a child with no list', () => {
+      open([], LEARNED)
+      expect(screen.getByRole('button', { name: /^Set 3/ })).toHaveTextContent('Words 301–350')
+      expect(document.querySelector('.bt-sets-progress')).toBeNull()
     })
   })
 })

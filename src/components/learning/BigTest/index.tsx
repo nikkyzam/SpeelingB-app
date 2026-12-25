@@ -17,7 +17,13 @@ import {
   BigTestLevelGroup,
   BigTestMode,
   bigTestLevelGroups,
+  BIG_TEST_SET_SIZE,
+  bigTestLearnedKey,
   bigTestLevelKey,
+  bigTestSetKey,
+  bigTestSets,
+  bestSetResult,
+  nextSet,
   bigTestModeInfo,
   recordMode,
   wordsForMode,
@@ -37,6 +43,7 @@ import Burst from '../../games/shared/Burst'
 import WordTrail, { TrailCount } from '../WordTrail'
 import { spellOutPause } from '../spellOutPause'
 import '../TestAll/TestAll.css'
+import { isListTestDue, noteListTest } from '../../../services/beePlan'
 import { beeLockNote, isBeeLevelLocked, openBeeLevel } from '../../../services/progress/beeLevelLock'
 import './BigTest.css'
 
@@ -45,6 +52,8 @@ export interface BigTestList {
   id: string
   title: string
   icon: string
+  /** What the test on its learned words is called, such as Championship Test. */
+  testName: string
   /** Every word on the list. Must be referentially stable. */
   words: Word[]
   /** The Bee level the child starts this list at; easier levels count as open. */
@@ -53,6 +62,16 @@ export interface BigTestList {
 
 /** The Big Test's "which words" choice: a list's id, or every word learned. */
 export const ALL_LEARNED = 'learned'
+
+/** Part of the words, tested on its own: a Bee level or a set of learned words. */
+interface TestPart {
+  name: string
+  /** Saved with the result, so the part keeps its own best. */
+  key: string
+  words: Word[]
+  /** Tests learned words of a study list: what a bee plan asks for each day. */
+  list?: string
+}
 
 interface BigTestProps {
   /** Every word the child has learned so far. Must be referentially stable. */
@@ -98,8 +117,8 @@ const BigTest: React.FC<BigTestProps> = ({ words: learned, initialMode, lists = 
   // can ask about words not learned yet, and those must not land in review.
   const learnedIds = useMemo(() => new Set(learned.map((w) => w.id)), [learned])
   const [questions, setQuestions] = useState<BigTestQuestion[]>([])
-  // The Bee level being tested, when the child picked one.
-  const [group, setGroup] = useState<BigTestLevelGroup | null>(null)
+  // The Bee level or set being tested, when the child picked one.
+  const [part, setPart] = useState<TestPart | null>(null)
   const [index, setIndex] = useState(0)
   const [typed, setTyped] = useState('')
   const [answers, setAnswers] = useState<BigTestAnswer[]>([])
@@ -138,6 +157,19 @@ const BigTest: React.FC<BigTestProps> = ({ words: learned, initialMode, lists = 
   // On a study list the levels open in order, as lessons do: Two Bee once every
   // One Bee word is learned, Three Bee once every Two Bee word is.
   const openLevel = useMemo(() => (scopeList ? openBeeLevel(scopeList.words, learnedIds, scopeList.startLevel) : 3), [scopeList, learnedIds])
+  // The words learned so far, 150 at a time. On a study list these are that
+  // list's words only, so school and championship words never mix; that is also
+  // why "All my words" has no sets when there are lists to pick from.
+  const learnedHere = useMemo(() => {
+    if (!scopeList) return lists.length > 0 ? [] : learned
+    const onList = new Set(scopeList.words.map((w) => w.id))
+    return learned.filter((w) => onList.has(w.id))
+  }, [scopeList, lists.length, learned])
+  const sets = useMemo(() => {
+    const all = bigTestSets(learnedHere)
+    // Off a list, one set would be the same test as "All".
+    return !scopeList && all.length === 1 ? [] : all
+  }, [learnedHere, scopeList])
   // Shorter tests for a quick go, and always one on every word learned so far,
   // however many that is: that is what the Big Test is for.
   const lengths = useMemo(() => {
@@ -156,11 +188,11 @@ const BigTest: React.FC<BigTestProps> = ({ words: learned, initialMode, lists = 
     speak(line, queue ? { queue: true } : undefined)
   }
 
-  const start = (length: number, level: BigTestLevelGroup | null = null) => {
-    const pool = level ? level.words : words
-    const qs = buildBigTest(pool, level ? pool.length : length, bankMeanings, Math.random, mode ?? 'mixed')
+  const start = (length: number, only: TestPart | null = null) => {
+    const pool = only ? only.words : words
+    const qs = buildBigTest(pool, only ? pool.length : length, bankMeanings, Math.random, mode ?? 'mixed')
     clearAdvance()
-    setGroup(level)
+    setPart(only)
     setQuestions(qs)
     setIndex(0)
     setTyped('')
@@ -175,9 +207,10 @@ const BigTest: React.FC<BigTestProps> = ({ words: learned, initialMode, lists = 
 
   const finish = (all: BigTestAnswer[]) => {
     const score = scoreBigTest(all)
-    const record = saveBigTestResult(score, new Date(), mode ?? 'mixed', group ? groupKey(group) : undefined)
+    const record = saveBigTestResult(score, new Date(), mode ?? 'mixed', part?.key)
     setResult(record)
     setHistory(getBigTestHistory())
+    if (part?.list) noteListTest(part.list)
     setPhase('done')
     if (score.total && score.correct / score.total >= 0.8) {
       sfx.fanfare()
@@ -294,7 +327,7 @@ const BigTest: React.FC<BigTestProps> = ({ words: learned, initialMode, lists = 
           {scopeSwitch}
           <p className="bt-lead">
             {scopeList ? (
-              <>All <strong>{count}</strong> words on the {scopeList.title} list! Which test would you like?</>
+              <>All <strong>{count}</strong> words on the {scopeList.title} list! You’ve learned <strong>{learnedHere.length}</strong> so far. Which test would you like?</>
             ) : (
               <>You’ve learned <strong>{count}</strong> words! Which test would you like?</>
             )}
@@ -333,6 +366,65 @@ const BigTest: React.FC<BigTestProps> = ({ words: learned, initialMode, lists = 
 
     // Then: how long?
     const info = bigTestModeInfo(mode)
+    // The bee plan asks for one set a day: point at the one whose turn it is.
+    const dueSet = scopeList && isListTestDue(scopeList.id) ? nextSet(sets, scope, history)?.n : undefined
+    const partButton = (part: TestPart, tag: string, due = false) => {
+      const askable = wordsForMode(part.words, mode)
+      if (askable.length < BIG_TEST_MIN_WORDS) return null
+      const { best: top, done } = bestSetResult(modeHistory, part.key, askable.length)
+      return (
+        <button
+          key={part.key}
+          type="button"
+          className={`bt-group ${done ? 'is-done' : ''} ${due ? 'is-due' : ''}`}
+          onClick={() => start(askable.length, part)}
+        >
+          {due && <span className="bt-group-due">⭐ Today’s set</span>}
+          <span className="bt-group-label">{part.name}</span>
+          <span className="bt-group-tag">{tag}</span>
+          {top && (
+            <span className="bt-group-best">
+              Best {top.correct}/{top.total} {bigTestMedal(top)?.emoji ?? ''}
+            </span>
+          )}
+        </button>
+      )
+    }
+    const setPicker = (scopeList || sets.length > 0) && (
+      <section className="bt-sets" aria-label={scopeList ? scopeList.testName : 'My words in sets'}>
+        {scopeList ? (
+          <>
+            <h2>{scopeList.icon} {scopeList.testName}</h2>
+            <div className="bt-sets-progress">
+              <span>
+                <strong>{learnedHere.length}</strong> of {count} {scopeList.title} words learned so far
+              </span>
+              <span className="bt-sets-bar" aria-hidden>
+                <span style={{ width: `${Math.min(100, (learnedHere.length / count) * 100)}%` }} />
+              </span>
+            </div>
+            {learnedHere.length < BIG_TEST_MIN_WORDS && (
+              <p className="bt-choose">Learn {BIG_TEST_MIN_WORDS} words from this list and your test opens!</p>
+            )}
+          </>
+        ) : (
+          <p className="bt-choose">Or test your words {BIG_TEST_SET_SIZE} at a time:</p>
+        )}
+        {sets.length > 0 && (
+          <div className="bt-groups">
+            {sets.map((s) =>
+              partButton(
+                { name: `Set ${s.n}`, key: bigTestSetKey(scope, s.n), words: s.words, list: scopeList?.id },
+                `Words ${s.from}–${s.to}`,
+                s.n === dueSet
+              )
+            )}
+            {scopeList && sets.length > 1 &&
+              partButton({ name: 'All so far', key: bigTestLearnedKey(scope), words: learnedHere, list: scopeList.id }, `${learnedHere.length} words`)}
+          </div>
+        )}
+      </section>
+    )
     return (
       <div className="test-all-intro big-test-intro">
         <div className="ta-intro-mascot" aria-hidden>{world.mascot}</div>
@@ -351,6 +443,9 @@ const BigTest: React.FC<BigTestProps> = ({ words: learned, initialMode, lists = 
             {best && best !== last && <span>Best: <strong>{best.correct}/{best.total}</strong> {bigTestMedal(best)?.emoji ?? ''}</span>}
           </div>
         )}
+        {/* On a study list, the words learned so far come first; the whole list is below. */}
+        {scopeList && setPicker}
+        {scopeList && <h2 className="bt-whole">The whole list</h2>}
         {groups.length > 0 ? (
           <>
             <p className="bt-choose">Pick a level — the harder words are on their own — or <strong>All {modeCount}</strong>.</p>
@@ -363,7 +458,7 @@ const BigTest: React.FC<BigTestProps> = ({ words: learned, initialMode, lists = 
                     key={g.level}
                     type="button"
                     className={`bt-group bt-level-${g.level} ${top ? 'is-done' : ''} ${shut ? 'is-locked' : ''}`}
-                    onClick={() => start(g.words.length, g)}
+                    onClick={() => start(g.words.length, { name: g.name, key: groupKey(g), words: g.words })}
                     disabled={shut}
                   >
                     <span className="bt-group-icon" aria-hidden>{shut ? '🔒' : g.icon}</span>
@@ -385,6 +480,7 @@ const BigTest: React.FC<BigTestProps> = ({ words: learned, initialMode, lists = 
                 All {modeCount}
               </Button>
             </div>
+            {!scopeList && setPicker}
             <p className="bt-choose bt-quick-label">Or a quick test:</p>
             <div className="bt-lengths">
               {lengths
@@ -406,6 +502,7 @@ const BigTest: React.FC<BigTestProps> = ({ words: learned, initialMode, lists = 
                 </Button>
               ))}
             </div>
+            {!scopeList && setPicker}
           </>
         )}
         <button type="button" className="bt-other" onClick={() => setMode(null)}>
@@ -425,7 +522,7 @@ const BigTest: React.FC<BigTestProps> = ({ words: learned, initialMode, lists = 
         <div className="ta-done-mascot" aria-hidden>{world.mascot}</div>
         <h1>
           🎉 {mode ? bigTestModeInfo(mode).title : 'Big Test'}
-          {group ? ` · ${group.name}` : ''} done!
+          {part ? ` · ${part.name}` : ''} done!
         </h1>
         <div className={`bt-score ${medal ? `bt-${medal.name.toLowerCase()}` : ''}`}>
           {medal && <span className="bt-medal" aria-hidden>{medal.emoji}</span>}

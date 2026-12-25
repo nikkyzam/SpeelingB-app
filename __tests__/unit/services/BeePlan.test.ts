@@ -5,6 +5,8 @@ import {
   daysBetween,
   freezeTargets,
   getBeePlan,
+  isListTestDue,
+  noteListTest,
   noteRehearsal,
   noteReviewDone,
   planCalendar,
@@ -69,6 +71,7 @@ describe('the plan for a day', () => {
       ['learn', 10],
       ['read', 2],
       ['review', 1],
+      ['test', 1],
       ['rehearse', 1],
     ])
     expect(day.pace).toBe('on-track')
@@ -103,6 +106,7 @@ describe('the plan for a day', () => {
     expect(done.phase).toBe('polish')
     expect(done.tasks.map((t) => [t.id, t.goal])).toEqual([
       ['review', 1],
+      ['test', 1],
       ['rehearse', 2],
     ])
     const left = planDay(plan(), facts({ wordsLeft: 5, chaptersLeft: 0 }), '2027-01-10')
@@ -111,7 +115,7 @@ describe('the plan for a day', () => {
 
   it('leaves the books out when the plan doesn’t include them', () => {
     const day = planDay(plan({ books: false }), facts(), '2026-12-20')
-    expect(day.tasks.map((t) => t.id)).toEqual(['learn', 'review', 'rehearse'])
+    expect(day.tasks.map((t) => t.id)).toEqual(['learn', 'review', 'test', 'rehearse'])
   })
 
   it('has no tasks on bee day or after it', () => {
@@ -173,7 +177,7 @@ describe('the plan’s log', () => {
     noteReviewDone('2026-12-20')
     noteRehearsal(7, '2026-12-20')
     noteRehearsal(5, '2026-12-20')
-    expect(getBeePlan()!.days['2026-12-20']).toEqual({ words: 10, chapters: 2, review: true, rehearsals: 2 })
+    expect(getBeePlan()!.days['2026-12-20']).toEqual({ words: 10, chapters: 2, review: true, tests: 0, rehearsals: 2 })
     expect(getBeePlan()!.bestRehearsal).toBe(7)
   })
 
@@ -183,13 +187,40 @@ describe('the plan’s log', () => {
     noteReviewDone('2026-12-20')
     startBeePlan({ beeDate: '2027-01-20', list: 'test-list', books: false, wordsLeft: 190, chaptersLeft: 40 }, '2026-12-20')
     const saved = getBeePlan()!
-    expect(saved.days['2026-12-20']).toEqual({ review: true })
+    expect(saved.days['2026-12-20']).toEqual({ review: true, tests: 0 })
     expect(saved.startChaptersLeft).toBe(0)
   })
 
   it('notes nothing without a plan', () => {
     noteReviewDone('2026-12-20')
     expect(localStorage.getItem(BEE_PLAN_KEY)).toBeNull()
+  })
+})
+
+describe('a test on the learned words every day', () => {
+  const start = () => startBeePlan({ beeDate: '2027-01-12', list: 'test-list', books: false, wordsLeft: 200, chaptersLeft: 0 }, '2026-12-20')
+  const testTask = (on: string) => planDay(getBeePlan()!, facts(), on).tasks.find((t) => t.id === 'test')
+
+  it('is asked for each day, and done once a test on the plan’s list is finished', () => {
+    start()
+    expect(testTask('2026-12-20')).toEqual({ id: 'test', done: 0, goal: 1 })
+    noteListTest('another-list', '2026-12-20')
+    expect(isListTestDue('test-list', '2026-12-20')).toBe(true)
+    noteListTest('test-list', '2026-12-20')
+    expect(testTask('2026-12-20')).toEqual({ id: 'test', done: 1, goal: 1 })
+    expect(isListTestDue('test-list', '2026-12-20')).toBe(false)
+    // The next day wants its own.
+    expect(isListTestDue('test-list', '2026-12-21')).toBe(true)
+    expect(testTask('2027-01-10')).toEqual({ id: 'test', done: 0, goal: 1 })
+    expect(isListTestDue('test-list', '2027-01-12')).toBe(false)
+  })
+
+  it('needs the test for a day to be fully done, but leaves days from before the test was asked for as they were', () => {
+    const done = { words: 10, chapters: 0, review: true, rehearsals: 1 }
+    const p = plan({ books: false, days: { '2026-12-20': done, '2026-12-21': { ...done, tests: 0 }, '2026-12-22': { ...done, tests: 1 } } })
+    const learnedOn = { '2026-12-20': 10, '2026-12-21': 10, '2026-12-22': 10 }
+    const cells = planCalendar(p, { learnedOn, readOn: {} }, '2026-12-23')
+    expect(cells.slice(0, 3).map((c) => c.state)).toEqual(['full', 'some', 'full'])
   })
 })
 

@@ -6,7 +6,7 @@
  * The plan is kept honest without the child having to tick anything:
  * - words learned each day come from `learningProgress.wordLearnedDates`
  * - chapters read each day come from `novel_progress` `readOn`
- * - reviews, rehearsals and chapter challenges are noted here as they happen.
+ * - reviews, tests, rehearsals and chapter challenges are noted here as they happen.
  *
  * Today's targets are worked out again each day from what is left, so a missed
  * day spreads over the days that remain instead of piling up on one. The
@@ -29,6 +29,8 @@ export interface PlanDayLog {
   words?: number
   chapters?: number
   review?: boolean
+  /** Tests taken on the list's learned words. Set (to 0) once a day asks for one: days before the test was part of the plan have none. */
+  tests?: number
   rehearsals?: number
   challenges?: number
 }
@@ -148,8 +150,8 @@ export function freezeTargets(words: number, chapters: number, on: Day = today()
   const plan = getBeePlan()
   if (!plan) return
   const log = plan.days[on]
-  if (log?.words !== undefined && log?.chapters !== undefined) return
-  updateDay((l) => ({ ...l, words: l.words ?? words, chapters: l.chapters ?? chapters }), on)
+  if (log?.words !== undefined && log?.chapters !== undefined && log?.tests !== undefined) return
+  updateDay((l) => ({ ...l, words: l.words ?? words, chapters: l.chapters ?? chapters, tests: l.tests ?? 0 }), on)
 }
 
 /** The review was done today (called by LearningFlow.markReviewDone). */
@@ -157,6 +159,18 @@ export function noteReviewDone(on: Day = today()): void {
   const plan = getBeePlan()
   if (!plan || plan.days[on]?.review) return
   updateDay((l) => ({ ...l, review: true }), on)
+}
+
+/** A test on `list`'s learned words was finished (a set of them, or all so far). Another list's test is not the plan's. */
+export function noteListTest(list: string, on: Day = today()): void {
+  if (getBeePlan()?.list !== list) return
+  updateDay((l) => ({ ...l, tests: (l.tests ?? 0) + 1 }), on)
+}
+
+/** The plan still wants a test on `list`'s learned words today. */
+export function isListTestDue(list: string, on: Day = today()): boolean {
+  const plan = getBeePlan()
+  return !!plan && plan.list === list && on < plan.beeDate && !plan.days[on]?.tests
 }
 
 /** A rehearsal finished; `spelled` words were right. */
@@ -178,7 +192,7 @@ export function noteChallenge(on: Day = today()): void {
 // ----- the plan for a day -----
 
 export type Phase = 'learn' | 'polish' | 'beeDay' | 'after'
-export type TaskId = 'learn' | 'read' | 'review' | 'rehearse'
+export type TaskId = 'learn' | 'read' | 'review' | 'test' | 'rehearse'
 
 export interface PlanTask {
   id: TaskId
@@ -239,6 +253,8 @@ export function planDay(plan: BeePlan, facts: DayFacts, on: Day = today()): Plan
     if (wordGoal > 0) tasks.push({ id: 'learn', done: facts.learnedToday, goal: wordGoal })
     if (chapterGoal > 0) tasks.push({ id: 'read', done: facts.chaptersToday, goal: chapterGoal })
     tasks.push({ id: 'review', done: facts.reviewDone || log.review ? 1 : 0, goal: 1 })
+    // One set of the learned words a day; the sets take turns (see nextSet), so every word comes round.
+    tasks.push({ id: 'test', done: log.tests ?? 0, goal: 1 })
     tasks.push({ id: 'rehearse', done: log.rehearsals ?? 0, goal: phase === 'polish' ? 2 : 1 })
   }
 
@@ -273,7 +289,7 @@ export interface History {
   readOn: Record<Day, number>
 }
 
-/** Whether a past day did what it asked: words, chapters, review, a rehearsal. */
+/** Whether a past day did what it asked: words, chapters, review, a test, a rehearsal. */
 export function dayScore(plan: BeePlan, day: Day, history: History): { met: number; of: number; any: boolean } {
   const log = plan.days[day] ?? {}
   const learnDays = Math.max(1, daysBetween(plan.createdOn, plan.beeDate) - polishDays(plan))
@@ -285,9 +301,10 @@ export function dayScore(plan: BeePlan, day: Day, history: History): { met: numb
     wordGoal > 0 ? learned >= wordGoal : null,
     chapterGoal > 0 ? read >= chapterGoal : null,
     !!log.review,
+    log.tests !== undefined ? log.tests > 0 : null,
     (log.rehearsals ?? 0) > 0,
   ].filter((c): c is boolean => c !== null)
-  const any = learned > 0 || read > 0 || !!log.review || (log.rehearsals ?? 0) > 0 || (log.challenges ?? 0) > 0
+  const any = learned > 0 || read > 0 || !!log.review || (log.tests ?? 0) > 0 || (log.rehearsals ?? 0) > 0 || (log.challenges ?? 0) > 0
   return { met: checks.filter(Boolean).length, of: checks.length, any }
 }
 
