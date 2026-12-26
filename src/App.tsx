@@ -44,6 +44,8 @@ import MathProofs from './pages/Subjects/MathProofs'
 import MathPuzzles from './pages/Subjects/MathPuzzles'
 import RobotPathPage from './pages/Subjects/RobotPathPage'
 import RobotLabPage from './pages/Subjects/RobotLabPage'
+import RobotHomeLabsPage from './pages/Subjects/RobotHomeLabsPage'
+import RobotNotebookPage from './pages/Subjects/RobotNotebookPage'
 import TopicGames from './pages/Subjects/TopicGames'
 import SiblingShowdown from './components/games/SiblingShowdown'
 import SignInGate from './components/auth/SignInGate'
@@ -185,6 +187,8 @@ function App() {
                     <Route path="/subjects/math/puzzles" element={<MathPuzzles />} />
                     <Route path="/subjects/robotics/robot-path" element={<RobotPathPage />} />
                     <Route path="/subjects/robotics/lab" element={<RobotLabPage />} />
+                    <Route path="/subjects/robotics/home-labs" element={<RobotHomeLabsPage />} />
+                    <Route path="/subjects/robotics/notebook" element={<RobotNotebookPage />} />
                     <Route path="/subjects/play/:source/:id" element={<TopicGames />} />
                     <Route path="/subjects/:subjectId/tests/:testId" element={<TestPage />} />
                     <Route path="/subjects/:subjectId" element={<SubjectPage />} />

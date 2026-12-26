@@ -3,6 +3,7 @@ import { Navigate, useNavigate, useParams } from 'react-router-dom'
 import { gradeLabel, subjectById, testsFor, QUEST_GRADES } from '../../services/subjects/catalogue'
 import { LEVELS, progressKey } from '../../services/subjects/robotPath'
 import { LESSONS, lessonKey } from '../../services/subjects/robotLab'
+import { HOME_LABS, labDone, loadNotebook } from '../../services/subjects/homeLabs'
 import SubjectProgress from '../../services/subjects/SubjectProgress'
 import BackLink from './BackLink'
 import './Subjects.css'
@@ -80,6 +81,22 @@ const SubjectPage: React.FC = () => {
               <span className="sj-best">
                 {LEVELS.filter((l) => SubjectProgress.getBest(progressKey(l.id))).length} of {LEVELS.length}
               </span>
+            </button>
+            <button type="button" className="sj-row sj-row-star" onClick={() => navigate('/subjects/robotics/home-labs')}>
+              <span className="sj-row-main">
+                <span className="sj-name">🏠 Home labs</span>
+                <span className="sj-blurb">Real projects to build in Scratch and on a micro:bit, one step at a time</span>
+              </span>
+              <span className="sj-best">
+                {HOME_LABS.filter((l) => labDone(l, loadNotebook())).length} of {HOME_LABS.length}
+              </span>
+            </button>
+            <button type="button" className="sj-row" onClick={() => navigate('/subjects/robotics/notebook')}>
+              <span className="sj-row-main">
+                <span className="sj-name">📓 My lab notebook</span>
+                <span className="sj-blurb">See everything you have done, and what is left before the robot car</span>
+              </span>
+              <span className="sj-best">Open</span>
             </button>
           </div>
         </section>

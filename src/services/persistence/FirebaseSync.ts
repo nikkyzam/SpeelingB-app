@@ -97,6 +97,7 @@ const CHANGE_EVENTS = [
   'novelProgressUpdated',
   'beePlanUpdated',
   'robotLabUpdated',
+  'robotNotebookUpdated',
 ];
 if (typeof window !== 'undefined') {
   for (const name of CHANGE_EVENTS) {

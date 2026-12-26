@@ -171,6 +171,7 @@ export const TESTS: SubjectTest[] = [
       { id: 'L', name: 'Loops', desc: 'Repeating steps, shapes, and loops inside loops.' },
       { id: 'I', name: 'If / Then', desc: 'Sensors, and how a robot makes choices.' },
       { id: 'V', name: 'Variables', desc: 'Counting and remembering, like a step counter does.' },
+      { id: 'H', name: 'Inside a Robot', desc: 'Batteries, motors, sensors and the micro:bit.' },
     ],
     load: () => bank(import('../../data/subjects/robotics/think-like-a-robot.json')),
     notes: () => import('../../data/subjects/robotics/think-like-a-robot.notes.json').then((m) => m.default as NoteSection[]),

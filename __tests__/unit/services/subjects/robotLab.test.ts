@@ -13,7 +13,9 @@ describe('every Robot Lab lesson', () => {
     expect(runProgram(l, l.start).outcome).not.toBe('goal')
     expect(runProgram(l, l.solution).outcome).toBe('goal')
     for (const c of [...l.start, ...l.solution]) {
-      if (c.op !== 'end') expect(l.palette).toContain(c.op === 'if' ? `if-${c.when}` : c.op)
+      if (c.op === 'end' || c.op === 'else') continue
+      if (c.op === 'if') expect(l.palette.some((p) => p === `if-${c.when}` || p === `ifelse-${c.when}`)).toBe(true)
+      else expect(l.palette).toContain(c.op)
     }
   })
 
@@ -87,13 +89,15 @@ describe('the saved lab', () => {
     const fresh = newLab()
     const { grid } = fresh.board
     for (const raw of [null, '', 'oops', 'null', '[]', '{}', JSON.stringify({ board: { grid: ['S'], facing: 1 }, program: [END] })]) expect(parseLab(raw)).toEqual(fresh)
-    for (const program of [[{ op: 'repeat', n: 3 }], [{ op: 'repeat', n: 9999 }, END], [{ op: 'dance' }], [null], 'x']) {
+    for (const program of [[{ op: 'else' }], [{ op: 'repeat', n: 2 }, { op: 'else' }, END], [{ op: 'if', when: 'wall' }, { op: 'else' }, { op: 'else' }, END], [{ op: 'repeat', n: 3 }], [{ op: 'repeat', n: 9999 }, END], [{ op: 'dance' }], [null], 'x']) {
       expect(parseLab(JSON.stringify({ board: { grid, facing: 1 }, program })).program).toEqual([])
     }
     expect(parseLab(JSON.stringify({ board: { grid: grid.map((r) => r.replace('S', '.')), facing: 1 }, program: [F] }))).toEqual({ ...fresh, program: [F] })
   })
 
   it('offers every block', () => {
-    expect(new Set(LAB_PALETTE).size).toBe(11)
+    expect(new Set(LAB_PALETTE).size).toBe(16)
+    const kept: Command[] = [{ op: 'define' }, { op: 'if', when: 'blue' }, L, { op: 'else' }, R, END, END, { op: 'call' }]
+    expect(parseLab(JSON.stringify({ board: newLab().board, program: kept })).program).toEqual(kept)
   })
 })

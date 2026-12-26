@@ -100,6 +100,24 @@
   "remember": "Set or change? If your counter is stuck on 1, you probably used “set” where you needed “change”."
  },
  {
+  "title": "Else, and your own blocks",
+  "icon": "🧩",
+  "intro": "Two more tools that real programmers use every day.",
+  "steps": [
+   "<strong>If / else:</strong> if the answer is yes, do the first part. <strong>Else</strong> (if not), do the second part. Exactly one of them happens.",
+   "<strong>Your own block:</strong> when you use the same steps in many places, give them a name. Build them once, then use the name. Programmers call this a <strong>function</strong>."
+  ],
+  "example": {
+   "title": "A stair block",
+   "lines": [
+    "Make my block: forward, turn right, forward, turn left.",
+    "Then: my block, my block, my block.",
+    "Three stairs, and the steps were written only once."
+   ]
+  },
+  "remember": "If you fix a bug inside your own block, it is fixed everywhere the block is used."
+ },
+ {
   "title": "Finding bugs",
   "icon": "🐞",
   "intro": "A mistake in a program is called a <strong>bug</strong>. Everyone makes them, even people who have built robots for years. Finding one is a puzzle, not a failure.",
@@ -112,9 +130,29 @@
   "remember": "Change only one thing at a time, so you know what fixed it."
  },
  {
+  "title": "Inside a robot",
+  "icon": "🔋",
+  "intro": "Every robot, from a toy car to a Mars rover, is built from the same four kinds of parts.",
+  "steps": [
+   "<strong>Power:</strong> a battery gives electricity to everything else.",
+   "<strong>Sensors:</strong> they notice things, like buttons, light, movement and distance.",
+   "<strong>Controller:</strong> a tiny computer, the robot’s brain. It runs your program.",
+   "<strong>Motors:</strong> they turn electricity into movement, for wheels and arms."
+  ],
+  "example": {
+   "title": "The micro:bit",
+   "lines": [
+    "It is a controller the size of a cracker.",
+    "Built in: buttons A and B, 25 lights, and sensors for movement, light and temperature.",
+    "Add motors and wheels, and it becomes the brain of a robot car."
+   ]
+  },
+  "remember": "When something doesn’t work, check the simple things first: is it switched on, and is the battery charged?"
+ },
+ {
   "title": "Try it at home",
   "icon": "🏠",
-  "intro": "Now use these ideas for real. Begin with Scratch, which is free on a computer. When you have a micro:bit, build the last three.",
+  "intro": "Now use these ideas for real. Open <strong>Home labs</strong> on the Robotics page: each project has its steps, one at a time. Begin with Scratch, which is free on a computer.",
   "steps": [
    "<strong>Drive a square</strong> in Scratch. Then do it again with a repeat block.",
    "<strong>Make a maze</strong> in Scratch. If you touch a wall, go back to the start.",

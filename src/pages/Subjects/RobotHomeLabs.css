@@ -1,0 +1,84 @@
+/* Robotics home labs and the lab notebook. */
+
+.rhl-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: var(--spacing-md, 16px);
+  border-radius: var(--radius-lg, 18px);
+  background: var(--card, #fff);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+}
+.rhl-card h2 { margin: 0; font-family: var(--font-primary); font-size: 1.2rem; }
+.rhl-card p,
+.rhl-card ul { margin: 0; }
+.rhl-card ul { padding-left: 1.3em; }
+.rhl-card li { margin: 4px 0; line-height: 1.5; }
+
+.rhl-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 0; }
+.rhl-facts dt { font-size: 0.8rem; font-weight: 800; color: var(--text-soft); text-transform: uppercase; letter-spacing: 0.04em; }
+.rhl-facts dd { margin: 0; font-weight: 700; }
+
+.rhl-open {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 8px 22px;
+  border-radius: var(--radius-round, 999px);
+  background: #1b7f4b;
+  color: #fff;
+  font-family: var(--font-primary);
+  font-size: 1.1rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+.rhl-note { color: var(--text-soft); font-size: 0.88rem; }
+.rhl-count { margin-left: 8px; padding: 3px 12px; border-radius: var(--radius-round, 999px); background: var(--card-soft); font-family: inherit; font-size: 0.85rem; }
+
+.rhl-steps { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.rhl-card .rhl-step { display: flex; align-items: flex-start; gap: 10px; margin: 0; padding: 8px; border-radius: 12px; background: var(--card-soft); }
+.rhl-done .rhl-text { opacity: 0.65; }
+.rhl-text { flex: 1; padding-top: 9px; }
+.rhl-tick,
+.rhl-say {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border: 3px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-size: 1.1rem;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.rhl-tick[aria-checked='true'] { border-color: #1b7f4b; background: #1b7f4b; color: #fff; }
+.rhl-say { border-width: 2px; }
+
+.rhl-seen {
+  align-self: flex-start;
+  min-height: 48px;
+  padding: 8px 22px;
+  border: 3px solid #1b7f4b;
+  border-radius: var(--radius-round, 999px);
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+.rhl-seen[aria-pressed='true'] { background: #1b7f4b; color: #fff; }
+.rhl-seen:disabled { opacity: 0.5; cursor: default; }
+.rhl-stars { font-size: 1.2rem; font-weight: 800; }
+
+/* --- the notebook ---------------------------------------------------------- */
+
+.rnb-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 12px; background: var(--card-soft); }
+.rnb-row strong { font-family: var(--font-primary); }
+.rnb-bar { height: 12px; border-radius: 999px; background: var(--card-soft); overflow: hidden; }
+.rnb-bar span { display: block; height: 100%; border-radius: 999px; background: #1b7f4b; }
+.rnb-ready { border: 3px solid #1b7f4b; }

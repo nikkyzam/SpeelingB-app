@@ -1,6 +1,6 @@
 import React from 'react'
 import { useAudio } from '../../../contexts/AudioContext'
-import { countBlocks, depths, endOf, newBlock, nudge, opensGroup, removeBlock, type Command, type PaletteItem } from '../../../services/subjects/robotPath'
+import { countBlocks, depths, elseOf, endOf, newBlock, nudge, opensGroup, removeBlock, type Command, type PaletteItem } from '../../../services/subjects/robotPath'
 import sfx from '../../games/shared/sfx'
 import { BLOCKS, paletteItem } from './blocks'
 
@@ -38,8 +38,8 @@ const ProgramEditor: React.FC<ProgramEditorProps> = ({ program, caret, palette, 
   const remove = (i: number) => {
     sfx.tap()
     const next = removeBlock(program, i)
-    const end = program.length - next.length === 2 ? endOf(program, i) : -1
-    const gone = (i < caret ? 1 : 0) + (end >= 0 && end < caret ? 1 : 0)
+    const rows = [i, opensGroup(program[i]) ? endOf(program, i) : -1, elseOf(program, i)]
+    const gone = rows.filter((r) => r >= 0 && r < caret).length
     onEdit(next, caret - gone)
   }
 
@@ -94,16 +94,17 @@ const ProgramEditor: React.FC<ProgramEditorProps> = ({ program, caret, palette, 
         </li>
         {!running && caret === 0 && caretMark}
         {program.map((c, i) => {
-          const closing = c.op === 'end'
+          const isElse = c.op === 'else'
+          const closing = c.op === 'end' || isElse
           const item = closing ? null : BLOCKS[paletteItem(c)]
-          const opener = closing ? program.findIndex((p, j) => opensGroup(p) && endOf(program, j) === i) : -1
+          const opener = closing ? program.findIndex((p, j) => opensGroup(p) && (isElse ? elseOf(program, j) : endOf(program, j)) === i) : -1
           const tone = item?.tone ?? BLOCKS[paletteItem(program[opener])].tone
-          const name = item ? item.label : `End of “${BLOCKS[paletteItem(program[opener])].label}”`
+          const name = item ? item.label : isElse ? 'Else (if not)' : `End of “${BLOCKS[paletteItem(program[opener])].label}”`
           const doing = doingRow === i
           return (
             <React.Fragment key={i}>
               <li
-                className={`rp-row rp-${tone}${closing ? ' rp-end' : ''}${doing ? ' rp-doing' : ''}${badRow === i ? ' rp-bad' : ''}`}
+                className={`rp-row rp-${tone}${closing ? ' rp-end' : ''}${isElse ? ' rp-else' : ''}${doing ? ' rp-doing' : ''}${badRow === i ? ' rp-bad' : ''}`}
                 style={{ marginLeft: `${indent[i] * 18}px` }}
               >
                 <button

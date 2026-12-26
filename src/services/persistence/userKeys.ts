@@ -93,6 +93,8 @@ export const USER_KEYS = [
 
   // the board and program a child is building in the Robot Lab
   'robot_lab',
+  // home lab steps ticked off, and the ones a grown-up has seen
+  'robot_notebook',
 
   // legacy keys still cleared for older installs
   'streak',

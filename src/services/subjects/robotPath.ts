@@ -24,10 +24,19 @@ export type Command =
   | { op: 'set'; n: number }
   | { op: 'go' }
   | { op: 'change'; n: number }
+  /** Splits an `if` group: the rows after it run when the answer is no. */
+  | { op: 'else' }
+  /** A group that teaches Rivet a move; `call` does it. */
+  | { op: 'define' }
+  | { op: 'call' }
   | { op: 'end' }
 
 /** What a child can add. `if` comes once per condition. */
-export type PaletteItem = 'forward' | 'left' | 'right' | 'repeat' | 'until' | 'if-wall' | 'if-blue' | 'if-orange' | 'set' | 'go' | 'change'
+export type PaletteItem =
+  | 'forward' | 'left' | 'right' | 'repeat' | 'until'
+  | 'if-wall' | 'if-blue' | 'if-orange'
+  | 'ifelse-wall' | 'ifelse-blue' | 'ifelse-orange'
+  | 'set' | 'go' | 'change' | 'define' | 'call'
 
 /** Where a program runs. */
 export interface Board {
@@ -47,6 +56,8 @@ export interface RobotLevel extends Board {
   /** The most blocks that fit. Small enough that the chapter's idea is needed. */
   limit: number
   hint: string
+  /** A program that is already there when the mission opens (the fix-the-bug missions). */
+  starter?: Command[]
   /** One way to do it, shown to a child who is stuck. Its length is the target. */
   solution: Command[]
 }
@@ -63,6 +74,9 @@ const F: Command = { op: 'forward' }
 const L: Command = { op: 'left' }
 const R: Command = { op: 'right' }
 const END: Command = { op: 'end' }
+const ELSE: Command = { op: 'else' }
+const DEFINE: Command = { op: 'define' }
+const CALL: Command = { op: 'call' }
 const GO: Command = { op: 'go' }
 const UNTIL: Command = { op: 'until' }
 const repeat = (n: number): Command => ({ op: 'repeat', n })
@@ -115,6 +129,18 @@ export const CHAPTERS: RobotChapter[] = [
         hint: 'Pretend you are Rivet, and turn your own body at each corner. Rivet’s left may not be your left!',
         solution: [F, R, F, F, L, F, F, L, F, R, F],
       },
+      {
+        id: 'there-and-back',
+        name: 'There and back',
+        story: 'The baby’s toy fell onto the path below. Go around the hedge to fetch it.',
+        goal: '🧸',
+        grid: ['S..', '##.', 'G..'],
+        facing: 1,
+        palette: MOVES,
+        limit: 10,
+        hint: 'Two turns the same way make Rivet face back the way it came.',
+        solution: [F, F, R, F, F, R, F, F],
+      },
     ],
   },
   {
@@ -158,6 +184,18 @@ export const CHAPTERS: RobotChapter[] = [
         limit: 5,
         hint: 'A loop can go inside a loop. The small loop drives one side. The big loop does it for every side.',
         solution: [repeat(3), repeat(4), F, END, R, END],
+      },
+      {
+        id: 'wide-stairs',
+        name: 'Wide steps',
+        story: 'Take the flowers down the wide garden steps to the front door.',
+        goal: '🌷',
+        grid: ['S..####', '##...##', '####...', '######G'],
+        facing: 1,
+        palette: [...MOVES, 'repeat'],
+        limit: 7,
+        hint: 'One step here is: forward, forward, turn, forward, turn back. Build one, then repeat it.',
+        solution: [repeat(3), F, F, R, F, L, END],
       },
     ],
   },
@@ -249,12 +287,229 @@ export const CHAPTERS: RobotChapter[] = [
       },
     ],
   },
+  {
+    id: 'bugs',
+    name: 'Fix the bug',
+    icon: '🐞',
+    idea: 'These programs are nearly right. Run them, find the block that goes wrong, and change just that.',
+    levels: [
+      {
+        id: 'bug-wrong-turn',
+        name: 'Up the wrong way',
+        story: 'Rivet is taking a letter up the steps, but it keeps bumping. Fix its program.',
+        goal: '📮',
+        grid: ['###G', '##..', '#..#', 'S.##'],
+        facing: 1,
+        palette: [...MOVES, 'repeat'],
+        limit: 6,
+        hint: 'Watch the very first turn. These steps go up, so which way should Rivet turn?',
+        starter: [repeat(3), F, R, F, L, END],
+        solution: [repeat(3), F, L, F, R, END],
+      },
+      {
+        id: 'bug-one-short',
+        name: 'One short',
+        story: 'Rivet turns too soon on the way to the well. One number is wrong.',
+        goal: '🪣',
+        grid: ['S...', '###.', '###.', 'G...'],
+        facing: 1,
+        palette: [...MOVES, 'repeat'],
+        limit: 5,
+        hint: 'Count the squares along one side. Does the inside Repeat have that number?',
+        starter: [repeat(3), repeat(2), F, END, R, END],
+        solution: [repeat(3), repeat(3), F, END, R, END],
+      },
+      {
+        id: 'bug-wrong-order',
+        name: 'Look before you go',
+        story: 'Rivet bumps before it even gets going. All the right blocks are here, but in the wrong order.',
+        goal: '🐕',
+        grid: ['S....', '####.', 'G....'],
+        facing: 0,
+        palette: [...MOVES, 'until', 'if-wall'],
+        limit: 5,
+        hint: 'Rivet should check for a wall first and go forward after. Take “Forward” out and put it after the “If”.',
+        starter: [UNTIL, F, when('wall'), R, END, END],
+        solution: [UNTIL, when('wall'), R, END, F, END],
+      },
+      {
+        id: 'bug-wrong-change',
+        name: 'Getting longer?',
+        story: 'Each path to the bench is shorter than the last, but Rivet’s steps keep getting longer.',
+        goal: '🪑',
+        grid: ['S....', '####.', '####.', '##G..'],
+        facing: 1,
+        palette: ['left', 'right', 'repeat', 'set', 'go', 'change'],
+        limit: 6,
+        hint: 'Watch the steps box. The paths are 4, 3 and 2 squares long, so the number should go down.',
+        starter: [set(4), repeat(3), GO, R, change(1), END],
+        solution: [set(4), repeat(3), GO, R, change(-1), END],
+      },
+      {
+        id: 'bug-two-bugs',
+        name: 'Two bugs',
+        story: 'This one has two mistakes. Fix one, run it again, then find the other.',
+        goal: '🔧',
+        grid: ['S.###', '#.###', '#..##', '##.##', '##..#', '###.#', '###G#'],
+        facing: 1,
+        palette: [...MOVES, 'repeat'],
+        limit: 7,
+        hint: 'Each step goes down two squares, and there are three steps. Fix one thing at a time.',
+        starter: [repeat(2), F, R, F, L, END],
+        solution: [repeat(3), F, R, F, F, L, END],
+      },
+    ],
+  },
+  {
+    id: 'else',
+    name: 'If / else',
+    icon: '⚖️',
+    idea: 'With “else”, Rivet does one thing when the answer is yes, and a different thing when it is no.',
+    levels: [
+      {
+        id: 'else-wall',
+        name: 'Turn or go',
+        story: 'Bring the lantern to the gate. At a wall, turn. If there is no wall, go.',
+        goal: '🏮',
+        grid: ['S...', '###.', '###G'],
+        facing: 1,
+        palette: [...MOVES, 'until', 'ifelse-wall'],
+        limit: 5,
+        hint: 'Inside “Repeat until the goal”: if a wall is ahead, turn right. Else, go forward.',
+        solution: [UNTIL, when('wall'), R, ELSE, F, END, END],
+      },
+      {
+        id: 'else-blue',
+        name: 'Blue or not',
+        story: 'Climb to the bird’s nest. On blue, turn one way. On any other square, turn the other way.',
+        goal: '🐦',
+        grid: ['###G', '##.b', '#.b#', 'Sb##'],
+        facing: 0,
+        palette: [...MOVES, 'until', 'ifelse-blue'],
+        limit: 6,
+        hint: 'On blue Rivet turns left, else it turns right. After the “If”, it always goes forward.',
+        solution: [UNTIL, when('blue'), L, ELSE, R, END, F, END],
+      },
+      {
+        id: 'else-inside',
+        name: 'A choice inside a choice',
+        story: 'Deliver the cake. At a wall on blue, turn right. At any other wall, turn left. No wall? Keep going.',
+        goal: '🎂',
+        grid: ['###b.G', '###.##', 'S...##'],
+        facing: 1,
+        palette: [...MOVES, 'until', 'ifelse-wall', 'ifelse-blue'],
+        limit: 7,
+        hint: 'Put “If on blue / else” inside the top part of “If wall ahead / else”. “Forward” goes under the last “Else”.',
+        solution: [UNTIL, when('wall'), when('blue'), R, ELSE, L, END, ELSE, F, END, END],
+      },
+    ],
+  },
+  {
+    id: 'my-block',
+    name: 'My own block',
+    icon: '🧩',
+    idea: 'Teach Rivet a new move. Put steps inside “Make my block”, then use “My block” as often as you like.',
+    levels: [
+      {
+        id: 'block-stair',
+        name: 'Teach a move',
+        story: 'There is no Repeat block today! Teach Rivet one stair, then use it four times to reach the apples.',
+        goal: '🍎',
+        grid: ['S.###', '#..##', '##..#', '###..', '####G'],
+        facing: 1,
+        palette: [...MOVES, 'define', 'call'],
+        limit: 10,
+        hint: 'Inside “Make my block” put one stair: forward, turn right, forward, turn left. Then add “My block” four times.',
+        solution: [DEFINE, F, R, F, L, END, CALL, CALL, CALL, CALL],
+      },
+      {
+        id: 'block-twice',
+        name: 'Same move, two places',
+        story: 'Stairs, then a hall, then more stairs. Your block works in both places on the way to the picnic.',
+        goal: '🥪',
+        grid: ['S.#####', '#..####', '##....#', '#####..', '######G'],
+        facing: 1,
+        palette: [...MOVES, 'repeat', 'define', 'call'],
+        limit: 12,
+        hint: 'Make a block for one stair. Use it twice, go forward twice along the hall, then use it twice more.',
+        solution: [DEFINE, F, R, F, L, END, CALL, CALL, F, F, CALL, CALL],
+      },
+      {
+        id: 'block-zigzag',
+        name: 'Big zigzag',
+        story: 'Carry the water along the long zigzag path to the garden.',
+        goal: '🌱',
+        grid: ['S...###', '###.###', '###.###', '###....', '######.', '######.', '######G'],
+        facing: 1,
+        palette: [...MOVES, 'define', 'call'],
+        limit: 12,
+        hint: 'Every straight part is three squares. Make a block that goes forward three times, and turn between each use.',
+        solution: [DEFINE, F, F, F, END, CALL, R, CALL, L, CALL, R, CALL],
+      },
+    ],
+  },
+  {
+    id: 'challenge',
+    name: 'Challenges',
+    icon: '🏆',
+    idea: 'Use everything you know. There is more than one way to do each of these!',
+    levels: [
+      {
+        id: 'challenge-middle',
+        name: 'Into the middle',
+        story: 'A kitten is stuck in the middle of the hedge maze. Let Rivet’s sensor find the way in.',
+        goal: '🐈',
+        grid: ['S....', '####.', '..G#.', '.###.', '.....'],
+        facing: 1,
+        palette: [...MOVES, 'until', 'if-wall', 'ifelse-wall'],
+        limit: 5,
+        hint: 'Rivet only ever needs to turn right here, and only at a wall.',
+        solution: [UNTIL, when('wall'), R, END, F, END],
+      },
+      {
+        id: 'challenge-valley',
+        name: 'The valley',
+        story: 'Take the bread down into the valley and up the other side to the neighbors.',
+        goal: '🥖',
+        grid: ['S.####G', '#..##..', '##....#', '###..##'],
+        facing: 1,
+        palette: [...MOVES, 'repeat', 'define', 'call'],
+        limit: 11,
+        hint: 'Going down, each stair turns right then left. Going up, it turns left then right. That is two loops.',
+        solution: [repeat(3), F, R, F, L, END, repeat(3), F, L, F, R, END],
+      },
+      {
+        id: 'challenge-growing',
+        name: 'Longer every time',
+        story: 'The path to the lighthouse gets one square longer after every corner.',
+        goal: '🗼',
+        grid: ['S.###', '#.###', '#....', '####.', '####.', '####.', '####G'],
+        facing: 1,
+        palette: ['left', 'right', 'repeat', 'set', 'go', 'change'],
+        limit: 9,
+        hint: 'The paths are 1, 2, 3 and 4 squares long. Change steps by 1 after each one, and turn right, then left.',
+        solution: [set(1), repeat(2), GO, R, change(1), GO, L, change(1), END],
+      },
+      {
+        id: 'challenge-snake',
+        name: 'The snake path',
+        story: 'The path to the barn winds back and forth. It is long, but it is the same pattern twice.',
+        goal: '🐄',
+        grid: ['S...', '###.', '....', '.###', '....', '###.', '....', '.###', 'G###'],
+        facing: 1,
+        palette: [...MOVES, 'repeat', 'define', 'call'],
+        limit: 14,
+        hint: 'One pattern is: across 3, turn right, down 2, turn right, across 3, turn left, down 2, turn left. Do it twice.',
+        solution: [repeat(2), repeat(3), F, END, R, F, F, R, repeat(3), F, END, L, F, F, L, END],
+      },
+    ],
+  },
 ]
 
 export const LEVELS: RobotLevel[] = CHAPTERS.flatMap((c) => c.levels)
 
 /** Blocks a child has used. A group and its closing row are one block. */
-export const countBlocks = (program: Command[]): number => program.filter((c) => c.op !== 'end').length
+export const countBlocks = (program: Command[]): number => program.filter((c) => c.op !== 'end' && c.op !== 'else').length
 
 /** The block a palette button adds, with its closing row when it opens a group. */
 export const newBlock = (item: PaletteItem): Command[] => {
@@ -269,6 +524,14 @@ export const newBlock = (item: PaletteItem): Command[] => {
       return [when('blue'), END]
     case 'if-orange':
       return [when('orange'), END]
+    case 'ifelse-wall':
+      return [when('wall'), ELSE, END]
+    case 'ifelse-blue':
+      return [when('blue'), ELSE, END]
+    case 'ifelse-orange':
+      return [when('orange'), ELSE, END]
+    case 'define':
+      return [DEFINE, END]
     case 'set':
       return [set(1)]
     case 'change':
@@ -278,7 +541,7 @@ export const newBlock = (item: PaletteItem): Command[] => {
   }
 }
 
-export const opensGroup = (c: Command): boolean => c.op === 'repeat' || c.op === 'until' || c.op === 'if'
+export const opensGroup = (c: Command): boolean => c.op === 'repeat' || c.op === 'until' || c.op === 'if' || c.op === 'define'
 
 /** The row that closes the group opened at `i`. */
 export const endOf = (program: Command[], i: number): number => {
@@ -290,11 +553,24 @@ export const endOf = (program: Command[], i: number): number => {
   return program.length
 }
 
+/** The `else` row of the `if` opened at `i`, or -1 when it has none. */
+export const elseOf = (program: Command[], i: number): number => {
+  let depth = 0
+  for (let j = i; j < program.length; j++) {
+    const c = program[j]
+    if (opensGroup(c)) depth++
+    else if (c.op === 'end' && --depth === 0) return -1
+    else if (c.op === 'else' && depth === 1 && program[i].op === 'if') return j
+  }
+  return -1
+}
+
 /** How far each row is indented. */
 export const depths = (program: Command[]): number[] => {
   let depth = 0
   return program.map((c) => {
     if (c.op === 'end') return --depth
+    if (c.op === 'else') return depth - 1
     return opensGroup(c) ? depth++ : depth
   })
 }
@@ -302,7 +578,8 @@ export const depths = (program: Command[]): number[] => {
 /** Take out one block. Removing a group keeps the blocks that were inside it. */
 export const removeBlock = (program: Command[], i: number): Command[] => {
   const end = opensGroup(program[i]) ? endOf(program, i) : -1
-  return program.filter((_, j) => j !== i && j !== end)
+  const mid = elseOf(program, i)
+  return program.filter((_, j) => j !== i && j !== end && j !== mid)
 }
 
 /** Numbers a child can choose: 2–9 loops, 1–9 steps, and −3 to 3 (never 0) for change. */
@@ -331,8 +608,9 @@ export interface Frame {
  * - short: finished somewhere else
  * - endless: a loop that would never finish
  * - unset: used the steps box before putting anything in it
+ * - nodef: used “My block” with no “Make my block” to say what it is
  */
-export type Outcome = 'goal' | 'bump' | 'passed' | 'short' | 'endless' | 'unset'
+export type Outcome = 'goal' | 'bump' | 'passed' | 'short' | 'endless' | 'unset' | 'nodef'
 
 export interface Run {
   frames: Frame[]
@@ -364,6 +642,8 @@ export const runProgram = (level: Board, program: Command[]): Run => {
   let steps: number | null = null
   let touchedGoal = false
   let work = 0
+  let calls = 0
+  const defAt = program.findIndex((c) => c.op === 'define')
 
   const at = (cx: number, cy: number) => level.grid[cy]?.[cx] ?? '#'
   const dir = () => ((turns % 4) + 4) % 4
@@ -436,12 +716,27 @@ export const runProgram = (level: Board, program: Command[]): Run => {
         }
         case 'if': {
           const end = endOf(program, i)
+          const mid = elseOf(program, i)
           const yes = c.when === 'wall' ? wallAhead() : at(x, y) === (c.when === 'blue' ? 'b' : 'o')
           mark(i)
-          if (yes) run(i + 1, end)
+          if (yes) run(i + 1, mid < 0 ? end : mid)
+          else if (mid >= 0) run(mid + 1, end)
           i = end
           break
         }
+        case 'define':
+          // Only remembered here; `call` is what does it.
+          i = endOf(program, i)
+          break
+        case 'call':
+          if (defAt < 0) throw new Halt('nodef', i)
+          mark(i)
+          // A block that uses itself would never finish.
+          if (++calls > 40) throw new Halt('endless', i)
+          run(defAt + 1, endOf(program, defAt))
+          calls--
+          break
+        case 'else':
         case 'end':
           break
       }

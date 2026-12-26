@@ -9,7 +9,7 @@ import './Subjects.css'
 
 const FREE = 'free'
 
-/** Robot Lab: nine short lessons, one block each, and the child's own lab. Everything is open from the start. */
+/** Robot Lab: short lessons, one block each, and the child's own lab. Everything is open from the start. */
 const RobotLabPage: React.FC = () => {
   const { addStars } = useRewardStore()
   const { stopSpeaking } = useAudio()

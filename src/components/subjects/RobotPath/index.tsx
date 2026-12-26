@@ -33,6 +33,8 @@ const failLine = (run: Run, program: Command[]): string => {
       return 'Rivet would go around like that forever! Something inside the loop needs to change.'
     case 'unset':
       return 'The steps box is empty. Set steps to a number first.'
+    case 'nodef':
+      return 'Rivet doesn’t know “My block” yet. Add “Make my block” and put some steps inside it.'
     default:
       return program.length ? 'Good start! Rivet stopped before the goal. What should come next?' : 'Rivet is waiting. Tap a block to add your first step.'
   }
@@ -40,8 +42,8 @@ const failLine = (run: Run, program: Command[]): string => {
 
 const RobotPath: React.FC<RobotPathProps> = ({ level, onSolved, onNext, onLevels }) => {
   const { speak } = useAudio()
-  const [program, setProgram] = useState<Command[]>([])
-  const [caret, setCaret] = useState(0)
+  const [program, setProgram] = useState<Command[]>(level.starter ?? [])
+  const [caret, setCaret] = useState(program.length)
   /** What Clear took away, and whether it was the shown answer, so bringing it back doesn't hide that. */
   const [cleared, setCleared] = useState<{ program: Command[]; shown: boolean } | null>(null)
   const [message, setMessage] = useState('')
@@ -208,6 +210,11 @@ const RobotPath: React.FC<RobotPathProps> = ({ level, onSolved, onNext, onLevels
           {program.length > 0 && !running && (
             <button type="button" className="rp-link" onClick={clear}>
               Clear my program
+            </button>
+          )}
+          {level.starter && program !== level.starter && !running && (
+            <button type="button" className="rp-link" onClick={() => { edit(level.starter!, level.starter!.length); setShown(false) }}>
+              Start again
             </button>
           )}
           {cleared && program.length === 0 && (

@@ -698,5 +698,150 @@
     ]
    ]
   }
+ ],
+ "H": [
+  {
+   "id": "rob1-H-1",
+   "prompt": "Which part is a robot’s “brain”?",
+   "category": "Inside a robot",
+   "explanation": "The controller is a tiny computer. It runs your program and tells the other parts what to do.",
+   "kind": "choice",
+   "choices": [
+    "The motor",
+    "The controller",
+    "The battery",
+    "The wheel"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "rob1-H-2",
+   "prompt": "What does a <strong>motor</strong> do?",
+   "category": "Inside a robot",
+   "explanation": "A motor turns electricity into spinning. That is how wheels and arms move.",
+   "kind": "choice",
+   "choices": [
+    "Turns electricity into movement",
+    "Remembers the program",
+    "Notices light and sound",
+    "Stores power for later"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "rob1-H-3",
+   "prompt": "What is the battery for?",
+   "category": "Inside a robot",
+   "explanation": "Every part of a robot needs electricity, and the battery supplies it.",
+   "kind": "choice",
+   "choices": [
+    "It decides what to do",
+    "It makes the robot lighter",
+    "It gives power to every part",
+    "It senses walls"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "rob1-H-4",
+   "prompt": "A sensor makes a robot move.",
+   "category": "Inside a robot",
+   "explanation": "A sensor only notices things. Motors do the moving.",
+   "kind": "truefalse",
+   "answer": false
+  },
+  {
+   "id": "rob1-H-5",
+   "prompt": "Match each problem to what you would see.",
+   "category": "Inside a robot",
+   "explanation": "When a robot misbehaves, what you see is a clue to which part to check.",
+   "kind": "match",
+   "pairs": [
+    [
+     "A flat battery",
+     "Nothing turns on at all"
+    ],
+    [
+     "A broken motor",
+     "The wheels will not spin"
+    ],
+    [
+     "A covered light sensor",
+     "It thinks it is always dark"
+    ],
+    [
+     "A bug in the program",
+     "It does the wrong thing"
+    ]
+   ]
+  },
+  {
+   "id": "rob1-H-6",
+   "prompt": "A micro:bit has 5 rows of lights, with 5 lights in each row. How many lights is that?",
+   "category": "Inside a robot",
+   "explanation": "5 × 5 = 25 lights. They can show numbers, letters and little pictures.",
+   "kind": "number",
+   "answer": 25
+  },
+  {
+   "id": "rob1-H-7",
+   "prompt": "Which of these are built into a micro:bit?",
+   "category": "Inside a robot",
+   "explanation": "A micro:bit has two buttons, a grid of lights and a sensor that feels movement. Wheels and motors are added later, for a robot car.",
+   "kind": "multi",
+   "choices": [
+    "Buttons A and B",
+    "A grid of lights",
+    "A movement sensor",
+    "Wheels",
+    "A camera"
+   ],
+   "answers": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "rob1-H-8",
+   "prompt": "A robot car drives well, but it cannot tell when a wall is near. What does it need?",
+   "category": "Inside a robot",
+   "explanation": "Noticing things is a sensor’s job. A distance sensor can tell how far away a wall is.",
+   "kind": "choice",
+   "choices": [
+    "A bigger battery",
+    "A second motor",
+    "A sensor",
+    "More lights"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "rob1-H-9",
+   "prompt": "Your program is right, but nothing lights up and nothing moves. What should you check first?",
+   "category": "Inside a robot",
+   "explanation": "With no power, nothing works. Always check the simple things first.",
+   "kind": "choice",
+   "choices": [
+    "Is the battery connected and charged?",
+    "Is the loop long enough?",
+    "Does the variable have a good name?",
+    "Are the wheels the right color?"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "rob1-H-10",
+   "prompt": "Put the steps for using a real micro:bit in order.",
+   "category": "Inside a robot",
+   "explanation": "Build and test on the screen first. Then send the program to the micro:bit, give it power, and test it for real.",
+   "kind": "order",
+   "items": [
+    "Build the program on the computer",
+    "Test it on the pretend micro:bit",
+    "Download it to the real micro:bit",
+    "Clip on the battery pack and try it"
+   ]
+  }
  ]
 }

@@ -91,6 +91,8 @@ const RobotLab: React.FC<RobotLabProps> = ({ lesson, onSolved, onNext, nextLabel
         return 'So close! Rivet went past the goal. The program has to finish on it.'
       case 'unset':
         return 'The steps box is empty. Use “Set steps” first.'
+      case 'nodef':
+        return 'Rivet doesn’t know “My block” yet. Add “Make my block” and put some steps inside it.'
       case 'endless':
         return hasGoal
           ? 'Rivet kept going and going, so we stopped it. Try changing the blocks inside the loop.'

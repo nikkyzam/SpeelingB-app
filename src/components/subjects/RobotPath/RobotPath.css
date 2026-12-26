@@ -160,6 +160,9 @@
 .rp-loop { background: #a14600; }
 .rp-if { background: #00695c; }
 .rp-var { background: #7b1fa2; }
+.rp-fn { background: #ad1457; }
+.rp-else { opacity: 1; }
+.rp-else .rp-row-main { font-size: 0.95rem; font-weight: 800; }
 
 .rp-doing { outline: 4px solid #ffd54f; outline-offset: 1px; }
 .rp-bad { outline: 4px dashed #ff8a65; outline-offset: 1px; }

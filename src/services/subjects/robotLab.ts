@@ -40,6 +40,9 @@ const GO: Command = { op: 'go' }
 const UNTIL: Command = { op: 'until' }
 const IF_WALL: Command = { op: 'if', when: 'wall' }
 const IF_BLUE: Command = { op: 'if', when: 'blue' }
+const ELSE: Command = { op: 'else' }
+const DEFINE: Command = { op: 'define' }
+const CALL: Command = { op: 'call' }
 const repeat = (n: number): Command => ({ op: 'repeat', n })
 const set = (n: number): Command => ({ op: 'set', n })
 const change = (n: number): Command => ({ op: 'change', n })
@@ -171,6 +174,34 @@ export const LESSONS: LabLesson[] = [
     start: [set(3), repeat(3), GO, R, END],
     solution: [set(3), repeat(3), GO, R, change(-1), END],
   },
+  {
+    id: 'else',
+    name: 'If / else',
+    icon: '⚖️',
+    idea: '“Else” means “if not”. Rivet does the top part when the answer is yes, and the bottom part when it is no.',
+    saw: 'Rivet drove to the wall and then had nothing to do: the top part of the “If” is empty.',
+    task: 'Tap the “If wall ahead” row, then add “Turn right”. Now there is something to do for yes and for no.',
+    goal: '🏮',
+    grid: ['S..', '##.', '##G'],
+    facing: 1,
+    palette: ['forward', 'left', 'right', 'until', 'ifelse-wall'],
+    start: [UNTIL, IF_WALL, ELSE, F, END, END],
+    solution: [UNTIL, IF_WALL, R, ELSE, F, END, END],
+  },
+  {
+    id: 'my-block',
+    name: 'My own block',
+    icon: '🧩',
+    idea: 'You can teach Rivet a new move. The steps go inside “Make my block”. “My block” does them all.',
+    saw: 'Rivet did “My block” once, which is one stair. There are two stairs.',
+    task: 'Tap “My block” to use your move a second time.',
+    goal: '🍎',
+    grid: ['S.#', '#..', '##G'],
+    facing: 1,
+    palette: ['forward', 'left', 'right', 'define', 'call'],
+    start: [DEFINE, F, R, F, L, END, CALL],
+    solution: [DEFINE, F, R, F, L, END, CALL, CALL],
+  },
 ]
 
 export const lessonKey = (id: string): string => `game:robot-lab:${id}`
@@ -183,7 +214,11 @@ export const LAB_SIZE = 6
 export const LAB_GOAL = '🚩'
 /** Plenty for any idea, and still quick to scroll. */
 export const LAB_LIMIT = 40
-export const LAB_PALETTE: PaletteItem[] = ['forward', 'left', 'right', 'repeat', 'until', 'if-wall', 'if-blue', 'if-orange', 'set', 'go', 'change']
+export const LAB_PALETTE: PaletteItem[] = [
+  'forward', 'left', 'right', 'repeat', 'until',
+  'if-wall', 'if-blue', 'if-orange', 'ifelse-wall', 'ifelse-blue', 'ifelse-orange',
+  'set', 'go', 'change', 'define', 'call',
+]
 
 export type LabTool = 'robot' | 'goal' | 'wall' | 'blue' | 'orange' | 'erase'
 const TOOL_TILE: Record<Exclude<LabTool, 'robot'>, string> = { goal: 'G', wall: '#', blue: 'b', orange: 'o', erase: '.' }
@@ -261,17 +296,24 @@ const okCommand = (c: any): c is Command => {
   const range = RANGES[c.op as Command['op']]
   if (range) return Number.isInteger(c.n) && c.n >= range[0] && c.n <= range[1] && (c.op !== 'change' || c.n !== 0)
   if (c.op === 'if') return ['wall', 'blue', 'orange'].includes(c.when)
-  return ['forward', 'left', 'right', 'until', 'go', 'end'].includes(c.op)
+  return ['forward', 'left', 'right', 'until', 'go', 'end', 'else', 'define', 'call'].includes(c.op)
 }
 
-/** Every group closed, and nothing closed that wasn't open. */
+/** Every group closed, nothing closed that wasn't open, and `else` only inside an `if`, once. */
 const balanced = (program: Command[]): boolean => {
-  let depth = 0
+  // Open groups, and whether each is an `if` that can still take an `else`.
+  const open: boolean[] = []
   for (const c of program) {
-    if (opensGroup(c)) depth++
-    else if (c.op === 'end' && --depth < 0) return false
+    if (opensGroup(c)) open.push(c.op === 'if')
+    else if (c.op === 'end') {
+      if (!open.length) return false
+      open.pop()
+    } else if (c.op === 'else') {
+      if (!open[open.length - 1]) return false
+      open[open.length - 1] = false
+    }
   }
-  return depth === 0
+  return open.length === 0
 }
 
 /** Read a saved lab. Anything that doesn't make sense becomes a fresh one, never a broken screen. */

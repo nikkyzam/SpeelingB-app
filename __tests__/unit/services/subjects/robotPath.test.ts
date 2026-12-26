@@ -51,7 +51,13 @@ describe('every Robot Path mission', () => {
     expect(runProgram(l, l.solution).outcome).toBe('goal')
     expect(countBlocks(l.solution)).toBeLessThanOrEqual(l.limit)
     for (const c of l.solution) {
-      if (c.op !== 'end') expect(l.palette).toContain(c.op === 'if' ? `if-${c.when}` : c.op)
+      if (c.op === 'end' || c.op === 'else') continue
+      if (c.op === 'if') expect(l.palette.some((p) => p === `if-${c.when}` || p === `ifelse-${c.when}`)).toBe(true)
+      else expect(l.palette).toContain(c.op)
+    }
+    if (l.starter) {
+      expect(runProgram(l, l.starter).outcome, 'the starter has a bug').not.toBe('goal')
+      expect(countBlocks(l.starter)).toBeLessThanOrEqual(l.limit)
     }
   })
 
@@ -97,6 +103,40 @@ describe('running a program', () => {
   it('checks blue before the wall on Two sensors, as the hint says', () => {
     const swapped: Command[] = [{ op: 'until' }, { op: 'if', when: 'wall' }, R, END, { op: 'if', when: 'blue' }, L, END, F, END]
     expect(runProgram(level('mixed-signals'), swapped).outcome).not.toBe('goal')
+  })
+})
+
+describe('else and my own block', () => {
+  const open: RobotLevel = { ...level('first-steps'), grid: ['S..G', '####'] }
+  const ELSE: Command = { op: 'else' }
+  const IF_WALL: Command = { op: 'if', when: 'wall' }
+
+  it('does the top part for yes and the bottom part for no', () => {
+    const turnOrGo: Command[] = [IF_WALL, R, ELSE, F, END]
+    expect(runProgram(open, turnOrGo).frames.slice(-1)[0]).toMatchObject({ x: 1, y: 0 })
+    expect(runProgram({ ...open, facing: 0 }, turnOrGo).frames.slice(-1)[0]).toMatchObject({ x: 0, turns: 1 })
+    expect(runProgram(open, [{ op: 'until' }, ...turnOrGo, END]).outcome).toBe('goal')
+  })
+
+  it('counts an if with an else as one block, and removing it keeps both parts', () => {
+    const p: Command[] = [IF_WALL, R, ELSE, F, END, L]
+    expect(countBlocks(p)).toBe(4)
+    expect(depths(p)).toEqual([0, 1, 0, 1, 0, 0])
+    expect(removeBlock(p, 0)).toEqual([R, F, L])
+    expect(newBlock('ifelse-blue')).toEqual([{ op: 'if', when: 'blue' }, ELSE, END])
+  })
+
+  it('my block is remembered, not done, until it is used', () => {
+    const define: Command[] = [{ op: 'define' }, F, END]
+    expect(runProgram(open, define).frames).toHaveLength(0)
+    expect(runProgram(open, [...define, { op: 'call' }, { op: 'call' }, { op: 'call' }]).outcome).toBe('goal')
+    // It can be made after it is used, like in Scratch.
+    expect(runProgram(open, [{ op: 'call' }, ...define]).frames.slice(-1)[0]).toMatchObject({ x: 1 })
+  })
+
+  it('says so when my block was never made, and stops a block that uses itself', () => {
+    expect(runProgram(open, [{ op: 'call' }])).toMatchObject({ outcome: 'nodef', row: 0 })
+    expect(runProgram(open, [{ op: 'define' }, L, { op: 'call' }, END, { op: 'call' }]).outcome).toBe('endless')
   })
 })
 

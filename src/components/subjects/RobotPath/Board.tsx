@@ -33,6 +33,7 @@ interface BoardProps {
 const Board: React.FC<BoardProps> = ({ board, goal, robot, snap, won, onSquare }) => {
   const cols = board.grid[0].length
   const rows = board.grid.length
+  // A tall board gets smaller squares, so Run stays in sight on a phone.
   const facing = FACING[((robot.turns % 4) + 4) % 4]
   return (
     <div
@@ -41,7 +42,7 @@ const Board: React.FC<BoardProps> = ({ board, goal, robot, snap, won, onSquare }
       aria-label={`A board ${cols} squares wide and ${rows} tall. Rivet is at column ${robot.x + 1}, row ${robot.y + 1}, facing ${facing}.`}
       data-x={robot.x}
       data-y={robot.y}
-      style={{ gridTemplateColumns: `repeat(${cols}, 1fr)`, maxWidth: `${cols * 72}px` }}
+      style={{ gridTemplateColumns: `repeat(${cols}, 1fr)`, maxWidth: `${cols * Math.min(72, Math.floor(480 / rows))}px` }}
     >
       {board.grid.flatMap((line, y) =>
         [...line].map((cell, x) => {
