@@ -58,6 +58,7 @@ export interface Subject {
 export const SUBJECTS: Subject[] = [
   { id: 'math', name: 'Math', icon: '🔢', blurb: 'Numbers, shapes and puzzles from K to Grade 8', tone: 'primary' },
   { id: 'science', name: 'Science', icon: '🔭', blurb: 'Earth, space and the wonders of God’s creation', tone: 'success' },
+  { id: 'robotics', name: 'Robotics', icon: '🤖', blurb: 'Learn to think like a robot, then program one', tone: 'accent' },
   { id: 'social-studies', name: 'Social Studies', icon: '🌍', blurb: 'Governments, economies and the world', tone: 'secondary' },
   { id: 'language-arts', name: 'Language Arts', icon: '✒️', blurb: 'Stories, poems and how writers work', tone: 'accent' },
 ]
@@ -157,6 +158,22 @@ export const TESTS: SubjectTest[] = [
     ],
     load: () => bank(import('../../data/subjects/science/earth-sun-moon.json')),
     notes: () => import('../../data/subjects/science/earth-sun-moon.notes.json').then((m) => m.default as NoteSection[]),
+  },
+  {
+    id: 'think-like-a-robot',
+    subject: 'robotics',
+    grade: '6',
+    name: 'Think Like a Robot',
+    desc: 'Steps in order, loops, if / then and variables: the ideas inside every robot.',
+    forms: [
+      { id: 'T', name: 'Step 1 Test', desc: 'A mix of all four ideas, plus finding bugs.', recommended: true },
+      { id: 'S', name: 'Steps in Order', desc: 'What a program is, turning, and why order matters.' },
+      { id: 'L', name: 'Loops', desc: 'Repeating steps, shapes, and loops inside loops.' },
+      { id: 'I', name: 'If / Then', desc: 'Sensors, and how a robot makes choices.' },
+      { id: 'V', name: 'Variables', desc: 'Counting and remembering, like a step counter does.' },
+    ],
+    load: () => bank(import('../../data/subjects/robotics/think-like-a-robot.json')),
+    notes: () => import('../../data/subjects/robotics/think-like-a-robot.notes.json').then((m) => m.default as NoteSection[]),
   },
   {
     id: 'government-systems',

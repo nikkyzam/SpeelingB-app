@@ -1,0 +1,702 @@
+{
+ "T": [
+  {
+   "id": "rob1-T-1",
+   "prompt": "Every robot does three jobs, over and over. What are they?",
+   "category": "How robots work",
+   "explanation": "A robot <strong>senses</strong> (notices something), <strong>thinks</strong> (its program decides) and <strong>acts</strong> (moves, lights up or makes a sound).",
+   "kind": "choice",
+   "choices": [
+    "Charge, spin, shine",
+    "Walk, talk, listen",
+    "Start, stop, sleep",
+    "Sense, think, act"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "rob1-T-2",
+   "prompt": "Which of these are <strong>sensors</strong> — parts that notice things?",
+   "category": "How robots work",
+   "explanation": "Buttons, light sensors and microphones take information <em>in</em>. Motors and speakers send action <em>out</em>.",
+   "kind": "multi",
+   "choices": [
+    "Microphone",
+    "Light sensor",
+    "Motor",
+    "Speaker",
+    "Button"
+   ],
+   "answers": [
+    0,
+    1,
+    4
+   ]
+  },
+  {
+   "id": "rob1-T-3",
+   "prompt": "A robot goes forward 4 squares, back 2, then forward 5. How many squares is it from where it started?",
+   "category": "Steps in order",
+   "explanation": "4 − 2 + 5 = 7 squares.",
+   "kind": "number",
+   "answer": 7
+  },
+  {
+   "id": "rob1-T-4",
+   "prompt": "A robot faces <strong>east</strong> and turns left 90°. Which way is it facing now?",
+   "category": "Steps in order",
+   "explanation": "Picture a compass. Left of east is north.",
+   "tip": "Stand up and turn with the robot. It really helps!",
+   "kind": "choice",
+   "choices": [
+    "East",
+    "North",
+    "South",
+    "West"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "rob1-T-5",
+   "prompt": "If your program has a mistake, the robot will guess what you meant.",
+   "category": "Steps in order",
+   "explanation": "A robot does exactly what its program says, mistakes and all. Finding them is our job.",
+   "kind": "truefalse",
+   "answer": false
+  },
+  {
+   "id": "rob1-T-6",
+   "prompt": "Repeat 6 times: forward 3 squares. How many squares does the robot go?",
+   "category": "Loops",
+   "explanation": "6 × 3 = 18 squares.",
+   "kind": "number",
+   "answer": 18
+  },
+  {
+   "id": "rob1-T-7",
+   "prompt": "A robot draws a hexagon: 6 equal sides and 6 equal corners. It turns 360° altogether. How many degrees does it turn at each corner?",
+   "category": "Loops",
+   "explanation": "360 ÷ 6 = 60 degrees.",
+   "tip": "Going once around any shape is always 360° of turning.",
+   "kind": "number",
+   "answer": 60
+  },
+  {
+   "id": "rob1-T-8",
+   "prompt": "Why do programmers use loops?",
+   "category": "Loops",
+   "explanation": "A loop repeats steps for you, so the program is shorter and easier to fix.",
+   "kind": "choice",
+   "choices": [
+    "To hide mistakes in the program",
+    "So they don’t have to write the same steps again and again",
+    "To make the battery last longer",
+    "To help the robot turn corners"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "rob1-T-9",
+   "prompt": "<strong>If</strong> it is raining, <strong>then</strong> close the window. Today it is sunny. What happens?",
+   "category": "If / then",
+   "explanation": "It isn’t raining, so the step inside the if/then is skipped.",
+   "kind": "choice",
+   "choices": [
+    "The window closes",
+    "The window step is skipped",
+    "The program breaks",
+    "The window opens and closes"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "rob1-T-10",
+   "prompt": "<strong>If</strong> a number is even, go forward 2. <strong>Else</strong>, go forward 1. The numbers are 4, 7 and 8. How many squares does the robot go?",
+   "category": "If / then",
+   "explanation": "4 is even (2 squares), 7 is odd (1 square), 8 is even (2 squares). 2 + 1 + 2 = 5.",
+   "kind": "number",
+   "answer": 5
+  },
+  {
+   "id": "rob1-T-11",
+   "prompt": "Set <em>points</em> to 10. Repeat 3 times: change <em>points</em> by 5. What is <em>points</em> now?",
+   "category": "Variables",
+   "explanation": "10 + 5 + 5 + 5 = 25.",
+   "kind": "number",
+   "answer": 25
+  },
+  {
+   "id": "rob1-T-12",
+   "prompt": "Set <em>steps</em> to 1. Repeat 3 times: go forward by <em>steps</em>, then change <em>steps</em> by 1. How many squares does the robot go in all?",
+   "category": "Variables",
+   "explanation": "It goes 1, then 2, then 3 squares: 1 + 2 + 3 = 6.",
+   "kind": "number",
+   "answer": 6
+  },
+  {
+   "id": "rob1-T-13",
+   "prompt": "Match each idea to its example.",
+   "category": "How robots work",
+   "explanation": "These four ideas are inside nearly every program ever written.",
+   "kind": "match",
+   "pairs": [
+    [
+     "An example of steps in order",
+     "Forward, turn, then forward"
+    ],
+    [
+     "An example of a loop",
+     "Blink the light 10 times"
+    ],
+    [
+     "An example of an if / then",
+     "When it gets dark, turn on the lamp"
+    ],
+    [
+     "An example of using a variable",
+     "Keep count of the steps so far"
+    ]
+   ]
+  },
+  {
+   "id": "rob1-T-14",
+   "prompt": "Your robot went the wrong way! Put the bug-fixing steps in order.",
+   "category": "Finding bugs",
+   "explanation": "Watch, find, change <em>one</em> thing, test again. Changing one thing at a time tells you what fixed it.",
+   "kind": "order",
+   "items": [
+    "Run the program and watch closely",
+    "Find the step where it goes wrong",
+    "Change that one step",
+    "Run it again to check"
+   ]
+  },
+  {
+   "id": "rob1-T-15",
+   "prompt": "An alarm should beep only when it is moved, but it beeps all the time. Which mistake would cause that?",
+   "category": "Finding bugs",
+   "explanation": "If the beep is outside the if/then, it runs every time, moved or not.",
+   "kind": "choice",
+   "choices": [
+    "The beep is outside the if/then",
+    "The loop checks for movement too often",
+    "The variable has a long name",
+    "The alarm has too many lights"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "rob1-T-16",
+   "prompt": "A square needs 4 sides, but the robot’s drawing has a gap. Its program says: repeat 3 times: forward 10, turn right 90°. What fixes it?",
+   "category": "Finding bugs",
+   "explanation": "A square has 4 sides, so the loop must repeat 4 times.",
+   "kind": "choice",
+   "choices": [
+    "Turn 60° instead of 90°",
+    "Go forward 20 instead of 10",
+    "Turn left instead of right",
+    "Repeat 4 times instead of 3"
+   ],
+   "answer": 3
+  }
+ ],
+ "S": [
+  {
+   "id": "rob1-S-1",
+   "prompt": "What is an <strong>algorithm</strong>?",
+   "category": "Steps in order",
+   "explanation": "A recipe is an algorithm. So is a robot’s program: clear steps, in the right order.",
+   "kind": "choice",
+   "choices": [
+    "A robot that can speak",
+    "A kind of battery",
+    "A part that makes wheels turn",
+    "A clear list of steps, in order"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "rob1-S-2",
+   "prompt": "What do we call a mistake in a program?",
+   "category": "Steps in order",
+   "explanation": "It’s a bug, and fixing it is called debugging. Every programmer does it, every day.",
+   "kind": "choice",
+   "choices": [
+    "A motor",
+    "A bug",
+    "A loop",
+    "A sensor"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "rob1-S-3",
+   "prompt": "Put these steps for making buttered toast in order.",
+   "category": "Steps in order",
+   "explanation": "Butter first would make a very messy toaster! Order matters.",
+   "kind": "order",
+   "items": [
+    "Put the bread in the toaster",
+    "Push the lever down",
+    "Wait for the toast to pop up",
+    "Spread the butter"
+   ]
+  },
+  {
+   "id": "rob1-S-4",
+   "prompt": "Swapping two steps in a program can make the robot end up somewhere else.",
+   "category": "Steps in order",
+   "explanation": "“Forward, turn right” and “turn right, forward” finish in different places.",
+   "kind": "truefalse",
+   "answer": true
+  },
+  {
+   "id": "rob1-S-5",
+   "prompt": "A robot stands on 2 on a number line. It goes forward 3, back 1, then forward 4. What number is it on?",
+   "category": "Steps in order",
+   "explanation": "2 + 3 = 5, 5 − 1 = 4, 4 + 4 = 8.",
+   "kind": "number",
+   "answer": 8
+  },
+  {
+   "id": "rob1-S-6",
+   "prompt": "A robot faces <strong>north</strong> and turns right 90°. Which way is it facing now?",
+   "category": "Steps in order",
+   "explanation": "Clockwise around the compass: north, east, south, west.",
+   "kind": "choice",
+   "choices": [
+    "East",
+    "North",
+    "South",
+    "West"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "rob1-S-7",
+   "prompt": "A robot faces north and wants to face south. How many degrees must it turn?",
+   "category": "Steps in order",
+   "explanation": "South is the opposite way. That is half of a full turn: 360 ÷ 2 = 180.",
+   "kind": "number",
+   "answer": 180
+  },
+  {
+   "id": "rob1-S-8",
+   "prompt": "You want the robot to go 2 squares ahead, then 1 square to its right. Which program works?",
+   "category": "Steps in order",
+   "explanation": "It must turn right before the last step, and after the first two.",
+   "kind": "choice",
+   "choices": [
+    "Turn right, forward, forward, forward",
+    "Forward, turn right, forward, forward",
+    "Forward, forward, forward, turn right",
+    "Forward, forward, turn right, forward"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "rob1-S-9",
+   "prompt": "Match each robot job to its example.",
+   "category": "How robots work",
+   "explanation": "Sense, think, act: information comes in, the program decides, and something happens.",
+   "kind": "match",
+   "pairs": [
+    [
+     "Sense",
+     "A button notices it was pressed"
+    ],
+    [
+     "Think",
+     "The program picks what to do next"
+    ],
+    [
+     "Act",
+     "A motor spins the wheels"
+    ]
+   ]
+  },
+  {
+   "id": "rob1-S-10",
+   "prompt": "The robot should go 3 squares, then turn left. Its program says: forward, forward, turn left. What is missing?",
+   "category": "Finding bugs",
+   "explanation": "It only goes 2 squares before turning, so one more forward is needed before the turn.",
+   "kind": "choice",
+   "choices": [
+    "A loop at the start",
+    "One more forward, before the turn",
+    "One more forward, after the turn",
+    "One more turn left"
+   ],
+   "answer": 1
+  }
+ ],
+ "L": [
+  {
+   "id": "rob1-L-1",
+   "prompt": "What does a <strong>loop</strong> do?",
+   "category": "Loops",
+   "explanation": "In Scratch and on a micro:bit, the loop blocks are called “repeat” and “forever”.",
+   "kind": "choice",
+   "choices": [
+    "Skips a step",
+    "Turns the robot off",
+    "Remembers a number",
+    "Repeats some steps"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "rob1-L-2",
+   "prompt": "Repeat 5 times: forward 2 squares. How many squares does the robot go?",
+   "category": "Loops",
+   "explanation": "5 × 2 = 10 squares.",
+   "kind": "number",
+   "answer": 10
+  },
+  {
+   "id": "rob1-L-3",
+   "prompt": "Repeat 4 times: forward 10, turn right 90°. How many degrees does the robot turn altogether?",
+   "category": "Loops",
+   "explanation": "4 × 90 = 360 degrees. That is one full turn, so it ends up facing the way it began.",
+   "kind": "number",
+   "answer": 360
+  },
+  {
+   "id": "rob1-L-4",
+   "prompt": "What shape does this draw? Repeat 4 times: forward 10, turn right 90°.",
+   "category": "Loops",
+   "explanation": "Four equal sides with four 90° corners make a square.",
+   "kind": "choice",
+   "choices": [
+    "A square",
+    "A straight line",
+    "A circle",
+    "A triangle"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "rob1-L-5",
+   "prompt": "To draw a triangle with equal sides, the robot turns 120° at each corner. How many times should the loop repeat?",
+   "category": "Loops",
+   "explanation": "A triangle has 3 sides, and 3 × 120° = 360°, one full turn.",
+   "kind": "number",
+   "answer": 3
+  },
+  {
+   "id": "rob1-L-6",
+   "prompt": "Which loop does the same as: beep, beep, beep, beep, beep, beep?",
+   "category": "Loops",
+   "explanation": "There are 6 beeps, so one beep repeats 6 times.",
+   "kind": "choice",
+   "choices": [
+    "Repeat 5 times: beep",
+    "Repeat 6 times: beep",
+    "Repeat 3 times: beep",
+    "Repeat 6 times: beep, beep"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "rob1-L-7",
+   "prompt": "Here is a loop inside a loop. Repeat 2 times: (repeat 3 times: clap). How many claps?",
+   "category": "Loops",
+   "explanation": "The inside loop makes 3 claps, and it all happens twice: 2 × 3 = 6.",
+   "kind": "number",
+   "answer": 6
+  },
+  {
+   "id": "rob1-L-8",
+   "prompt": "A “forever” loop keeps going until the program is stopped.",
+   "category": "Loops",
+   "explanation": "That’s just right for something that must keep watching, like an alarm.",
+   "kind": "truefalse",
+   "answer": true
+  },
+  {
+   "id": "rob1-L-9",
+   "prompt": "A door alarm must keep checking the door all night. Which loop should it use?",
+   "category": "Loops",
+   "explanation": "“Forever” never stops checking. A counted loop would give up part-way through the night.",
+   "kind": "choice",
+   "choices": [
+    "Repeat 1 time",
+    "No loop at all",
+    "Repeat 10 times",
+    "Forever"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "rob1-L-10",
+   "prompt": "The robot should water 5 plants, but it only waters 4. Its program says: repeat 4 times: water, go to the next plant. What is the bug?",
+   "category": "Finding bugs",
+   "explanation": "There are 5 plants, so the loop must repeat 5 times.",
+   "kind": "choice",
+   "choices": [
+    "A loop can’t have two steps inside",
+    "The robot waters too slowly",
+    "The two steps are the same",
+    "The loop repeats too few times"
+   ],
+   "answer": 3
+  }
+ ],
+ "I": [
+  {
+   "id": "rob1-I-1",
+   "prompt": "What does an <strong>if / then</strong> do?",
+   "category": "If / then",
+   "explanation": "It lets a program make a choice. The step inside only happens when something is true.",
+   "kind": "choice",
+   "choices": [
+    "Does a step again and again",
+    "Does a step only when something is true",
+    "Joins two robots together",
+    "Remembers a number"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "rob1-I-2",
+   "prompt": "<strong>If</strong> it is dark, <strong>then</strong> turn the lamp on. The room is bright and the lamp is off. What happens?",
+   "category": "If / then",
+   "explanation": "It isn’t dark, so the step is skipped and the lamp stays off.",
+   "kind": "choice",
+   "choices": [
+    "The room gets dark",
+    "The lamp stays off",
+    "The lamp turns on",
+    "The program stops for good"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "rob1-I-3",
+   "prompt": "In an if / then / else, both parts run every time.",
+   "category": "If / then",
+   "explanation": "Only one part runs: “then” when it is true, “else” when it is not.",
+   "kind": "truefalse",
+   "answer": false
+  },
+  {
+   "id": "rob1-I-4",
+   "prompt": "<strong>If</strong> the temperature is <strong>above</strong> 30, show a sun. <strong>Else</strong>, show a cloud. It is exactly 30. What does it show?",
+   "category": "If / then",
+   "explanation": "30 is not <em>above</em> 30, so the “else” part runs. Good programmers always check the edge numbers.",
+   "kind": "choice",
+   "choices": [
+    "Nothing",
+    "A cloud",
+    "Both",
+    "A sun"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "rob1-I-5",
+   "prompt": "<strong>If</strong> the dice shows more than 4, go forward 3. <strong>Else</strong>, go forward 1. The dice shows 5, then 2, then 6. How many squares altogether?",
+   "category": "If / then",
+   "explanation": "5 gives 3, 2 gives 1, and 6 gives 3. 3 + 1 + 3 = 7.",
+   "kind": "number",
+   "answer": 7
+  },
+  {
+   "id": "rob1-I-6",
+   "prompt": "Match each micro:bit sensor to what it notices.",
+   "category": "How robots work",
+   "explanation": "A micro:bit has all of these built in.",
+   "kind": "match",
+   "pairs": [
+    [
+     "Button",
+     "A press"
+    ],
+    [
+     "Light sensor",
+     "Bright or dark"
+    ],
+    [
+     "Temperature sensor",
+     "Hot or cold"
+    ],
+    [
+     "Movement sensor",
+     "A shake or a tilt"
+    ]
+   ]
+  },
+  {
+   "id": "rob1-I-7",
+   "prompt": "Which rule stops a robot from bumping into a wall?",
+   "category": "If / then",
+   "explanation": "The robot has to notice the wall first, then act on it.",
+   "kind": "choice",
+   "choices": [
+    "If the robot stops, then a wall is close",
+    "Repeat 10 times: forward",
+    "If a wall is close, then go faster",
+    "If a wall is close, then stop"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "rob1-I-8",
+   "prompt": "<strong>If</strong> the button is pressed <strong>and</strong> the door is open, <strong>then</strong> beep. The button is pressed, but the door is shut. What happens?",
+   "category": "If / then",
+   "explanation": "“And” means both things must be true. Only one is, so there is no beep.",
+   "kind": "choice",
+   "choices": [
+    "It beeps until the door opens",
+    "One beep",
+    "Two beeps",
+    "No beep"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "rob1-I-9",
+   "prompt": "A lunch-box alarm uses a “forever” loop. Put one trip around it in order.",
+   "category": "If / then",
+   "explanation": "Sense, think, act, and then go around again.",
+   "kind": "order",
+   "items": [
+    "Check the movement sensor",
+    "Decide: did the box move?",
+    "If it moved, play the alarm sound",
+    "Go back to the start and check again"
+   ]
+  },
+  {
+   "id": "rob1-I-10",
+   "prompt": "The robot should turn at a <strong>wall</strong>. Its program says: if the path is <strong>clear</strong>, then turn right. What happens?",
+   "category": "Finding bugs",
+   "explanation": "The question is the wrong way round. It should ask whether a wall is ahead.",
+   "kind": "choice",
+   "choices": [
+    "It turns when there is no wall",
+    "It turns only at walls",
+    "It works perfectly",
+    "It never turns at all"
+   ],
+   "answer": 0
+  }
+ ],
+ "V": [
+  {
+   "id": "rob1-V-1",
+   "prompt": "What is a <strong>variable</strong>?",
+   "category": "Variables",
+   "explanation": "Think of a box with a name on it. You can look inside, or change what it holds.",
+   "kind": "choice",
+   "choices": [
+    "A step that repeats",
+    "A named box for a value that can change",
+    "A robot with many arms",
+    "A sensor that notices light"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "rob1-V-2",
+   "prompt": "Set <em>score</em> to 5. Change <em>score</em> by 3. Change <em>score</em> by −2. What is <em>score</em>?",
+   "category": "Variables",
+   "explanation": "5 + 3 = 8, and 8 − 2 = 6.",
+   "kind": "number",
+   "answer": 6
+  },
+  {
+   "id": "rob1-V-3",
+   "prompt": "Set <em>steps</em> to 0. Repeat 4 times: change <em>steps</em> by 2. What is <em>steps</em>?",
+   "category": "Variables",
+   "explanation": "4 lots of 2 is 8.",
+   "kind": "number",
+   "answer": 8
+  },
+  {
+   "id": "rob1-V-4",
+   "prompt": "Which is the best name for a variable that counts laps?",
+   "category": "Variables",
+   "explanation": "A good name tells anyone reading the program what is in the box.",
+   "kind": "choice",
+   "choices": [
+    "x",
+    "thing",
+    "laps",
+    "robot"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "rob1-V-5",
+   "prompt": "A step counter always shows 1. Its program says: when shaken, <strong>set</strong> <em>steps</em> to 1. How do you fix it?",
+   "category": "Finding bugs",
+   "explanation": "“Set” swaps in a new value. “Change by 1” adds one to what is already there.",
+   "kind": "choice",
+   "choices": [
+    "Change steps by 1 instead",
+    "Set steps to 2 instead",
+    "Shake it harder",
+    "Give the variable a new name"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "rob1-V-6",
+   "prompt": "When you <strong>set</strong> a variable to a new value, the old value is replaced.",
+   "category": "Variables",
+   "explanation": "The box holds one value at a time.",
+   "kind": "truefalse",
+   "answer": true
+  },
+  {
+   "id": "rob1-V-7",
+   "prompt": "Set <em>speed</em> to 10. Set <em>speed</em> to 4. What is <em>speed</em>?",
+   "category": "Variables",
+   "explanation": "“Set” replaces the old value, so it is 4, not 14.",
+   "kind": "number",
+   "answer": 4
+  },
+  {
+   "id": "rob1-V-8",
+   "prompt": "Set <em>timer</em> to 10. Repeat 3 times: change <em>timer</em> by −2. What does <em>timer</em> say?",
+   "category": "Variables",
+   "explanation": "10 − 2 − 2 − 2 = 4.",
+   "kind": "number",
+   "answer": 4
+  },
+  {
+   "id": "rob1-V-9",
+   "prompt": "Set <em>side</em> to 6. A robot drives around a square, going forward by <em>side</em> on each of its 4 sides. How many steps forward does it take in all?",
+   "category": "Variables",
+   "explanation": "4 × 6 = 24. To drive a bigger square, you only change one number!",
+   "kind": "number",
+   "answer": 24
+  },
+  {
+   "id": "rob1-V-10",
+   "prompt": "Match each block to what it does.",
+   "category": "Variables",
+   "explanation": "“Set” replaces, “change” adds on.",
+   "kind": "match",
+   "pairs": [
+    [
+     "set score to 0",
+     "Start again from zero"
+    ],
+    [
+     "change score by 1",
+     "Add one"
+    ],
+    [
+     "change score by −1",
+     "Take one away"
+    ],
+    [
+     "show score",
+     "Let the player see it"
+    ]
+   ]
+  }
+ ]
+}

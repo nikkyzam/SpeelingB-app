@@ -1,0 +1,243 @@
+/* Robot Path: the board, the program rows and the blocks to tap. */
+
+.robot-path {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.rp-head h1 { font-family: var(--font-primary); font-size: 1.7rem; }
+.rp-head p { margin: 2px 0 8px; font-size: 1.05rem; }
+.rp-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 12px; }
+.rp-head h1,
+.rp-head p { grid-column: 1; }
+.rp-head > :last-child { grid-column: 2; grid-row: 1 / span 2; }
+
+.robot-path h1,
+.robot-path h2,
+.robot-path h3,
+.rp-say p,
+.rp-won p,
+.rp-code p { margin: 0; }
+
+.rp-play {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--spacing-md);
+  align-items: start;
+}
+
+.rp-stage,
+.rp-code {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: var(--spacing-md);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  box-shadow: var(--shadow-sm);
+}
+
+/* --- the board ------------------------------------------------------------ */
+
+.rp-board {
+  position: relative;
+  display: grid;
+  width: 100%;
+  margin: 0 auto;
+  border: 4px solid #607d8b;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #eceff1;
+}
+
+.rp-cell {
+  position: relative;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  background: #fafafa;
+  box-shadow: inset 0 0 0 1px #cfd8dc;
+}
+
+.rp-wall { background: repeating-linear-gradient(135deg, #90a4ae 0 8px, #839aa5 8px 16px); box-shadow: none; }
+.rp-start { background: #e1f5fe; }
+.rp-blue { background: #64b5f6; }
+.rp-orange { background: #ffb74d; }
+
+.rp-goal { font-size: clamp(1.2rem, 5vw, 2.2rem); line-height: 1; }
+.rp-goal-won { animation: rp-hop 0.6s ease 2; }
+
+.rp-robot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 3px;
+  transition: transform 0.22s ease-in-out;
+}
+.rp-robot-turn { display: block; width: 100%; height: 100%; transition: transform 0.22s ease-in-out; }
+.rp-robot svg { display: block; width: 100%; height: 100%; }
+/* Going back to the start is a jump, not a drive through the walls. */
+.rp-snap,
+.rp-snap .rp-robot-turn { transition: none; }
+
+@keyframes rp-hop {
+  50% { transform: translateY(-22%) scale(1.15); }
+}
+
+.rp-box {
+  align-self: center;
+  padding: 6px 16px;
+  border: 2px solid #ab47bc;
+  border-radius: var(--radius-sm);
+  background: #f3e5f5;
+  color: #4a148c;
+  font-weight: 700;
+}
+
+.rp-run { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
+.rp-btn {
+  min-height: 48px;
+  padding: 8px 24px;
+  border: none;
+  border-radius: var(--radius-round);
+  background: #1b7f4b;
+  color: #fff;
+  font-family: var(--font-primary);
+  font-size: 1.15rem;
+  font-weight: 800;
+  box-shadow: var(--shadow-pop);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.rp-stop { background: #5d4037; }
+.rp-quiet { align-self: center; background: var(--card-soft); color: var(--text); border: 2px solid var(--border); font-size: 1rem; box-shadow: none; }
+
+.rp-say { text-align: center; font-weight: 700; }
+.rp-hint { margin-top: 8px; padding: 10px 14px; border-radius: var(--radius-sm); background: var(--card-soft); font-weight: 600; }
+
+.rp-won { position: relative; text-align: center; display: flex; flex-direction: column; gap: 8px; }
+.rp-won h2 { font-family: var(--font-primary); }
+.rp-stars { font-weight: 800; font-size: 1.2rem; }
+
+/* --- the program ---------------------------------------------------------- */
+
+.rp-code-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.rp-code-head h2 { font-family: var(--font-primary); font-size: 1.2rem; }
+.rp-count { padding: 3px 12px; border-radius: var(--radius-round); background: var(--card-soft); font-size: 0.9rem; font-weight: 800; }
+.rp-full { background: #ffe0b2; color: #5d3200; }
+
+.rp-rows { display: flex; flex-direction: column; gap: 4px; list-style: none; }
+
+.rp-row {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  border-radius: 12px;
+  color: #fff;
+}
+.rp-row-start { background: #455a64; }
+.rp-row-main {
+  flex: 1;
+  min-width: 0;
+  min-height: 46px;
+  padding: 4px 12px;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.rp-end { min-height: 44px; opacity: 0.85; }
+.rp-end .rp-row-main { min-height: 44px; font-size: 0.85rem; font-weight: 700; }
+
+/* One colour per idea; white text passes AA on each. */
+.rp-move { background: #1565c0; }
+.rp-loop { background: #a14600; }
+.rp-if { background: #00695c; }
+.rp-var { background: #7b1fa2; }
+
+.rp-doing { outline: 4px solid #ffd54f; outline-offset: 1px; }
+.rp-bad { outline: 4px dashed #ff8a65; outline-offset: 1px; }
+.rp-look { font-size: 0.85rem; white-space: nowrap; }
+
+.rp-number { display: inline-flex; align-items: center; gap: 2px; }
+.rp-number strong { min-width: 1.7rem; text-align: center; font-size: 1.1rem; }
+.rp-number button,
+.rp-x {
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.18);
+  color: inherit;
+  font: inherit;
+  font-size: 1.2rem;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.rp-x { margin-left: 4px; background: none; font-size: 1rem; }
+
+.rp-caret { padding: 1px 12px; color: var(--text-soft); font-size: 0.85rem; font-weight: 800; }
+
+.rp-palette-head { font-family: var(--font-primary); font-size: 1rem; }
+.rp-palette { display: flex; flex-wrap: wrap; gap: 8px; }
+.rp-block {
+  min-height: 48px;
+  padding: 6px 14px;
+  border: none;
+  border-radius: 12px;
+  color: #fff;
+  font: inherit;
+  font-weight: 800;
+  box-shadow: var(--shadow-pop);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.rp-block:active:not(:disabled) { transform: translateY(3px); }
+.rp-block:disabled { opacity: 0.45; cursor: default; }
+
+.rp-note { color: var(--text-soft); font-size: 0.88rem; }
+.rp-link {
+  align-self: flex-start;
+  min-height: 44px;
+  border: none;
+  background: none;
+  color: var(--text-soft);
+  font: inherit;
+  font-weight: 800;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+@media (max-width: 700px) {
+  .rp-play { grid-template-columns: minmax(0, 1fr); }
+  .rp-head { display: block; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rp-robot,
+  .rp-robot-turn { transition: none; }
+  .rp-goal-won { animation: none; }
+}
+html[data-calm='true'] .rp-goal-won { animation: none; }
+
+/* --- squares a child can tap, in the Robot Lab --------------------------- */
+
+button.rp-cell { padding: 0; border: none; min-width: 0; font: inherit; cursor: pointer; touch-action: manipulation; }
+.rp-editing .rp-cell:focus-visible { outline-offset: -4px; }
+/* Taps go through Rivet to the square it stands on. */
+.rp-robot { pointer-events: none; }
+
+/* --- what each block does ------------------------------------------------- */
+
+.rp-help summary { display: flex; align-items: center; min-height: 44px; font-weight: 800; cursor: pointer; }
+.rp-help ul { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.rp-help li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; border-radius: 12px; background: var(--card-soft); }
+.rp-help strong { display: block; }
+.rp-help li button { flex: none; width: 44px; height: 44px; border: 2px solid var(--border); border-radius: 12px; background: var(--card); cursor: pointer; }

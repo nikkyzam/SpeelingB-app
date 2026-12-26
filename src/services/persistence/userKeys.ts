@@ -91,6 +91,9 @@ export const USER_KEYS = [
   // math, social studies and language arts best scores
   'subject_progress',
 
+  // the board and program a child is building in the Robot Lab
+  'robot_lab',
+
   // legacy keys still cleared for older installs
   'streak',
   'streak-storage',

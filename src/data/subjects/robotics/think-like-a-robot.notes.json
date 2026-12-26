@@ -1,0 +1,128 @@
+[
+ {
+  "title": "What makes a robot?",
+  "icon": "🤖",
+  "intro": "A robot is a machine that can <strong>sense</strong>, <strong>think</strong> and <strong>act</strong>. God made you able to do all three, and He gave people clever hands and minds to build things that help others.",
+  "steps": [
+   "<strong>Sense:</strong> a sensor notices something, like a button press, a sound or a wall.",
+   "<strong>Think:</strong> the program decides what to do about it.",
+   "<strong>Act:</strong> a motor turns, a light shines or a speaker beeps."
+  ],
+  "example": {
+   "title": "An automatic door",
+   "lines": [
+    "Sense: “Someone is standing here.”",
+    "Think: “If someone is here, open.”",
+    "Act: the motor slides the door."
+   ]
+  },
+  "remember": "“And whatsoever ye do, do it heartily, as to the Lord, and not unto men.” <em>(Colossians 3:23)</em>"
+ },
+ {
+  "title": "Steps in order",
+  "icon": "👣",
+  "intro": "A program is a list of steps. The robot follows them <strong>one at a time, in order</strong>, and does exactly what they say. It never guesses what you meant.",
+  "steps": [
+   "Work out where the robot starts, and which way it is <strong>facing</strong>.",
+   "Write one step at a time.",
+   "Pretend to be the robot and walk through it before you press Run."
+  ],
+  "example": {
+   "title": "Get to the door",
+   "lines": [
+    "The door is 2 squares ahead, then 1 to the right.",
+    "Forward, forward, <strong>turn right</strong>, forward.",
+    "Turn too early and you meet a wall!"
+   ]
+  },
+  "remember": "Left and right mean the <em>robot’s</em> left and right, not yours. A turn is 90°, a quarter of the way around."
+ },
+ {
+  "title": "Loops",
+  "icon": "🔁",
+  "intro": "When the same steps happen again and again, put them in a <strong>loop</strong>. It is shorter to write and easier to fix.",
+  "steps": [
+   "Look for the part that repeats.",
+   "Put just that part inside the loop.",
+   "Choose how many times: a number, “until” something happens, or “forever”."
+  ],
+  "example": {
+   "title": "Drive in a square",
+   "lines": [
+    "Without a loop: forward, right, forward, right, forward, right, forward, right.",
+    "With a loop: <strong>repeat 4 times:</strong> forward, right.",
+    "4 turns × 90° = 360°, one full turn."
+   ]
+  },
+  "remember": "You can put a loop inside a loop. Repeat 2 times (repeat 3 times: clap) makes 2 × 3 = 6 claps."
+ },
+ {
+  "title": "If / then",
+  "icon": "🔀",
+  "intro": "An <strong>if / then</strong> lets a robot choose. The step inside happens only when something is true. This is how a robot uses its sensors.",
+  "compare": [
+   {
+    "head": "If / then",
+    "points": [
+     "True: do the step.",
+     "Not true: skip it and carry on."
+    ],
+    "example": "If a wall is ahead, then turn right."
+   },
+   {
+    "head": "If / then / else",
+    "points": [
+     "True: do the “then” part.",
+     "Not true: do the “else” part."
+    ],
+    "example": "If it is dark, lamp on. Else, lamp off."
+   }
+  ],
+  "remember": "A robot checks only when the program tells it to. To keep checking, put the if / then inside a loop."
+ },
+ {
+  "title": "Variables",
+  "icon": "📦",
+  "intro": "A <strong>variable</strong> is a box with a name on it. The value inside can change while the program runs. Robots use them to count, keep score and remember.",
+  "steps": [
+   "<strong>Set</strong> puts a new value in the box. The old one is gone.",
+   "<strong>Change by</strong> adds to what is there. Change by −1 takes one away.",
+   "Use the name anywhere you would use a number: forward by <em>steps</em>."
+  ],
+  "example": {
+   "title": "A step counter",
+   "lines": [
+    "At the start: <strong>set</strong> steps to 0.",
+    "When shaken: <strong>change</strong> steps by 1.",
+    "Then show steps."
+   ]
+  },
+  "remember": "Set or change? If your counter is stuck on 1, you probably used “set” where you needed “change”."
+ },
+ {
+  "title": "Finding bugs",
+  "icon": "🐞",
+  "intro": "A mistake in a program is called a <strong>bug</strong>. Everyone makes them, even people who have built robots for years. Finding one is a puzzle, not a failure.",
+  "steps": [
+   "Run it and watch closely.",
+   "Find the first step where it goes wrong.",
+   "Change <strong>one</strong> thing.",
+   "Run it again."
+  ],
+  "remember": "Change only one thing at a time, so you know what fixed it."
+ },
+ {
+  "title": "Try it at home",
+  "icon": "🏠",
+  "intro": "Now use these ideas for real. Begin with Scratch, which is free on a computer. When you have a micro:bit, build the last three.",
+  "steps": [
+   "<strong>Drive a square</strong> in Scratch. Then do it again with a repeat block.",
+   "<strong>Make a maze</strong> in Scratch. If you touch a wall, go back to the start.",
+   "<strong>Keep score</strong> in Scratch, with a variable that goes up by 1.",
+   "<strong>Name badge</strong> on the micro:bit: scroll your name across the lights.",
+   "<strong>Step counter</strong> on the micro:bit: strap it to your ankle and change <em>steps</em> by 1 at every shake.",
+   "<strong>Lunch-box alarm</strong> on the micro:bit: if it moves, play a sound."
+  ],
+  "remember": "You’re ready for a robot car when you can explain loops, if / then and variables to a grown-up, and your step counter or alarm works."
+ }
+]

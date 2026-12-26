@@ -1,6 +1,8 @@
 import React from 'react'
 import { Navigate, useNavigate, useParams } from 'react-router-dom'
 import { gradeLabel, subjectById, testsFor, QUEST_GRADES } from '../../services/subjects/catalogue'
+import { LEVELS, progressKey } from '../../services/subjects/robotPath'
+import { LESSONS, lessonKey } from '../../services/subjects/robotLab'
 import SubjectProgress from '../../services/subjects/SubjectProgress'
 import BackLink from './BackLink'
 import './Subjects.css'
@@ -53,6 +55,32 @@ const SubjectPage: React.FC = () => {
                 <span className="sj-blurb">{x.blurb}</span>
               </button>
             ))}
+          </div>
+        </section>
+      )}
+
+      {subject.id === 'robotics' && (
+        <section className="sj-section">
+          <h2>🕹️ Program a robot</h2>
+          <div className="sj-list">
+            <button type="button" className="sj-row sj-row-star" onClick={() => navigate('/subjects/robotics/lab')}>
+              <span className="sj-row-main">
+                <span className="sj-name">🧪 Robot Lab</span>
+                <span className="sj-blurb">Start here: learn each block, then build your own board and try anything</span>
+              </span>
+              <span className="sj-best">
+                {LESSONS.filter((l) => SubjectProgress.getBest(lessonKey(l.id))).length} of {LESSONS.length}
+              </span>
+            </button>
+            <button type="button" className="sj-row sj-row-star" onClick={() => navigate('/subjects/robotics/robot-path')}>
+              <span className="sj-row-main">
+                <span className="sj-name">🤖 Robot Path</span>
+                <span className="sj-blurb">Build a program from blocks to help Rivet reach the goal · {LEVELS.length} missions</span>
+              </span>
+              <span className="sj-best">
+                {LEVELS.filter((l) => SubjectProgress.getBest(progressKey(l.id))).length} of {LEVELS.length}
+              </span>
+            </button>
           </div>
         </section>
       )}
